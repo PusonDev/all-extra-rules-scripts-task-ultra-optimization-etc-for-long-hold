@@ -1,0 +1,3642 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ZenVQ — 9:16 3D Corporate Commercial Studio</title>
+  <script src="public/voiceover/voices_data.js"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Three.js r168 ES Modules via jsDelivr Importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #040812;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 999px; }
+
+    /* Responsive 9:16 Portrait Viewport: Sleek Desktop Bezel + Full-Bleed 100dvh Mobile */
+    .phone-stage-wrap {
+      aspect-ratio: 9 / 16;
+      height: min(92vh, 900px);
+      max-width: 100%;
+    }
+    @media (max-width: 767px) {
+      .mobile-full-main {
+        padding: 0 !important;
+        gap: 0.75rem !important;
+      }
+      .phone-stage-wrap {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 100vw;
+        aspect-ratio: auto;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      #viewportContainer {
+        border-radius: 0 !important;
+      }
+    }
+    .stage-fullscreen {
+      background: #02050b !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      padding: 0 !important;
+    }
+    .stage-fullscreen .phone-stage-wrap {
+      height: 100vh !important;
+      width: auto !important;
+      aspect-ratio: 9 / 16 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .stage-fullscreen #viewportContainer {
+      border-radius: 0 !important;
+    }
+
+    /* Animated SVG Site Architecture Tree Transitions */
+    @keyframes treeLineDraw {
+      from { stroke-dashoffset: 560; opacity: 0.2; }
+      to { stroke-dashoffset: 0; opacity: 0.92; }
+    }
+    @keyframes treeNodeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .svg-tree-line {
+      stroke-dasharray: 560;
+      stroke-dashoffset: 560;
+      animation: treeLineDraw 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .svg-tree-node {
+      opacity: 0;
+      animation: treeNodeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .svg-node-dot {
+      animation: nodePulse 2.0s ease-in-out infinite;
+    }
+    .spinner-ring {
+      animation: spinSlow 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#040812] text-slate-100 selection:bg-cyan-500/30">
+
+  <!-- Subtle Ambient Corporate Backglow -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-36 -left-24 w-[28rem] h-[28rem] rounded-full bg-cyan-500/10 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full bg-emerald-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Box (Zero alert/confirm) -->
+  <div id="toastBox" class="fixed top-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="bg-slate-900/95 border border-cyan-400/40 text-slate-100 px-4 py-3 rounded-2xl shadow-2xl shadow-cyan-950/60 backdrop-blur-xl flex items-center gap-2.5 text-sm font-medium max-w-xs">
+      <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+      <span id="toastMsg">Ready</span>
+    </div>
+  </div>
+
+  <!-- Main Studio Layout -->
+  <main class="mobile-full-main relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 lg:py-6 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-5 lg:gap-7 min-h-screen">
+
+    <!-- LEFT / CENTER: 9:16 Vertical Stage Viewport -->
+    <section id="stageOuter" class="flex flex-col items-center justify-center shrink-0">
+      <div id="phoneBezel" class="phone-stage-wrap relative rounded-[2.25rem] p-2 bg-gradient-to-b from-slate-600/80 via-slate-900 to-slate-800/80 shadow-[0_28px_90px_rgba(0,242,254,0.18)] border border-slate-700/70 select-none">
+        <!-- Inner 9:16 Frame -->
+        <div id="viewportContainer" class="relative w-full h-full rounded-[1.85rem] overflow-hidden bg-[#060c1a]">
+
+          <!-- LAYER 1: Three.js WebGL 3D Skyscraper Boardroom HQ + 3D ZenVQ Logo + Uniform-Skin Executives -->
+          <canvas id="webglCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+          <!-- LAYER 2: TOP ZONE ONLY (top: 4% to 32%, max height 28%) — Single Compact Glassmorphic Animated SVG Site Tree -->
+          <div id="topTreeZone" class="absolute left-[4.5%] right-[4.5%] top-[4%] max-h-[28%] pointer-events-none z-10 flex items-start justify-center">
+            <svg id="siteTreeSvg" viewBox="0 0 980 510" preserveAspectRatio="xMidYMin meet" class="w-full h-auto max-h-full drop-shadow-[0_14px_32px_rgba(0,0,0,0.65)]"></svg>
+          </div>
+
+          <!-- LAYER 3: 2D Broadcast HUD (Progress Bar, Compact Bottom Subtitle Bar [bottom: 4%..17%], Optional Safe Zones) -->
+          <canvas id="hudCanvas" class="absolute inset-0 w-full h-full block pointer-events-none z-10"></canvas>
+
+          <!-- WebGL Fallback Notice -->
+          <div id="webglFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-950/95 z-40">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center mb-3 text-cyan-300 font-black text-lg">3D</div>
+            <p class="text-sm font-bold text-white mb-1">3D WebGL Preview Unavailable</p>
+            <p class="text-xs text-slate-400">Enable hardware acceleration in your browser and reload to view the ZenVQ 3D Studio.</p>
+          </div>
+
+          <!-- Launch Overlay with Live Pre-Load Voice Readiness -->
+          <div id="launchOverlay" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-slate-950/65 backdrop-blur-[3px] p-6 text-center transition-opacity duration-300">
+            <div class="px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[11px] font-bold tracking-widest uppercase mb-3">
+              9:16 Corporate 3D Cinema
+            </div>
+            <h1 class="text-3xl font-black tracking-tight text-white mb-1">ZENVQ</h1>
+            <p class="text-xs font-mono tracking-widest text-cyan-300/95 mb-4">zenvq.com</p>
+            <p class="text-xs sm:text-sm text-slate-200 max-w-[270px] leading-relaxed mb-6">
+              Strict 3-zone framing, uniform-skin 3D executives, animated 3D ZenVQ emblem and instant studio audio.
+            </p>
+            <button id="bigPlayBtn" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-[0_0_36px_rgba(0,242,254,0.45)] hover:scale-105 active:scale-95 transition-transform flex items-center gap-2.5 cursor-pointer">
+              <svg id="bigPlayIcon" class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="bigLoadSpinner" class="w-4 h-4 spinner-ring hidden shrink-0" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" stroke-opacity="0.25"/>
+                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span id="bigPlayText">Pre-loading Studio Voices...</span>
+            </button>
+            <p id="preloadSubNote" class="mt-3.5 text-[11px] text-cyan-200/85 font-medium">Warming Beat 1 &amp; Beat 2 for 0ms start...</p>
+          </div>
+
+          <!-- Compact Frame-0 Hold Spinner (Shown Only If User Clicks Play Before Beat 1 Finishes Decoding) -->
+          <div id="syncHoldOverlay" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center bg-slate-950/50 backdrop-blur-[2px] pointer-events-none">
+            <div class="px-4 py-3 rounded-2xl bg-slate-900/95 border border-cyan-400/50 shadow-2xl flex items-center gap-3">
+              <svg class="w-5 h-5 text-cyan-400 spinner-ring" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" stroke-opacity="0.25"/>
+                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div class="text-left">
+                <div class="text-xs font-extrabold text-white">Holding Frame 0</div>
+                <div class="text-[11px] text-cyan-300">Decoding Beat 1 for 0.000s sync...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recording Indicator Badge -->
+          <div id="recBadge" class="hidden absolute top-2.5 left-2.5 z-30 px-2.5 py-1 rounded-full bg-red-600/90 text-white text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <span>REC 1080×1920</span>
+          </div>
+
+          <!-- Free Orbit Active Badge -->
+          <div id="orbitHint" class="hidden absolute top-2.5 right-2.5 z-30 px-2.5 py-1 rounded-full bg-emerald-400/90 text-slate-950 text-[10px] font-extrabold tracking-wide shadow-lg pointer-events-none">
+            FREE 3D ORBIT • DRAG
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Executive Studio Control Deck -->
+    <aside class="w-full max-w-lg lg:max-w-md px-3 sm:px-0 pb-6 lg:pb-0 flex flex-col gap-3 justify-center">
+
+      <!-- Studio Status, Live Lip-Sync RMS Dot & Pro Director Lens Badge -->
+      <div class="bg-slate-900/85 border border-slate-800/90 rounded-2xl p-4 backdrop-blur-xl shadow-xl">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              <h2 class="text-base font-extrabold tracking-tight text-white">ZenVQ 3D Cinema Studio</h2>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">3-Zone 9:16 • Uniform Faces • 1080×1920</p>
+          </div>
+          <span id="beatCounterPill" class="px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-300 tabular-nums">
+            01 / 24
+          </span>
+        </div>
+
+        <!-- Zero-Hiss Audio Status & Live Lip-Sync RMS Indicator -->
+        <div class="mt-3 p-2.5 rounded-xl bg-slate-950/85 border border-slate-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="audioStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <span id="audioStatusText" class="text-xs font-semibold text-slate-200 truncate">Pre-loading Beat 1 &amp; 2...</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0" title="Live 6-Viseme Audio RMS Energy">
+            <span id="lipRmsDot" class="w-2.5 h-2.5 rounded-full bg-cyan-400/30 transition-transform duration-75"></span>
+            <div class="w-14 h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="lipMeterBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-[width] duration-75"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pro Director Lens & Hardware Audio Clock -->
+        <div class="mt-2 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/90 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 shrink-0">
+              LENS
+            </span>
+            <span id="activeLensBadge" class="text-xs font-bold text-slate-200 truncate">24mm • Wide HQ</span>
+          </div>
+          <span id="clockReadout" class="text-[11px] font-mono text-emerald-300 shrink-0 tabular-nums">0.00s / 0.00s</span>
+        </div>
+      </div>
+
+      <!-- Primary Playback Controls & 24-Beat Scrubber -->
+      <div class="bg-slate-900/85 border border-slate-800/90 rounded-2xl p-4 backdrop-blur-xl shadow-xl">
+        <div class="flex items-center gap-2 mb-3">
+          <button id="prevBtn" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-slate-200 transition cursor-pointer" title="Previous Beat">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button id="playPauseBtn" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 active:scale-[0.98] text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition cursor-pointer">
+            <svg id="playIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pauseIcon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span id="playPauseLabel">PLAY</span>
+          </button>
+          <button id="nextBtn" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-slate-200 transition cursor-pointer" title="Next Beat">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <button id="fullscreenBtn" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-slate-200 transition cursor-pointer" title="Fullscreen 9:16">
+            <svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+        </div>
+
+        <div class="mb-1.5 flex items-center justify-between text-[11px] text-slate-400 font-medium">
+          <span id="actLabel" class="text-cyan-300 font-semibold">Act 1: Crisis Hook</span>
+          <span id="pauseStateLabel" class="text-slate-400">Warming audio...</span>
+        </div>
+        <div id="scrubberStrip" class="grid gap-1 pt-1" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
+      </div>
+
+      <!-- Studio Feature Controls -->
+      <div class="bg-slate-900/85 border border-slate-800/90 rounded-2xl p-4 backdrop-blur-xl shadow-xl">
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- Test Sound -->
+          <button id="testSoundBtn" class="p-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-left transition active:scale-95 cursor-pointer">
+            <div class="text-xs font-bold text-white flex items-center gap-1.5">
+              <span class="text-cyan-400">●</span> Test Sound
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Clean zero-hiss tap</div>
+          </button>
+
+          <!-- Halal Taps Toggle -->
+          <button id="foleyToggleBtn" class="p-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-left transition active:scale-95 cursor-pointer">
+            <div class="text-xs font-bold text-cyan-300 flex items-center justify-between">
+              <span>Halal Taps</span>
+              <span id="foleyBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-200">ON</span>
+            </div>
+            <div id="foleySub" class="text-[11px] text-slate-300 mt-0.5">Zero hiss • Zero music</div>
+          </button>
+
+          <!-- Pro Director vs Free 3D Orbit -->
+          <button id="orbitToggleBtn" class="p-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-left transition active:scale-95 cursor-pointer">
+            <div class="text-xs font-bold text-white flex items-center justify-between">
+              <span id="orbitTitle">Pro Director</span>
+              <span id="orbitBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-200">LENSES</span>
+            </div>
+            <div id="orbitSub" class="text-[11px] text-slate-400 mt-0.5">Quintic cinema glides</div>
+          </button>
+
+          <!-- Safe Zones Toggle -->
+          <button id="safeZoneBtn" class="p-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-left transition active:scale-95 cursor-pointer">
+            <div class="text-xs font-bold text-white flex items-center justify-between">
+              <span>Safe Zones</span>
+              <span id="safeZoneBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-300">OFF</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Reels / Shorts guides</div>
+          </button>
+        </div>
+
+        <!-- 1-Click 9:16 Video Export -->
+        <button id="recordBtn" class="mt-3 w-full py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-[0.99] cursor-pointer">
+          <span id="recordDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span id="recordLabel">RECORD 9:16 VIDEO (.WEBM)</span>
+        </button>
+      </div>
+
+      <!-- Active Beat Script Inspector -->
+      <div class="bg-slate-900/85 border border-slate-800/90 rounded-2xl p-4 backdrop-blur-xl shadow-xl">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="inspectorAccent" class="w-3 h-3 rounded-full bg-rose-400"></span>
+            <span id="inspectorSpeaker" class="text-xs font-extrabold text-white">Alex</span>
+            <span id="inspectorRole" class="text-[11px] text-slate-400">Store Owner • New York</span>
+          </div>
+          <span id="inspectorMeta" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">
+            500ms pause
+          </span>
+        </div>
+        <p id="inspectorDialogue" class="text-sm text-slate-200 font-medium leading-relaxed">
+          "Hold on... our store checkout just froze for eight seconds during launch."
+        </p>
+        <div class="mt-2.5 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+          <span id="inspectorTreeName" class="font-mono text-cyan-300">Tree: Fragmented Vendors</span>
+          <span id="inspectorSfx" class="font-mono text-slate-400">Tap: soft_thud</span>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Hidden 1080x1920 Compositor Canvas for 1-Click 9:16 Video Export -->
+  <canvas id="exportCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* =========================================================================
+       1. CAST: 6 HANDSOME UNIFORM-SKIN CLEAN-SHAVEN 3D MALE EXECUTIVES
+       - 100% Halal: ZERO female characters
+       - Custom uniform symmetrical ShaderMaterial (<= 7% subtle edge softness)
+       - High Hairline Rule: forehead (y: +0.08 to +0.25) 100% uncovered uniform skin
+       ========================================================================= */
+    const CHARACTERS = {
+      alex: {
+        id: 'alex',
+        name: 'Alex',
+        role: 'Store Owner • New York',
+        voice: 'Puck',
+        accent: '#FF6B6B',
+        accentHex: 0xFF6B6B,
+        skinHex: 0xF0C2A4,
+        hairHex: 0x2E1F18,
+        irisHex: 0x4F6347,
+        hairStyle: 'quiff',
+        glasses: 'none',
+        jacketHex: 0x1B3152,
+        shirtHex: 0xF8FAFC,
+        tieHex: null,
+        lapelPin: false
+      },
+      oliver: {
+        id: 'oliver',
+        name: 'Oliver',
+        role: 'Marketing Lead • London',
+        voice: 'Charon',
+        accent: '#F59E0B',
+        accentHex: 0xF59E0B,
+        skinHex: 0xF5CEB3,
+        hairHex: 0x6B4226,
+        irisHex: 0x486E8C,
+        hairStyle: 'sidesweep',
+        glasses: 'roundGold',
+        jacketHex: 0x2E473D,
+        shirtHex: 0xF8FAFC,
+        tieHex: 0x9A501F,
+        lapelPin: false
+      },
+      tariq: {
+        id: 'tariq',
+        name: 'Tariq',
+        role: 'Business Owner • Dubai',
+        voice: 'Fenrir',
+        accent: '#10F5A0',
+        accentHex: 0x10F5A0,
+        skinHex: 0xD9A27C,
+        hairHex: 0x1B1F27,
+        irisHex: 0x452C1B,
+        hairStyle: 'exec',
+        glasses: 'rectSilver',
+        jacketHex: 0x252E3D,
+        shirtHex: 0xF8FAFC,
+        tieHex: 0x0F766E,
+        lapelPin: false
+      },
+      sam: {
+        id: 'sam',
+        name: 'Sam',
+        role: 'Brand Director • Los Angeles',
+        voice: 'Orus',
+        accent: '#A855F7',
+        accentHex: 0xA855F7,
+        skinHex: 0x9E6847,
+        hairHex: 0x161619,
+        irisHex: 0x3A2416,
+        hairStyle: 'cropfade',
+        glasses: 'none',
+        jacketHex: 0x462869,
+        shirtHex: 0x1E293B,
+        tieHex: null,
+        lapelPin: false
+      },
+      leo: {
+        id: 'leo',
+        name: 'Leo',
+        role: 'Product Manager • Sydney',
+        voice: 'Enceladus',
+        accent: '#38BDF8',
+        accentHex: 0x38BDF8,
+        skinHex: 0xF3C8AC,
+        hairHex: 0x8C6239,
+        irisHex: 0x47718A,
+        hairStyle: 'layered',
+        glasses: 'none',
+        jacketHex: 0x185060,
+        shirtHex: 0xF1F5F9,
+        tieHex: null,
+        lapelPin: false
+      },
+      zain: {
+        id: 'zain',
+        name: 'Zain',
+        role: 'Senior Partner • ZenVQ',
+        voice: 'Alnilam',
+        accent: '#00F2FE',
+        accentHex: 0x00F2FE,
+        skinHex: 0xD29B76,
+        hairHex: 0x1C1F26,
+        irisHex: 0x422A1B,
+        hairStyle: 'sweptback',
+        glasses: 'none',
+        jacketHex: 0x12233B,
+        shirtHex: 0x0B1526,
+        tieHex: null,
+        lapelPin: true
+      }
+    };
+
+    /* =========================================================================
+       2. DEDICATED ANIMATED SITE ARCHITECTURE TREES (TOP ZONE ONLY: 4%..32%)
+       - Single ultra-crisp glassmorphic card; ZERO duplicate 3D wall screen
+       - Templates Hub kept strictly as ONE unified speed-blueprint topic
+       ========================================================================= */
+    const SITE_TREES = {
+      crisisTree: {
+        label: 'Why Separate Vendors Fail',
+        rootDomain: '4 SEPARATE VENDORS',
+        rootSub: 'Disconnected agencies stall your business growth',
+        accent: '#FF6B6B',
+        logoHex: 0xFF6B6B,
+        branches: [
+          { title: '8-Second Checkout Freeze', desc: 'Slow stores lose buyers' },
+          { title: '3-Day Agency Silence', desc: 'Middlemen block urgent fixes' },
+          { title: 'Paid Review Blogs', desc: 'Ads hide honest safety advice' },
+          { title: 'Flat Product Photos', desc: 'Weak visuals hurt brand trust' }
+        ]
+      },
+      masterTree: {
+        label: 'zenvq.com Master Tree',
+        rootDomain: 'zenvq.com',
+        rootSub: 'One Focused Home • 6 Clear Hubs Built for Results',
+        accent: '#00F2FE',
+        logoHex: 0x00F2FE,
+        branches: [
+          { title: 'agency.zenvq.com', desc: '15-Min Replies, Stores & 3D' },
+          { title: 'suggests.zenvq.com', desc: 'Free 60s Safety Checkup' },
+          { title: 'tools.zenvq.com', desc: '11 Free Private Apps' },
+          { title: 'templates.zenvq.com', desc: 'Ready 100-Score Fast Sites' },
+          { title: 'natures-intimacy.zenvq.com', desc: 'Natural Health & Remedies' },
+          { title: 'puson.zenvq.com', desc: 'Founder & Open Work Logs' }
+        ]
+      },
+      agencyTree: {
+        label: 'agency.zenvq.com Tree',
+        rootDomain: 'agency.zenvq.com',
+        rootSub: 'Senior Experts Direct • Zero Middlemen',
+        accent: '#00F2FE',
+        logoHex: 0x00F2FE,
+        branches: [
+          { title: '15-Min Reply Promise', desc: 'Three senior experts respond fast' },
+          { title: 'Fast Online Stores', desc: 'Clean sites & smart automation' },
+          { title: 'In-House 3D Studio', desc: 'Cinema-grade product visuals' },
+          { title: '59 Real Samples', desc: 'Inspect working proof first' }
+        ]
+      },
+      suggestsTree: {
+        label: 'suggests.zenvq.com Tree',
+        rootDomain: 'suggests.zenvq.com',
+        rootSub: 'Honest Safety Guidance • Zero Paid Ads',
+        accent: '#10F5A0',
+        logoHex: 0x10F5A0,
+        branches: [
+          { title: 'Free 60s Safety Checkup', desc: 'Spot blind spots in one minute' },
+          { title: '45+ Trusted Tools', desc: 'Unbiased reviews with zero sponsors' },
+          { title: 'English & Full Arabic', desc: 'Built for US, UK & Dubai teams' }
+        ]
+      },
+      toolsTree: {
+        label: 'tools.zenvq.com Tree',
+        rootDomain: 'tools.zenvq.com',
+        rootSub: '11 Private Everyday Apps • Never Spy on You',
+        accent: '#A855F7',
+        logoHex: 0xA855F7,
+        branches: [
+          { title: 'OnePass Password Locker', desc: 'Private device-first safety' },
+          { title: 'OneApp 4K Video Saver', desc: 'Clean downloads, zero clutter' },
+          { title: 'Resume & 12-Language Hub', desc: 'Fast daily work helpers' },
+          { title: 'Servers in 330+ Cities', desc: 'Instant global loading speed' }
+        ]
+      },
+      templatesTree: {
+        label: 'templates.zenvq.com Tree',
+        rootDomain: 'templates.zenvq.com',
+        rootSub: 'Unified Ready-to-Launch Speed Hub',
+        accent: '#F59E0B',
+        logoHex: 0xF59E0B,
+        branches: [
+          { title: '100/100 Google Speed', desc: 'Verified fast loading out of the box' },
+          { title: 'Live in Days', desc: 'Skip six-month builds from scratch' },
+          { title: 'Your Own Domain', desc: 'Full brand ownership from day one' }
+        ]
+      },
+      natureTree: {
+        label: "Nature's Intimacy Tree",
+        rootDomain: 'natures-intimacy.zenvq.com',
+        rootSub: 'Ad-Free Natural Wellbeing Sanctuary',
+        accent: '#34D399',
+        logoHex: 0x34D399,
+        branches: [
+          { title: 'Zero-Oil Heart Habits', desc: 'Clean everyday food routines' },
+          { title: 'Daily Wellness Guides', desc: 'Simple natural energy rhythm' },
+          { title: '100% Ad-Free Library', desc: 'Pure calm care for families' }
+        ],
+        childBranch: {
+          parentIdx: 1,
+          title: 'ruqyah.zenvq.com',
+          desc: '33 Authentic Quran and Hadith Remedies • Completely Ad-Free'
+        }
+      },
+      founderTree: {
+        label: 'puson.zenvq.com Tree',
+        rootDomain: 'puson.zenvq.com',
+        rootSub: 'Real Named Accountability Leading Since 2019',
+        accent: '#38BDF8',
+        logoHex: 0x38BDF8,
+        branches: [
+          { title: 'Md. Wahidur Rahman Puson', desc: 'Founder behind all six hubs' },
+          { title: 'Open Work Journal', desc: 'Real decisions shared openly' },
+          { title: 'Public Truth Ledger', desc: 'Trackable proof you can trust' },
+          { title: 'zenvq.com/contact', desc: 'Book directly with leadership' }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       3. 24 PLAIN HUMAN BUSINESS ENGLISH BEATS + PRO DIRECTOR LENS CHOREOGRAPHY
+       - 8–14 words per line, natural contractions, ZERO tech jargon, ZERO Oxford commas
+       - Mathematically calibrated cameras:
+           Head top (y=1.96) strictly >= 40% from top (below Top Zone 32%)
+           Hands/Table (y=0.74) strictly <= 78% from top (above Bottom Zone 83%)
+           3D ZenVQ Logo (y=1.95, z=-3.6) prominently framed between speakers!
+       ========================================================================= */
+    const BEATS = [
+      {
+        id: 'b01', act: 'Act 1: Crisis Hook', speaker: 'alex', listener: 'oliver',
+        emotion: 'stressed', gesture: 'panic', treeKey: 'crisisTree',
+        lensLabel: '24mm • Wide HQ',
+        camFrom: [-0.45, 1.95, 5.45], camTo: [-0.20, 1.82, 4.90],
+        lookFrom: [0.0, 1.66, 0.0], lookTo: [-0.08, 1.64, 0.0],
+        fovFrom: 42, fovTo: 40,
+        sfx: 'soft_thud', pauseMs: 500,
+        dialogue: 'Hold on... our store checkout just froze for eight seconds during launch.'
+      },
+      {
+        id: 'b02', act: 'Act 1: Crisis Hook', speaker: 'oliver', listener: 'alex',
+        emotion: 'skeptical', gesture: 'shrug', treeKey: 'crisisTree',
+        lensLabel: '34mm • Two-Shot',
+        camFrom: [-0.20, 1.80, 4.88], camTo: [0.22, 1.78, 4.72],
+        lookFrom: [-0.06, 1.64, 0.0], lookTo: [0.04, 1.64, 0.0],
+        fovFrom: 40, fovTo: 39,
+        sfx: 'wood_tap', pauseMs: 480,
+        dialogue: 'We messaged our web agency Tuesday and nobody replied in three days.'
+      },
+      {
+        id: 'b03', act: 'Act 1: Crisis Hook', speaker: 'tariq', listener: 'alex',
+        emotion: 'worried', gesture: 'open_explain', treeKey: 'crisisTree',
+        lensLabel: '42mm • Speaker Focus',
+        camFrom: [-0.14, 1.78, 4.42], camTo: [-0.30, 1.74, 4.18],
+        lookFrom: [-0.32, 1.66, 0.0], lookTo: [-0.38, 1.66, 0.0],
+        fovFrom: 37, fovTo: 36,
+        sfx: 'wood_tap', pauseMs: 520,
+        dialogue: 'Even worse, sketchy add-ons hurt trust and those review blogs are paid ads.'
+      },
+      {
+        id: 'b04', act: 'Act 1: Crisis Hook', speaker: 'sam', listener: 'tariq',
+        emotion: 'stressed', gesture: 'shrug', treeKey: 'crisisTree',
+        lensLabel: '34mm • Two-Shot',
+        camFrom: [0.24, 1.80, 4.82], camTo: [-0.18, 1.78, 4.68],
+        lookFrom: [0.05, 1.64, 0.0], lookTo: [-0.05, 1.64, 0.0],
+        fovFrom: 40, fovTo: 39,
+        sfx: 'soft_thud', pauseMs: 500,
+        dialogue: 'And our flat product photos make a great brand look totally ordinary.'
+      },
+      {
+        id: 'b05', act: 'Act 2: Discovery & Master Tree', speaker: 'oliver', listener: 'sam',
+        emotion: 'thoughtful', gesture: 'think', treeKey: 'crisisTree',
+        lensLabel: '24mm • Wide HQ',
+        camFrom: [-0.22, 1.80, 4.92], camTo: [0.22, 1.88, 5.25],
+        lookFrom: [-0.04, 1.65, 0.0], lookTo: [0.0, 1.68, 0.0],
+        fovFrom: 40, fovTo: 42,
+        sfx: 'soft_thud', pauseMs: 540,
+        dialogue: 'Four monthly bills, zero real growth and nobody actually owns our results.'
+      },
+      {
+        id: 'b06', act: 'Act 2: Discovery & Master Tree', speaker: 'leo', listener: 'alex',
+        emotion: 'excited', gesture: 'point_up', treeKey: 'masterTree',
+        lensLabel: '28mm • Logo Showcase',
+        camFrom: [0.26, 1.78, 5.15], camTo: [-0.14, 1.84, 5.28],
+        lookFrom: [0.0, 1.68, -0.4], lookTo: [0.0, 1.72, -0.7],
+        fovFrom: 41, fovTo: 42,
+        sfx: 'wood_tap', pauseMs: 480,
+        dialogue: 'Guys, open zenvq.com right now. One focused group fixes all of this.'
+      },
+      {
+        id: 'b07', act: 'Act 2: Discovery & Master Tree', speaker: 'zain', listener: 'alex',
+        emotion: 'confident', gesture: 'open_explain', treeKey: 'masterTree',
+        lensLabel: '28mm • Logo Showcase',
+        camFrom: [-0.30, 1.84, 5.25], camTo: [0.18, 1.80, 4.92],
+        lookFrom: [0.0, 1.70, -0.6], lookTo: [-0.04, 1.68, -0.3],
+        fovFrom: 42, fovTo: 40,
+        sfx: 'soft_thud', pauseMs: 520,
+        dialogue: 'Cluttered sites confuse people, so zenvq.com connects six clear hubs built for results.'
+      },
+      {
+        id: 'b08', act: 'Act 3: Ecosystem Walkthrough', speaker: 'zain', listener: 'oliver',
+        emotion: 'confident', gesture: 'point_up', treeKey: 'agencyTree',
+        lensLabel: '28mm • Logo Showcase',
+        camFrom: [0.28, 1.80, 5.05], camTo: [-0.16, 1.78, 4.78],
+        lookFrom: [0.0, 1.68, -0.4], lookTo: [-0.08, 1.66, -0.2],
+        fovFrom: 41, fovTo: 40,
+        sfx: 'wood_tap', pauseMs: 500,
+        dialogue: 'Start at agency.zenvq.com—three senior experts reply inside fifteen minutes with zero middlemen.'
+      },
+      {
+        id: 'b09', act: 'Act 3: Ecosystem Walkthrough', speaker: 'oliver', listener: 'zain',
+        emotion: 'impressed', gesture: 'open_explain', treeKey: 'agencyTree',
+        lensLabel: '42mm • Speaker Focus',
+        camFrom: [-0.14, 1.78, 4.42], camTo: [-0.30, 1.74, 4.18],
+        lookFrom: [-0.32, 1.66, 0.0], lookTo: [-0.38, 1.66, 0.0],
+        fovFrom: 37, fovTo: 36,
+        sfx: 'wood_tap', pauseMs: 480,
+        dialogue: 'Fifteen-minute replies sound great... what do you actually build that grows sales?'
+      },
+      {
+        id: 'b10', act: 'Act 3: Ecosystem Walkthrough', speaker: 'zain', listener: 'oliver',
+        emotion: 'confident', gesture: 'open_explain', treeKey: 'agencyTree',
+        lensLabel: '34mm • Two-Shot',
+        camFrom: [0.24, 1.80, 4.86], camTo: [-0.20, 1.78, 4.68],
+        lookFrom: [0.04, 1.65, 0.0], lookTo: [-0.06, 1.65, 0.0],
+        fovFrom: 40, fovTo: 39,
+        sfx: 'soft_thud', pauseMs: 500,
+        dialogue: 'We build fast online stores, clean websites and smart automation that saves hours.'
+      },
+      {
+        id: 'b11', act: 'Act 3: Ecosystem Walkthrough', speaker: 'sam', listener: 'zain',
+        emotion: 'excited', gesture: 'nod_approve', treeKey: 'agencyTree',
+        lensLabel: '42mm • Speaker Focus',
+        camFrom: [-0.14, 1.78, 4.40], camTo: [-0.32, 1.74, 4.18],
+        lookFrom: [-0.32, 1.66, 0.0], lookTo: [-0.38, 1.66, 0.0],
+        fovFrom: 37, fovTo: 36,
+        sfx: 'wood_tap', pauseMs: 500,
+        dialogue: 'Wait—an in-house 3D studio with fifty-nine real samples we can inspect first?'
+      },
+      {
+        id: 'b12', act: 'Act 3: Ecosystem Walkthrough', speaker: 'tariq', listener: 'zain',
+        emotion: 'thoughtful', gesture: 'think', treeKey: 'suggestsTree',
+        lensLabel: '42mm • Speaker Focus',
+        camFrom: [-0.16, 1.78, 4.44], camTo: [-0.30, 1.74, 4.18],
+        lookFrom: [-0.32, 1.66, 0.0], lookTo: [-0.38, 1.66, 0.0],
+        fovFrom: 37, fovTo: 36,
+        sfx: 'soft_thud', pauseMs: 500,
+        dialogue: "Sounds good, Zain... how do we trust safety advice when everyone's paid?"
+      },
+      {
+        id: 'b13', act: 'Act 3: Ecosystem Walkthrough', speaker: 'zain', listener: 'tariq',
+        emotion: 'confident', gesture: 'point_up', treeKey: 'suggestsTree',
+        lensLabel: '28mm • Logo Showcase',
+        camFrom: [-0.28, 1.84, 5.18], camTo: [0.18, 1.78, 4.84],
+        lookFrom: [0.0, 1.70, -0.5], lookTo: [-0.04, 1.66, -0.2],
+        fovFrom: 41, fovTo: 40,
+        sfx: 'wood_tap', pauseMs: 520,
+        dialogue: 'Check suggests.zenvq.com—a free sixty-second safety checkup, forty-five trusted tools and Arabic for Dubai.'
+      },
+      {
+        id: 'b14', act: 'Act 3: Ecosystem Walkthrough', speaker: 'leo', listener: 'alex',
+        emotion: 'excited', gesture: 'point_up', treeKey: 'toolsTree',
+        lensLabel: '28mm • Logo Showcase',
+        camFrom: [-0.26, 1.82, 5.06], camTo: [0.20, 1.78, 4.80],
+        lookFrom: [-0.04, 1.68, -0.4], lookTo: [0.02, 1.66, -0.3],
+        fovFrom: 41, fovTo: 40,
+        sfx: 'wood_tap', pauseMs: 480,
+        dialogue: 'Now look at tools.zenvq.com—eleven private everyday apps that never spy on anyone.'
+      },
+      {
+        id: 'b15', act: 'Act 3: Ecosystem Walkthrough', speaker: 'leo', listener: 'tariq',
+        emotion: 'excited', gesture: 'open_explain', treeKey: 'toolsTree',
+        lensLabel: '34mm • Two-Shot',
+        camFrom: [0.22, 1.80, 4.82], camTo: [-0.20, 1.78, 4.68],
+        lookFrom: [0.02, 1.65, 0.0], lookTo: [-0.06, 1.65, 0.0],
+        fovFrom: 40, fovTo: 39,
+        sfx: 'soft_thud', pauseMs: 500,
+        dialogue: 'OnePass locks passwords privately, OneApp saves 4K videos and servers cover 330 cities.'
+      },
+      {
+        id: 'b16', act: 'Act 3: Ecosystem Walkthrough', speaker: 'sam', listener: 'leo',
+        emotion: 'happy', gesture: 'nod_approve', treeKey: 'toolsTree',
+        lensLabel: '42mm • Speaker Focus',
+        camFrom: [-0.14, 1.78, 4.40], camTo: [-0.30, 1.74, 4.18],
+        lookFrom: [-0.32, 1.66, 0.0], lookTo: [-0.38, 1.66, 0.0],
+        fovFrom: 37, fovTo: 36,
+        sfx: 'wood_tap', pauseMs: 480,
+        dialogue: 'Plus clean resume tools and twelve-language translation right inside the same private hub.'
+      },
+      {
+        id: 'b17', act: 'Act 3: Ecosystem Walkthrough', speaker: 'alex', listener: 'zain',
+        emotion: 'worried', gesture: 'shrug', treeKey: 'templatesTree',
+        lensLabel: '42mm • Speaker Focus',
+        camFrom: [-0.14, 1.78, 4.42], camTo: [-0.30, 1.74, 4.18],
+        lookFrom: [-0.32, 1.66, 0.0], lookTo: [-0.38, 1.66, 0.0],
+        fovFrom: 37, fovTo: 36,
+        sfx: 'wood_tap', pauseMs: 480,
+        dialogue: "I'm sold... but we can't wait six months to launch a fresh website."
+      },
+      {
+        id: 'b18', act: 'Act 3: Ecosystem Walkthrough', speaker: 'zain', listener: 'alex',
+        emotion: 'confident', gesture: 'point_up', treeKey: 'templatesTree',
+        lensLabel: '28mm • Logo Showcase',
+        camFrom: [-0.24, 1.80, 5.05], camTo: [0.22, 1.84, 5.20],
+        lookFrom: [0.0, 1.68, -0.4], lookTo: [0.0, 1.70, -0.6],
+        fovFrom: 41, fovTo: 42,
+        sfx: 'soft_thud', pauseMs: 540,
+        dialogue: "You won't—templates.zenvq.com gives you ready 100-score Google speed websites, live in days."
+      },
+      {
+        id: 'b19', act: "Act 4: Nature's Intimacy, Founder & CTA", speaker: 'oliver', listener: 'zain',
+        emotion: 'thoughtful', gesture: 'think', treeKey: 'natureTree',
+        lensLabel: '42mm • Speaker Focus',
+        camFrom: [-0.14, 1.78, 4.42], camTo: [-0.30, 1.74, 4.18],
+        lookFrom: [-0.32, 1.66, 0.0], lookTo: [-0.38, 1.66, 0.0],
+        fovFrom: 37, fovTo: 36,
+        sfx: 'wood_tap', pauseMs: 500,
+        dialogue: "Quick question, Zain... why does a business group also run Nature's Intimacy?"
+      },
+      {
+        id: 'b20', act: "Act 4: Nature's Intimacy, Founder & CTA", speaker: 'zain', listener: 'oliver',
+        emotion: 'calm', gesture: 'open_explain', treeKey: 'natureTree',
+        lensLabel: '28mm • Logo Showcase',
+        camFrom: [0.24, 1.82, 5.12], camTo: [-0.18, 1.82, 5.22],
+        lookFrom: [0.0, 1.68, -0.5], lookTo: [-0.04, 1.70, -0.6],
+        fovFrom: 41, fovTo: 42,
+        sfx: 'soft_thud', pauseMs: 540,
+        dialogue: 'natures-intimacy.zenvq.com shares zero-oil heart habits, daily wellness and thirty-three authentic remedies on ruqyah.zenvq.com.'
+      },
+      {
+        id: 'b21', act: "Act 4: Nature's Intimacy, Founder & CTA", speaker: 'tariq', listener: 'zain',
+        emotion: 'thoughtful', gesture: 'think', treeKey: 'founderTree',
+        lensLabel: '42mm • Speaker Focus',
+        camFrom: [-0.14, 1.78, 4.42], camTo: [-0.30, 1.74, 4.18],
+        lookFrom: [-0.32, 1.66, 0.0], lookTo: [-0.38, 1.66, 0.0],
+        fovFrom: 37, fovTo: 36,
+        sfx: 'wood_tap', pauseMs: 500,
+        dialogue: 'And who actually stands behind all six hubs when something needs real leadership?'
+      },
+      {
+        id: 'b22', act: "Act 4: Nature's Intimacy, Founder & CTA", speaker: 'zain', listener: 'tariq',
+        emotion: 'confident', gesture: 'point_up', treeKey: 'founderTree',
+        lensLabel: '28mm • Logo Showcase',
+        camFrom: [-0.26, 1.80, 5.00], camTo: [0.20, 1.80, 4.82],
+        lookFrom: [-0.04, 1.68, -0.4], lookTo: [0.02, 1.68, -0.4],
+        fovFrom: 41, fovTo: 40,
+        sfx: 'soft_thud', pauseMs: 540,
+        dialogue: 'Founder Md. Wahidur Rahman Puson leads since 2019 on puson.zenvq.com with open logs.'
+      },
+      {
+        id: 'b23', act: "Act 4: Nature's Intimacy, Founder & CTA", speaker: 'alex', listener: 'zain',
+        emotion: 'happy', gesture: 'nod_approve', treeKey: 'founderTree',
+        lensLabel: '34mm • Two-Shot',
+        camFrom: [-0.20, 1.78, 4.84], camTo: [0.20, 1.80, 4.92],
+        lookFrom: [-0.04, 1.65, 0.0], lookTo: [0.02, 1.66, 0.0],
+        fovFrom: 40, fovTo: 41,
+        sfx: 'wood_tap', pauseMs: 500,
+        dialogue: "Real experts, honest tools and zero guesswork... that's exactly what our team needed."
+      },
+      {
+        id: 'b24', act: "Act 4: Nature's Intimacy, Founder & CTA", speaker: 'zain', listener: 'all',
+        emotion: 'happy', gesture: 'celebrate', treeKey: 'founderTree',
+        castAll: true,
+        lensLabel: '22mm • Finale Group',
+        camFrom: [-0.24, 1.92, 6.85], camTo: [0.18, 2.04, 7.35],
+        lookFrom: [0.0, 1.66, -0.35], lookTo: [0.0, 1.72, -0.60],
+        fovFrom: 46, fovTo: 48,
+        sfx: 'soft_thud', pauseMs: 580,
+        dialogue: 'Ready to grow without chaos? Explore zenvq.com or book directly at zenvq.com/contact.'
+      }
+    ];
+
+    /* =========================================================================
+       4. STUDIO STATE & DOM REFERENCES
+       ========================================================================= */
+    const state = {
+      currentBeatIndex: 0,
+      isPlaying: false,
+      isWaitingForFrame0: false,
+      isSpeaking: false,
+      inBreathPause: false,
+      foleyEnabled: true,
+      orbitEnabled: false,
+      showSafeZones: false,
+      isRecording: false,
+      voiceStartTime: 0,
+      fallbackStartSec: 0,
+      beatDurationSec: 4.0,
+      wordTimeline: [],
+      beatEnterSec: 0,
+      activeTreeRenderedKey: '',
+      // Real-time 6-viseme audio lip-sync metrics (0..1)
+      lipRms: 0,
+      lipLow: 0,
+      lipMid: 0,
+      lipHigh: 0,
+      playToken: 0,
+      pauseTimerId: null,
+      fallbackTimerId: null
+    };
+
+    const el = {
+      stageOuter: document.getElementById('stageOuter'),
+      viewportContainer: document.getElementById('viewportContainer'),
+      webglCanvas: document.getElementById('webglCanvas'),
+      siteTreeSvg: document.getElementById('siteTreeSvg'),
+      hudCanvas: document.getElementById('hudCanvas'),
+      exportCanvas: document.getElementById('exportCanvas'),
+      webglFallback: document.getElementById('webglFallback'),
+      launchOverlay: document.getElementById('launchOverlay'),
+      syncHoldOverlay: document.getElementById('syncHoldOverlay'),
+      bigPlayBtn: document.getElementById('bigPlayBtn'),
+      bigPlayIcon: document.getElementById('bigPlayIcon'),
+      bigLoadSpinner: document.getElementById('bigLoadSpinner'),
+      bigPlayText: document.getElementById('bigPlayText'),
+      preloadSubNote: document.getElementById('preloadSubNote'),
+      playPauseBtn: document.getElementById('playPauseBtn'),
+      playIcon: document.getElementById('playIcon'),
+      pauseIcon: document.getElementById('pauseIcon'),
+      playPauseLabel: document.getElementById('playPauseLabel'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      fullscreenBtn: document.getElementById('fullscreenBtn'),
+      scrubberStrip: document.getElementById('scrubberStrip'),
+      beatCounterPill: document.getElementById('beatCounterPill'),
+      actLabel: document.getElementById('actLabel'),
+      pauseStateLabel: document.getElementById('pauseStateLabel'),
+      audioStatusDot: document.getElementById('audioStatusDot'),
+      audioStatusText: document.getElementById('audioStatusText'),
+      lipRmsDot: document.getElementById('lipRmsDot'),
+      lipMeterBar: document.getElementById('lipMeterBar'),
+      activeLensBadge: document.getElementById('activeLensBadge'),
+      clockReadout: document.getElementById('clockReadout'),
+      testSoundBtn: document.getElementById('testSoundBtn'),
+      foleyToggleBtn: document.getElementById('foleyToggleBtn'),
+      foleyBadge: document.getElementById('foleyBadge'),
+      foleySub: document.getElementById('foleySub'),
+      orbitToggleBtn: document.getElementById('orbitToggleBtn'),
+      orbitTitle: document.getElementById('orbitTitle'),
+      orbitBadge: document.getElementById('orbitBadge'),
+      orbitSub: document.getElementById('orbitSub'),
+      orbitHint: document.getElementById('orbitHint'),
+      safeZoneBtn: document.getElementById('safeZoneBtn'),
+      safeZoneBadge: document.getElementById('safeZoneBadge'),
+      recordBtn: document.getElementById('recordBtn'),
+      recordDot: document.getElementById('recordDot'),
+      recordLabel: document.getElementById('recordLabel'),
+      recBadge: document.getElementById('recBadge'),
+      inspectorAccent: document.getElementById('inspectorAccent'),
+      inspectorSpeaker: document.getElementById('inspectorSpeaker'),
+      inspectorRole: document.getElementById('inspectorRole'),
+      inspectorMeta: document.getElementById('inspectorMeta'),
+      inspectorDialogue: document.getElementById('inspectorDialogue'),
+      inspectorTreeName: document.getElementById('inspectorTreeName'),
+      inspectorSfx: document.getElementById('inspectorSfx'),
+      toastBox: document.getElementById('toastBox'),
+      toastDot: document.getElementById('toastDot'),
+      toastMsg: document.getElementById('toastMsg')
+    };
+
+    let toastTimer = null;
+    function showToast(msg, colorClass = 'bg-cyan-400') {
+      el.toastMsg.textContent = msg;
+      el.toastDot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${colorClass}`;
+      el.toastBox.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toastBox.classList.add('opacity-0', 'translate-y-2');
+      }, 3000);
+    }
+
+    function setAudioStatus(text, tone = 'idle') {
+      el.audioStatusText.textContent = text;
+      const map = {
+        idle: 'bg-slate-500',
+        loading: 'bg-amber-400 animate-pulse',
+        ready: 'bg-cyan-400',
+        live: 'bg-emerald-400 animate-pulse',
+        foley: 'bg-cyan-400',
+        warn: 'bg-rose-400'
+      };
+      el.audioStatusDot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${map[tone] || map.idle}`;
+    }
+
+    function damp(current, target, lambda, dt) {
+      return THREE.MathUtils.lerp(current, target, 1 - Math.exp(-lambda * dt));
+    }
+
+    function easeInOutQuint(u) {
+      const c = Math.max(0, Math.min(1, u));
+      return c < 0.5 ? 16 * c * c * c * c * c : 1 - Math.pow(-2 * c + 2, 5) / 2;
+    }
+
+    function hexToSrgbVec3(hex) {
+      return new THREE.Vector3(
+        ((hex >> 16) & 255) / 255,
+        ((hex >> 8) & 255) / 255,
+        (hex & 255) / 255
+      );
+    }
+
+    // Subtle 16% darker natural warm lip rim derived from own skin tone (NEVER bright red/joker!)
+    function computeNaturalLipHex(skinHex) {
+      const r = Math.max(0, Math.min(255, Math.round(((skinHex >> 16) & 255) * 0.85)));
+      const g = Math.max(0, Math.min(255, Math.round(((skinHex >> 8) & 255) * 0.81)));
+      const b = Math.max(0, Math.min(255, Math.round((skinHex & 255) * 0.81)));
+      return (r << 16) | (g << 8) | b;
+    }
+
+    /* =========================================================================
+       5. CRYSTAL-CLEAR ZERO-HISS AUDIO ENGINE & VOICE BUFFER CLEANER
+       - ZERO Math.random() anywhere in audio code
+       - ZERO DynamicsCompressorNode boosting background noise floor
+       - Strict little-endian DataView.getInt16(i * 2, true) at 24000 Hz
+       - cleanAndTrimVoiceBuffer(): trim (0.014, 12ms pad), smooth sub-0.009 gate,
+         18ms raised-cosine fades, routed through 7400 Hz low-pass (Q = 0.7)
+       - 100% Halal membrane taps ONLY: soft_thud (36ms, -26dB) & wood_tap (14ms, -28dB)
+       ========================================================================= */
+    let audioCtx = null;
+    let masterGain = null;
+    let voiceInputGain = null;
+    let voiceAnalyser = null;
+    let foleyBusGain = null;
+    let mediaStreamDest = null;
+    let activeVoiceSource = null;
+    let timeDomainBuf = null;
+    let freqDomainBuf = null;
+    const foleyBuffers = {};
+
+    function synthesizeHalalMembraneTaps(ctx) {
+      const sr = ctx.sampleRate;
+
+      // 1. soft_thud: 36ms damped low sine sweep 110Hz -> 48Hz at -26 dB (~0.050)
+      {
+        const dur = 0.036;
+        const len = Math.floor(sr * dur);
+        const buf = ctx.createBuffer(2, len, sr);
+        const L = buf.getChannelData(0);
+        const R = buf.getChannelData(1);
+        const atk = Math.floor(sr * 0.004);
+        let phase = 0;
+        for (let i = 0; i < len; i++) {
+          const u = i / len;
+          const freq = 110 - (110 - 48) * u;
+          phase += (2 * Math.PI * freq) / sr;
+          const atkEnv = i < atk ? 0.5 * (1 - Math.cos((Math.PI * i) / atk)) : 1.0;
+          const decEnv = Math.pow(1 - u, 2.3);
+          const s = Math.sin(phase) * atkEnv * decEnv * 0.050;
+          L[i] = s;
+          R[i] = s;
+        }
+        foleyBuffers.soft_thud = buf;
+      }
+
+      // 2. wood_tap: 14ms damped wood impulse 220Hz -> 98Hz at -28 dB (~0.040)
+      {
+        const dur = 0.014;
+        const len = Math.floor(sr * dur);
+        const buf = ctx.createBuffer(2, len, sr);
+        const L = buf.getChannelData(0);
+        const R = buf.getChannelData(1);
+        const atk = Math.floor(sr * 0.002);
+        let phase = 0;
+        for (let i = 0; i < len; i++) {
+          const u = i / len;
+          const freq = 220 - (220 - 98) * u;
+          phase += (2 * Math.PI * freq) / sr;
+          const atkEnv = i < atk ? 0.5 * (1 - Math.cos((Math.PI * i) / atk)) : 1.0;
+          const decEnv = Math.pow(1 - u, 2.5);
+          const s = Math.sin(phase) * atkEnv * decEnv * 0.040;
+          L[i] = s;
+          R[i] = s;
+        }
+        foleyBuffers.wood_tap = buf;
+      }
+    }
+
+    function ensureAudioContext(resumeNow = true) {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 1.0;
+
+        mediaStreamDest = audioCtx.createMediaStreamDestination();
+        masterGain.connect(audioCtx.destination);
+        masterGain.connect(mediaStreamDest);
+
+        // Crystal-clear voice path: voiceInput -> 7400Hz LP (Q=0.7) -> AnalyserNode (512) -> master
+        voiceInputGain = audioCtx.createGain();
+        voiceInputGain.gain.value = 1.0;
+
+        const lowpass = audioCtx.createBiquadFilter();
+        lowpass.type = 'lowpass';
+        lowpass.frequency.value = 7400;
+        lowpass.Q.value = 0.7;
+
+        voiceAnalyser = audioCtx.createAnalyser();
+        voiceAnalyser.fftSize = 512;
+        voiceAnalyser.smoothingTimeConstant = 0.24;
+        timeDomainBuf = new Uint8Array(voiceAnalyser.fftSize);
+        freqDomainBuf = new Uint8Array(voiceAnalyser.frequencyBinCount);
+
+        voiceInputGain.connect(lowpass);
+        lowpass.connect(voiceAnalyser);
+        voiceAnalyser.connect(masterGain);
+
+        foleyBusGain = audioCtx.createGain();
+        foleyBusGain.gain.value = state.foleyEnabled ? 1.0 : 0.0;
+        foleyBusGain.connect(masterGain);
+
+        synthesizeHalalMembraneTaps(audioCtx);
+      }
+      if (resumeNow && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playHalalTap(name) {
+      if (!state.foleyEnabled) return;
+      const ctx = ensureAudioContext(true);
+      const buf = foleyBuffers[name];
+      if (!buf) return;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(foleyBusGain);
+      src.start();
+    }
+
+    // Silence-Trimmed & Noise-Gated Voice Buffer Conditioner
+    function cleanAndTrimVoiceBuffer(ctx, floatSamples, sampleRate) {
+      const len = floatSamples.length;
+      const trimThreshold = 0.014;
+
+      let firstIdx = -1;
+      let lastIdx = -1;
+      for (let i = 0; i < len; i++) {
+        if (Math.abs(floatSamples[i]) > trimThreshold) {
+          firstIdx = i;
+          break;
+        }
+      }
+      if (firstIdx === -1) {
+        return ctx.createBuffer(1, Math.max(1, len), sampleRate);
+      }
+      for (let i = len - 1; i >= firstIdx; i--) {
+        if (Math.abs(floatSamples[i]) > trimThreshold) {
+          lastIdx = i;
+          break;
+        }
+      }
+
+      const padSamples = Math.round(0.012 * sampleRate);
+      const startIdx = Math.max(0, firstIdx - padSamples);
+      const endIdx = Math.min(len - 1, lastIdx + padSamples);
+      const trimmedLen = Math.max(1, endIdx - startIdx + 1);
+
+      const outBuf = ctx.createBuffer(1, trimmedLen, sampleRate);
+      const out = outBuf.getChannelData(0);
+
+      const atkCoeff = 1 - Math.exp(-1 / (0.003 * sampleRate));
+      const relCoeff = 1 - Math.exp(-1 / (0.045 * sampleRate));
+      const fadeSamples = Math.min(Math.round(0.018 * sampleRate), Math.floor(trimmedLen / 3));
+
+      let env = 0;
+      for (let i = 0; i < trimmedLen; i++) {
+        const s = floatSamples[startIdx + i];
+        const absS = Math.abs(s);
+        env += (absS > env ? atkCoeff : relCoeff) * (absS - env);
+
+        // Smooth sub-0.009 silence gate kills digital floor hiss between words
+        let gateGain = 1.0;
+        if (env < 0.009) {
+          const u = Math.max(0, Math.min(1, (env - 0.0035) / (0.009 - 0.0035)));
+          gateGain = u * u * (3 - 2 * u);
+        }
+
+        let val = s * gateGain;
+        if (i < fadeSamples) {
+          val *= 0.5 * (1 - Math.cos((Math.PI * i) / fadeSamples));
+        } else if (i >= trimmedLen - fadeSamples) {
+          const rem = trimmedLen - 1 - i;
+          val *= 0.5 * (1 - Math.cos((Math.PI * rem) / fadeSamples));
+        }
+        out[i] = val;
+      }
+
+      return outBuf;
+    }
+
+    function decodePCM16Base64ToFloat32(base64) {
+      const bin = atob(base64);
+      const usableBytes = bin.length - (bin.length % 2);
+      const bytes = new Uint8Array(usableBytes);
+      for (let i = 0; i < usableBytes; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      const view = new DataView(bytes.buffer, 0, usableBytes);
+      const sampleCount = usableBytes / 2;
+      const out = new Float32Array(sampleCount);
+      for (let i = 0; i < sampleCount; i++) {
+        out[i] = view.getInt16(i * 2, true) / 32768.0;
+      }
+      return out;
+    }
+
+    /* =========================================================================
+       6. MILLISECOND HARDWARE-CLOCK WORD TIMELINE BUILDER
+       ========================================================================= */
+    function estimateWordSyllables(token) {
+      const lower = token.toLowerCase();
+      if (lower.includes('natures-intimacy.zenvq.com')) return 12.0;
+      if (lower.includes('zenvq.com/contact')) return 8.2;
+      if (lower.includes('agency.zenvq.com')) return 8.8;
+      if (lower.includes('suggests.zenvq.com')) return 8.2;
+      if (lower.includes('templates.zenvq.com')) return 8.2;
+      if (lower.includes('ruqyah.zenvq.com')) return 8.2;
+      if (lower.includes('puson.zenvq.com')) return 7.8;
+      if (lower.includes('tools.zenvq.com')) return 7.4;
+      if (lower.includes('zenvq.com')) return 5.4;
+      if (/^md\.?$/i.test(lower)) return 3.0;
+      if (/^4k$/i.test(lower)) return 2.2;
+      if (/^3d$/i.test(lower)) return 2.2;
+      if (/^100-score$/i.test(lower)) return 4.2;
+      if (/^330$/.test(lower)) return 4.6;
+
+      const parts = lower.split(/[—-]+/).filter(Boolean);
+      let total = 0;
+      for (const p of parts) {
+        const clean = p.replace(/[^a-z]/g, '');
+        if (!clean) {
+          total += 1.0;
+          continue;
+        }
+        const stripped = clean.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+        const matches = stripped.match(/[aeiouy]{1,2}/g);
+        total += Math.max(1, matches ? matches.length : 1);
+      }
+      return Math.max(1.2, total);
+    }
+
+    function buildWordTimeline(dialogue, exactDurationSec) {
+      const words = dialogue.trim().split(/\s+/);
+      const weights = words.map((w, idx) => {
+        let weight = Math.max(1.2, estimateWordSyllables(w));
+        if (w.includes('...')) weight += 2.2;
+        if (w.includes('—')) weight += 1.6;
+        if (w.includes(',')) weight += 1.0;
+        if (/[?!]$/.test(w) || (/\.$/.test(w) && !w.includes('...') && !/^md\.$/i.test(w))) {
+          weight += 1.2;
+        }
+        if (idx === words.length - 1) weight += 0.3;
+        return weight;
+      });
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      const timeline = [];
+      let cursor = 0;
+      for (let i = 0; i < words.length; i++) {
+        const span = (weights[i] / totalWeight) * exactDurationSec;
+        const startSec = cursor;
+        const endSec = i === words.length - 1 ? exactDurationSec : cursor + span;
+        timeline.push({ text: words[i], idx: i, startSec, endSec });
+        cursor = endSec;
+      }
+      return timeline;
+    }
+
+    function getCurrentAudioElapsedSec() {
+      if (state.isSpeaking && activeVoiceSource && audioCtx) {
+        return Math.max(0, audioCtx.currentTime - state.voiceStartTime);
+      }
+      if (state.isSpeaking && !activeVoiceSource) {
+        return Math.max(0, performance.now() / 1000 - state.fallbackStartSec);
+      }
+      if (state.inBreathPause) {
+        return state.beatDurationSec;
+      }
+      return 0;
+    }
+
+    /* =========================================================================
+       7. INSTANT 0ms GEMINI TTS ENGINE (`gemini-2.5-flash-preview-tts`)
+       - Pre-fetches b01 & b02 on page load
+       - Concurrently pre-fetches i+1, i+2 & i+3 during playback
+       - NEVER uses window.speechSynthesis
+       ========================================================================= */
+    const apiKey = ''; // Automatically injected at runtime
+    const ttsCache = new Map();
+    const ttsInFlight = new Map();
+
+    const COLLEAGUE_CUES = {
+      stressed:   'Speak warmly and naturally like a real business colleague in a quiet office concerned about a live launch, conversational pace, never announcer-like',
+      skeptical:  'Speak warmly and naturally like a curious colleague across a conference table asking an honest question, conversational pace, never announcer-like',
+      worried:    'Speak warmly and sincerely like a grounded colleague sharing a genuine concern across an office table, conversational pace, never announcer-like',
+      thoughtful: 'Speak warmly and thoughtfully like a sharp colleague thinking out loud in a quiet boardroom, conversational pace, never announcer-like',
+      excited:    'Speak warmly and genuinely upbeat like a friendly colleague sharing a helpful discovery in a modern office, conversational pace, never announcer-like',
+      confident:  'Speak warmly, clearly and calmly like a trusted friend explaining something genuinely useful in a modern office, conversational pace, never announcer-like',
+      impressed:  'Speak warmly and pleasantly surprised like a real colleague reacting across an office table, conversational pace, never announcer-like',
+      calm:       'Speak softly, warmly and gently like a caring friend in a peaceful modern office, unhurried natural pace, never announcer-like',
+      happy:      'Speak warmly, relieved and smiling like a real friend celebrating a smart decision in a modern office, conversational pace, never announcer-like'
+    };
+
+    function formatLineForNaturalSpeech(dialogue) {
+      return dialogue
+        .replace(/natures-intimacy\.zenvq\.com/gi, 'natures intimacy dot ZenVQ dot com')
+        .replace(/agency\.zenvq\.com/gi, 'agency dot ZenVQ dot com')
+        .replace(/suggests\.zenvq\.com/gi, 'suggests dot ZenVQ dot com')
+        .replace(/tools\.zenvq\.com/gi, 'tools dot ZenVQ dot com')
+        .replace(/templates\.zenvq\.com/gi, 'templates dot ZenVQ dot com')
+        .replace(/ruqyah\.zenvq\.com/gi, 'ruqyah dot ZenVQ dot com')
+        .replace(/puson\.zenvq\.com/gi, 'puson dot ZenVQ dot com')
+        .replace(/zenvq\.com\/contact/gi, 'ZenVQ dot com slash contact')
+        .replace(/zenvq\.com/gi, 'ZenVQ dot com')
+        .replace(/Md\./g, 'Mohammad');
+    }
+
+    async function fetchCleanedGeminiVoice(beat) {
+      if (ttsCache.has(beat.id)) return ttsCache.get(beat.id);
+      if (ttsInFlight.has(beat.id)) return ttsInFlight.get(beat.id);
+
+      const job = (async () => {
+        try {
+          const ctx = ensureAudioContext(false);
+          let arrBuf = null;
+          if (window.ZENVQ_VOICE_B64 && window.ZENVQ_VOICE_B64[beat.id]) {
+            const bin = atob(window.ZENVQ_VOICE_B64[beat.id]);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            arrBuf = bytes.buffer;
+          } else {
+            const resp = await fetch(`public/voiceover/${beat.id}.mp3`, { cache: 'no-store' });
+            if (resp.ok) arrBuf = await resp.arrayBuffer();
+          }
+          if (!arrBuf) return null;
+          const decoded = await ctx.decodeAudioData(arrBuf);
+          ttsCache.set(beat.id, decoded);
+          return decoded;
+        } catch (_) {
+          return null;
+        }
+      })();
+
+      ttsInFlight.set(beat.id, job);
+      const res = await job;
+      ttsInFlight.delete(beat.id);
+      return res;
+    }
+
+    function preloadUpcomingBeats(fromIdx) {
+      for (let off = 1; off <= 3; off++) {
+        const idx = fromIdx + off;
+        if (idx < BEATS.length && !ttsCache.has(BEATS[idx].id) && !ttsInFlight.has(BEATS[idx].id)) {
+          fetchCleanedGeminiVoice(BEATS[idx]).catch(() => {});
+        }
+      }
+    }
+
+    // Immediate Page-Load Pre-Fetch of Beat 1 & Beat 2 for 0ms Start!
+    async function warmupInitialVoices() {
+      el.bigPlayIcon.classList.add('hidden');
+      el.bigLoadSpinner.classList.remove('hidden');
+      el.bigPlayText.textContent = 'Pre-loading Studio Voices...';
+      el.preloadSubNote.textContent = 'Decoding Beat 1 & Beat 2 in RAM for instant 0ms start...';
+      setAudioStatus('Pre-loading Beat 1 & 2...', 'loading');
+
+      const p1 = fetchCleanedGeminiVoice(BEATS[0]);
+      const p2 = fetchCleanedGeminiVoice(BEATS[1]);
+
+      const buf1 = await p1;
+      el.bigLoadSpinner.classList.add('hidden');
+      el.bigPlayIcon.classList.remove('hidden');
+
+      if (buf1) {
+        el.bigPlayText.textContent = 'PLAY 3D COMMERCIAL (INSTANT SOUND READY)';
+        el.preloadSubNote.textContent = 'Beat 1 decoded in RAM • 0ms audio start ready';
+        if (!state.isPlaying) {
+          setAudioStatus('Instant Sound Ready • Zero-Hiss', 'ready');
+          el.pauseStateLabel.textContent = 'Ready (0ms start)';
+        }
+      } else {
+        el.bigPlayText.textContent = 'PLAY 3D COMMERCIAL';
+        el.preloadSubNote.textContent = 'Studio ready • Click to launch';
+        if (!state.isPlaying) {
+          setAudioStatus('Ready • Click Play', 'idle');
+          el.pauseStateLabel.textContent = 'Ready';
+        }
+      }
+
+      p2.catch(() => {});
+    }
+
+    function stopActiveAudio() {
+      if (activeVoiceSource) {
+        try {
+          activeVoiceSource.onended = null;
+          activeVoiceSource.stop();
+        } catch (_) {}
+        activeVoiceSource = null;
+      }
+      clearTimeout(state.pauseTimerId);
+      clearTimeout(state.fallbackTimerId);
+      state.isSpeaking = false;
+      state.inBreathPause = false;
+    }
+
+    /* =========================================================================
+       8. TOP ZONE COMPACT ANIMATED SITE ARCHITECTURE TREE (SVG + WEBM MIRROR)
+       - Strictly occupies Top Zone (top: 4% to 32%, max height 28%)
+       - NEVER overlaps Middle 3D Stage characters
+       ========================================================================= */
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function computeCompactTreeLayout(tree, boxX, boxY, boxW, boxH) {
+      const u = boxW / 980;
+      const branches = tree.branches;
+      const count = branches.length;
+      const hasChild = Boolean(tree.childBranch);
+
+      const headerH = 40 * u;
+      const rootW = Math.min(boxW * 0.78, 650 * u);
+      const rootH = 74 * u;
+      const rootX = boxX + (boxW - rootW) * 0.5;
+      const rootY = boxY + headerH + 8 * u;
+
+      const trunkTopY = rootY + rootH;
+      const trunkBusY = trunkTopY + 22 * u;
+      const gridTopY = trunkBusY + 18 * u;
+      const childReserve = hasChild ? 94 * u : 0;
+      const gridBotY = boxY + boxH - 20 * u - childReserve;
+
+      const cols = count === 3 ? 3 : 2;
+      const rows = Math.ceil(count / cols);
+      const rowGap = 12 * u;
+      const colGap = 14 * u;
+      const innerW = boxW - 44 * u;
+      const nodeW = (innerW - (cols - 1) * colGap) / cols;
+      const nodeH = Math.max(58 * u, (gridBotY - gridTopY - (rows - 1) * rowGap) / rows);
+
+      const nodes = branches.map((br, idx) => {
+        const r = Math.floor(idx / cols);
+        const c = idx % cols;
+        const isLastOdd = (count % cols !== 0) && (idx === count - 1);
+        const w = isLastOdd ? innerW : nodeW;
+        const x = boxX + 22 * u + (isLastOdd ? 0 : c * (nodeW + colGap));
+        const y = gridTopY + r * (nodeH + rowGap);
+        return { x, y, w, h: nodeH, cx: x + w * 0.5, title: br.title, desc: br.desc, idx };
+      });
+
+      let childNode = null;
+      if (hasChild) {
+        const pIdx = Math.min(nodes.length - 1, tree.childBranch.parentIdx ?? 0);
+        const parent = nodes[pIdx];
+        const cw = Math.min(innerW, 780 * u);
+        const ch = 68 * u;
+        const cx = boxX + (boxW - cw) * 0.5;
+        const cy = boxY + boxH - ch - 16 * u;
+        childNode = {
+          x: cx, y: cy, w: cw, h: ch,
+          parentX: parent.cx,
+          parentY: parent.y + parent.h,
+          title: tree.childBranch.title,
+          desc: tree.childBranch.desc
+        };
+      }
+
+      return { u, rootX, rootY, rootW, rootH, trunkTopY, trunkBusY, nodes, childNode };
+    }
+
+    function updateTopSvgSiteTree(treeKey) {
+      if (state.activeTreeRenderedKey === treeKey) return;
+      state.activeTreeRenderedKey = treeKey;
+
+      const tree = SITE_TREES[treeKey] || SITE_TREES.masterTree;
+      const accent = tree.accent || '#00F2FE';
+      const boxW = 980;
+      const boxH = tree.childBranch ? 468 : (tree.branches.length >= 6 ? 488 : (tree.branches.length === 3 ? 355 : 420));
+      el.siteTreeSvg.setAttribute('viewBox', `0 0 ${boxW} ${boxH}`);
+
+      const L = computeCompactTreeLayout(tree, 8, 8, boxW - 16, boxH - 16);
+      const u = L.u;
+      const centerX = boxW * 0.5;
+
+      let svg = `
+        <defs>
+          <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <rect x="8" y="8" width="${boxW - 16}" height="${boxH - 16}" rx="28"
+              fill="rgba(7, 14, 28, 0.84)" stroke="${accent}" stroke-width="2.5"/>
+        <text x="34" y="38" fill="${accent}" font-family="Inter, sans-serif"
+              font-size="18" font-weight="800" letter-spacing="1.4">
+          SITE TREE  •  ${escapeXml(tree.label.toUpperCase())}
+        </text>
+        <g class="svg-tree-node" style="animation-delay: 0.02s;">
+          <rect x="${L.rootX}" y="${L.rootY}" width="${L.rootW}" height="${L.rootH}" rx="18"
+                fill="rgba(14, 29, 54, 0.96)" stroke="${accent}" stroke-width="2.5" filter="url(#softGlow)"/>
+          <text x="${centerX}" y="${L.rootY + 31 * u}" text-anchor="middle" fill="#FFFFFF"
+                font-family="Inter, sans-serif" font-size="${28 * u}" font-weight="900">
+            ${escapeXml(tree.rootDomain)}
+          </text>
+          <text x="${centerX}" y="${L.rootY + 57 * u}" text-anchor="middle" fill="#CBD5E1"
+                font-family="Inter, sans-serif" font-size="${18 * u}" font-weight="600">
+            ${escapeXml(tree.rootSub)}
+          </text>
+        </g>
+        <path d="M ${centerX} ${L.trunkTopY} L ${centerX} ${L.trunkBusY}"
+              fill="none" stroke="${accent}" stroke-width="3" class="svg-tree-line"/>
+      `;
+
+      L.nodes.forEach((n, idx) => {
+        const ld = (0.05 + idx * 0.07).toFixed(2);
+        const nd = (0.10 + idx * 0.07).toFixed(2);
+        const compact3 = tree.branches.length === 3;
+        const tSize = (compact3 ? 19 : 22) * u;
+        const dSize = (compact3 ? 15.5 : 17.5) * u;
+        svg += `
+          <path d="M ${centerX} ${L.trunkBusY} L ${n.cx} ${L.trunkBusY} L ${n.cx} ${n.y}"
+                fill="none" stroke="${accent}" stroke-width="2.4" class="svg-tree-line"
+                style="animation-delay:${ld}s;"/>
+          <g class="svg-tree-node" style="animation-delay:${nd}s;">
+            <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="16"
+                  fill="rgba(12, 23, 44, 0.94)" stroke="rgba(255,255,255,0.20)" stroke-width="1.8"/>
+            <circle cx="${n.x + 18 * u}" cy="${n.y + n.h * 0.35}" r="5" fill="${accent}" class="svg-node-dot"/>
+            <text x="${n.x + 32 * u}" y="${n.y + n.h * 0.39}" fill="#FFFFFF"
+                  font-family="Inter, sans-serif" font-size="${tSize}" font-weight="800">
+              ${escapeXml(n.title)}
+            </text>
+            <text x="${n.x + 18 * u}" y="${n.y + n.h * 0.77}" fill="#CBD5E1"
+                  font-family="Inter, sans-serif" font-size="${dSize}" font-weight="500">
+              ${escapeXml(n.desc)}
+            </text>
+          </g>
+        `;
+      });
+
+      if (L.childNode) {
+        const c = L.childNode;
+        const midY = (c.parentY + c.y) * 0.5;
+        const childCx = c.x + c.w * 0.5;
+        svg += `
+          <path d="M ${c.parentX} ${c.parentY} L ${c.parentX} ${midY} L ${childCx} ${midY} L ${childCx} ${c.y}"
+                fill="none" stroke="#6EE7B7" stroke-width="2.8" class="svg-tree-line" style="animation-delay:0.32s;"/>
+          <g class="svg-tree-node" style="animation-delay:0.38s;">
+            <rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="16"
+                  fill="rgba(6, 78, 59, 0.80)" stroke="#6EE7B7" stroke-width="2.4" filter="url(#softGlow)"/>
+            <circle cx="${c.x + 22 * u}" cy="${c.y + c.h * 0.5}" r="5.5" fill="#6EE7B7" class="svg-node-dot"/>
+            <text x="${c.x + 38 * u}" y="${c.y + c.h * 0.42}" fill="#FFFFFF"
+                  font-family="Inter, sans-serif" font-size="${21 * u}" font-weight="900">
+              DEDICATED BRANCH  •  ${escapeXml(c.title)}
+            </text>
+            <text x="${c.x + 38 * u}" y="${c.y + c.h * 0.78}" fill="#D1FAE5"
+                  font-family="Inter, sans-serif" font-size="${17 * u}" font-weight="600">
+              ${escapeXml(c.desc)}
+            </text>
+          </g>
+        `;
+      }
+
+      el.siteTreeSvg.innerHTML = svg;
+    }
+
+    // Canvas Renderer of the Top Site Tree strictly for 1080x1920 WebM Video Export
+    function drawTopSiteTreeToExportCanvas(ctx, W, H, treeKey, nowSec, beatAge) {
+      const tree = SITE_TREES[treeKey] || SITE_TREES.masterTree;
+      const accent = tree.accent || '#00F2FE';
+      const boxX = W * 0.045;
+      const boxY = H * 0.04;
+      const boxW = W * 0.91;
+      const maxH = H * 0.28;
+      const desiredH = tree.childBranch ? 468 : (tree.branches.length >= 6 ? 488 : (tree.branches.length === 3 ? 355 : 420));
+      const boxH = Math.min(maxH, desiredH * (boxW / 980));
+
+      const L = computeCompactTreeLayout(tree, boxX, boxY, boxW, boxH);
+      const u = L.u;
+      const centerX = boxX + boxW * 0.5;
+
+      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28 * u);
+      ctx.fillStyle = 'rgba(7, 14, 28, 0.86)';
+      ctx.fill();
+      ctx.lineWidth = 2.5 * u;
+      ctx.strokeStyle = accent;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 ${18 * u}px Inter, sans-serif`;
+      ctx.fillStyle = accent;
+      ctx.fillText(`SITE TREE  •  ${tree.label.toUpperCase()}`, boxX + 26 * u, boxY + 26 * u);
+
+      // Root Node
+      drawRoundedRect(ctx, L.rootX, L.rootY, L.rootW, L.rootH, 18 * u);
+      ctx.fillStyle = 'rgba(14, 29, 54, 0.96)';
+      ctx.fill();
+      ctx.lineWidth = 2.5 * u;
+      ctx.strokeStyle = accent;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = `900 ${28 * u}px Inter, sans-serif`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(tree.rootDomain, centerX, L.rootY + 28 * u);
+      ctx.font = `600 ${18 * u}px Inter, sans-serif`;
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillText(tree.rootSub, centerX, L.rootY + 54 * u);
+
+      // Trunk Line
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 3 * u;
+      ctx.beginPath();
+      ctx.moveTo(centerX, L.trunkTopY);
+      ctx.lineTo(centerX, L.trunkBusY);
+      ctx.stroke();
+
+      L.nodes.forEach((n, idx) => {
+        const reveal = Math.min(1, Math.max(0.30, (beatAge - idx * 0.06) / 0.22));
+        const compact3 = tree.branches.length === 3;
+        const tSize = (compact3 ? 19 : 22) * u;
+        const dSize = (compact3 ? 15.5 : 17.5) * u;
+
+        ctx.save();
+        ctx.globalAlpha = 0.88 * reveal;
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2.4 * u;
+        ctx.beginPath();
+        ctx.moveTo(centerX, L.trunkBusY);
+        ctx.lineTo(n.cx, L.trunkBusY);
+        ctx.lineTo(n.cx, n.y);
+        ctx.stroke();
+
+        drawRoundedRect(ctx, n.x, n.y, n.w, n.h, 16 * u);
+        ctx.fillStyle = 'rgba(12, 23, 44, 0.94)';
+        ctx.fill();
+        ctx.lineWidth = 1.8 * u;
+        ctx.strokeStyle = 'rgba(255,255,255,0.20)';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(n.x + 18 * u, n.y + n.h * 0.35, 5 * u, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 ${tSize}px Inter, sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(n.title, n.x + 32 * u, n.y + n.h * 0.36);
+
+        ctx.font = `500 ${dSize}px Inter, sans-serif`;
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText(n.desc, n.x + 18 * u, n.y + n.h * 0.74);
+        ctx.restore();
+      });
+
+      if (L.childNode) {
+        const c = L.childNode;
+        const midY = (c.parentY + c.y) * 0.5;
+        const childCx = c.x + c.w * 0.5;
+        ctx.save();
+        ctx.strokeStyle = '#6EE7B7';
+        ctx.lineWidth = 2.8 * u;
+        ctx.beginPath();
+        ctx.moveTo(c.parentX, c.parentY);
+        ctx.lineTo(c.parentX, midY);
+        ctx.lineTo(childCx, midY);
+        ctx.lineTo(childCx, c.y);
+        ctx.stroke();
+
+        drawRoundedRect(ctx, c.x, c.y, c.w, c.h, 16 * u);
+        ctx.fillStyle = 'rgba(6, 78, 59, 0.84)';
+        ctx.fill();
+        ctx.lineWidth = 2.4 * u;
+        ctx.strokeStyle = '#6EE7B7';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(c.x + 22 * u, c.y + c.h * 0.5, 5.5 * u, 0, Math.PI * 2);
+        ctx.fillStyle = '#6EE7B7';
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = `900 ${21 * u}px Inter, sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(`DEDICATED BRANCH  •  ${c.title}`, c.x + 38 * u, c.y + c.h * 0.38);
+
+        ctx.font = `600 ${17 * u}px Inter, sans-serif`;
+        ctx.fillStyle = '#D1FAE5';
+        ctx.fillText(c.desc, c.x + 38 * u, c.y + c.h * 0.75);
+        ctx.restore();
+      }
+    }
+
+    /* =========================================================================
+       9. THREE.JS r168 SCENE:
+          - UNIFORM SINGLE-COLOR FACE SHADER (<= 7% subtle edge softness)
+          - HIGH HAIRLINE RULE (forehead y: +0.08..+0.25 100% uncovered skin)
+          - ICONIC ANIMATED 3D ZENVQ LOGO SCULPTURE AT (0, 1.95, -3.6)
+          - LUXURY SKYSCRAPER BOARDROOM HQ (ZERO DUPLICATE SITE TREE SCREEN)
+       ========================================================================= */
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let controls = null;
+    let logoAccentLight = null;
+    let tableGlowStripMat = null;
+    let floorStripMat = null;
+    let logoSculptureGroup = null;
+    let logoPrismGroup = null;
+    let logoNeonOutlineMat = null;
+    let logoPrismMat = null;
+    let logoRings = [];
+    let logoOrbMats = [];
+    let logoMotes = null;
+    let logoMotesBaseY = null;
+    const charRigs = {};
+    let threeReady = false;
+
+    const camPosCurrent = new THREE.Vector3(-0.45, 1.95, 5.45);
+    const camLookCurrent = new THREE.Vector3(0.0, 1.66, 0.0);
+    let camFovCurrent = 42;
+
+    // 100% Uniform Single-Color Symmetrical Shader (<= 7% subtle rim softness ONLY at silhouette)
+    // Completely immune to directional shadows, left/right splits, top/bottom splits & hologram bleed!
+    function createUniformSkinMaterial(hexColor, minShade = 0.93) {
+      return new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: { value: hexToSrgbVec3(hexColor) },
+          uMinShade: { value: minShade }
+        },
+        vertexShader: `
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
+          void main() {
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            vNormal = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mvPos.xyz);
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform float uMinShade;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
+          void main() {
+            float ndv = clamp(dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0);
+            float shade = mix(uMinShade, 1.0, smoothstep(0.0, 0.35, ndv));
+            gl_FragColor = vec4(uColor * shade, 1.0);
+          }
+        `,
+        toneMapped: false
+      });
+    }
+
+    // Handsome Pixar/Apple-Memoji Continuous Head Geometry centered at (0, 0, 0)
+    // Top of skull y = +0.39, Forehead y = +0.08..+0.25 (z > 0), Eyes y = +0.02, Mouth y = -0.15, Chin y = -0.34
+    function createHandsomeHeadGeometry() {
+      const geo = new THREE.SphereGeometry(0.34, 48, 36);
+      const pos = geo.attributes.position;
+
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i);
+        let y = pos.getY(i);
+        let z = pos.getZ(i);
+        const ny = y / 0.34; // -1..+1
+
+        if (ny > 0.15) {
+          // Smooth rounded cranium & open forehead
+          x *= 0.94;
+          y *= 1.12;
+          z *= 1.02;
+        } else if (ny >= -0.20) {
+          // Friendly sculpted cheekbones
+          x *= 0.95;
+          y *= 1.06;
+          z *= 1.02;
+        } else {
+          // Clean handsome jawline tapering smoothly to rounded chin
+          const jawT = Math.min(1, (-ny - 0.20) / 0.80);
+          x *= 0.95 * (1.0 - jawT * 0.34);
+          y *= 1.02;
+          z *= 1.02 * (1.0 - jawT * 0.12);
+          if (z > 0) z += Math.sin(jawT * Math.PI) * 0.016;
+        }
+
+        pos.setXYZ(i, x, y, z);
+      }
+
+      geo.computeVertexNormals();
+      geo.computeBoundingSphere();
+      return geo;
+    }
+
+    function createStudioEnvironment(glRenderer) {
+      const pmrem = new THREE.PMREMGenerator(glRenderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x132038);
+
+      const panelGeo = new THREE.PlaneGeometry(10, 6);
+      const topPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xe6f2ff, side: THREE.DoubleSide }));
+      topPanel.position.set(0, 6.5, 0);
+      topPanel.rotation.x = Math.PI / 2;
+      envScene.add(topPanel);
+
+      const warmPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xffe4c4, side: THREE.DoubleSide }));
+      warmPanel.position.set(5, 2.5, 5);
+      warmPanel.lookAt(0, 1.4, 0);
+      envScene.add(warmPanel);
+
+      const cyanPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0x5beeff, side: THREE.DoubleSide }));
+      cyanPanel.position.set(-5, 2.5, -3);
+      cyanPanel.lookAt(0, 1.4, 0);
+      envScene.add(cyanPanel);
+
+      const rt = pmrem.fromScene(envScene, 0.04);
+      pmrem.dispose();
+      return rt.texture;
+    }
+
+    function createPolishedFloorTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#09101d';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.07)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i <= 512; i += 128) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(6, 6);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createBokehSkylineTexture(warmBias) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#081020';
+      ctx.fillRect(0, 0, 256, 512);
+
+      const cols = 7, rows = 22;
+      const cw = 256 / cols, ch = 512 / rows;
+      for (let r = 1; r < rows - 1; r++) {
+        if ((r * 7) % 5 === 0) continue;
+        for (let col = 0; col < cols; col++) {
+          if ((r * 3 + col * 5) % 4 === 0) continue;
+          const warm = ((r + col) % 3 === 0) ? warmBias > 0.45 : warmBias > 0.65;
+          const cx = col * cw + cw * 0.5;
+          const cy = r * ch + ch * 0.5;
+          const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, cw * 0.42);
+          grad.addColorStop(0, warm ? 'rgba(255, 224, 170, 0.52)' : 'rgba(165, 232, 255, 0.46)');
+          grad.addColorStop(1, 'rgba(8, 16, 32, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(col * cw, r * ch, cw, ch);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createZenVQPlaqueTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 280;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 1024, 280);
+
+      drawRoundedRect(ctx, 18, 18, 988, 244, 48);
+      const bg = ctx.createLinearGradient(0, 18, 0, 262);
+      bg.addColorStop(0, 'rgba(8, 20, 42, 0.88)');
+      bg.addColorStop(1, 'rgba(4, 11, 24, 0.94)');
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.88)';
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 112px Inter, sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('ZENVQ', 512, 110);
+
+      ctx.font = '700 46px Inter, sans-serif';
+      ctx.fillStyle = '#67E8F9';
+      ctx.fillText('zenvq.com', 512, 206);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function createSoftGlowSprite() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+      g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      g.addColorStop(0.35, 'rgba(103, 232, 249, 0.65)');
+      g.addColorStop(1, 'rgba(0, 242, 254, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function buildLuxuryBoardroomAndHeroLogo() {
+      const hq = new THREE.Group();
+      scene.add(hq);
+
+      // 1. Dark Polished Obsidian Floor + Subtle Guide Strips
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        new THREE.MeshStandardMaterial({
+          map: createPolishedFloorTexture(),
+          color: 0x10182b,
+          roughness: 0.22,
+          metalness: 0.45
+        })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      hq.add(floor);
+
+      floorStripMat = new THREE.MeshStandardMaterial({
+        color: 0x00f2fe,
+        emissive: 0x00f2fe,
+        emissiveIntensity: 1.2,
+        roughness: 0.2
+      });
+      [-2.4, 2.4].forEach((x) => {
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.008, 11), floorStripMat);
+        strip.position.set(x, 0.004, -1.2);
+        hq.add(strip);
+      });
+
+      // 2. Curved Dark Obsidian-Glass Conference Table with Brushed Aluminum Edge Trim
+      const tableGroup = new THREE.Group();
+      tableGroup.position.set(0, 0, 0.72);
+      hq.add(tableGroup);
+
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0b1629,
+        roughness: 0.08,
+        metalness: 0.25,
+        transmission: 0.22,
+        transparent: true,
+        opacity: 0.90,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08
+      });
+      const aluminumMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.22, metalness: 0.88 });
+      const anodizedMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.34, metalness: 0.68 });
+
+      const tableTop = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.65, 2.65, 0.072, 48, 1, false, -Math.PI * 0.42, Math.PI * 0.84),
+        glassMat
+      );
+      tableTop.scale.set(1.26, 1, 0.52);
+      tableTop.position.set(0, 0.72, 0.36);
+      tableGroup.add(tableTop);
+
+      const tableRim = new THREE.Mesh(new THREE.TorusGeometry(2.66, 0.026, 12, 48, Math.PI * 0.84), aluminumMat);
+      tableRim.rotation.x = Math.PI / 2;
+      tableRim.rotation.z = -Math.PI * 0.92;
+      tableRim.scale.set(1.26, 0.52, 1);
+      tableRim.position.set(0, 0.72, 0.36);
+      tableGroup.add(tableRim);
+
+      tableGlowStripMat = new THREE.MeshStandardMaterial({
+        color: 0x00f2fe,
+        emissive: 0x00f2fe,
+        emissiveIntensity: 1.25,
+        roughness: 0.2
+      });
+      const glowLine = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.014, 0.024), tableGlowStripMat);
+      glowLine.position.set(0, 0.682, 0.42);
+      tableGroup.add(glowLine);
+
+      [-1.32, 1.32].forEach((x) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.21, 0.70, 20), anodizedMat);
+        leg.position.set(x, 0.35, 0.26);
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.05, 20), aluminumMat);
+        collar.position.set(x, 0.68, 0.26);
+        tableGroup.add(leg, collar);
+      });
+
+      // Minimalist Laptops & Ceramic Mugs
+      [-0.88, 0.90].forEach((lx, idx) => {
+        const laptop = new THREE.Group();
+        laptop.position.set(lx, 0.76, 0.16 + idx * 0.03);
+        laptop.rotation.y = idx === 0 ? 0.28 : -0.32;
+        const base = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.014, 0.25), aluminumMat);
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.23, 0.011), anodizedMat);
+        lid.position.set(0, 0.115, -0.125);
+        lid.rotation.x = -0.18;
+        const screen = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.34, 0.195),
+          new THREE.MeshBasicMaterial({ color: idx === 0 ? 0x38bdf8 : 0x34d399, transparent: true, opacity: 0.48 })
+        );
+        screen.position.set(0, 0.115, -0.118);
+        screen.rotation.x = -0.18;
+        laptop.add(base, lid, screen);
+        tableGroup.add(laptop);
+
+        const mug = new THREE.Group();
+        mug.position.set(lx + (idx === 0 ? 0.32 : -0.32), 0.81, 0.24);
+        const mugMat = new THREE.MeshStandardMaterial({ color: idx === 0 ? 0xf8fafc : 0x334155, roughness: 0.22, metalness: 0.08 });
+        mug.add(new THREE.Mesh(new THREE.CylinderGeometry(0.040, 0.035, 0.095, 16), mugMat));
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.007, 8, 14, Math.PI), mugMat);
+        handle.rotation.z = -Math.PI / 2;
+        handle.position.set(0.039, 0, 0);
+        mug.add(handle);
+        tableGroup.add(mug);
+      });
+
+      // 3. Floor-to-Ceiling Architectural Tinted Windows & Soft Distant Night Skyline Bokeh
+      const pillarMat = new THREE.MeshStandardMaterial({ color: 0x0e1628, roughness: 0.36, metalness: 0.56 });
+      const warmCoveMat = new THREE.MeshStandardMaterial({
+        color: 0xffe4bd,
+        emissive: 0xffc478,
+        emissiveIntensity: 1.25
+      });
+
+      [-4.6, -2.55, 2.55, 4.6].forEach((cx) => {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.34, 7.2, 0.42), pillarMat);
+        col.position.set(cx, 3.6, -5.8);
+        hq.add(col);
+        const cove = new THREE.Mesh(new THREE.BoxGeometry(0.03, 6.8, 0.04), warmCoveMat);
+        cove.position.set(cx + (cx < 0 ? 0.175 : -0.175), 3.6, -5.62);
+        hq.add(cove);
+      });
+
+      const mullionMat = new THREE.MeshStandardMaterial({ color: 0x0b1222, roughness: 0.3, metalness: 0.78 });
+      for (let mx = -6.4; mx <= 6.4; mx += 1.6) {
+        const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.05, 7.4, 0.08), mullionMat);
+        mullion.position.set(mx, 3.7, -6.2);
+        hq.add(mullion);
+      }
+      const transom = new THREE.Mesh(new THREE.BoxGeometry(15, 0.10, 0.12), mullionMat);
+      transom.position.set(0, 4.8, -6.2);
+      hq.add(transom);
+
+      const skyC = document.createElement('canvas');
+      skyC.width = 64;
+      skyC.height = 256;
+      const sctx = skyC.getContext('2d');
+      const sgrad = sctx.createLinearGradient(0, 0, 0, 256);
+      sgrad.addColorStop(0, '#040916');
+      sgrad.addColorStop(0.55, '#0b1b38');
+      sgrad.addColorStop(0.86, '#132e54');
+      sgrad.addColorStop(1, '#1b3f66');
+      sctx.fillStyle = sgrad;
+      sctx.fillRect(0, 0, 64, 256);
+      const skyTex = new THREE.CanvasTexture(skyC);
+      skyTex.colorSpace = THREE.SRGBColorSpace;
+      const skyWall = new THREE.Mesh(new THREE.PlaneGeometry(52, 26), new THREE.MeshBasicMaterial({ map: skyTex }));
+      skyWall.position.set(0, 4.6, -22);
+      hq.add(skyWall);
+
+      const bokehWarm = createBokehSkylineTexture(0.75);
+      const bokehCool = createBokehSkylineTexture(0.32);
+      const towers = [
+        [-11.5, 9.8, -14.2, 2.3, 2.0, true],
+        [-8.4, 12.8, -15.4, 2.2, 2.2, false],
+        [-5.6, 8.8, -13.0, 2.0, 1.8, true],
+        [-3.0, 14.2, -16.8, 2.4, 2.2, true],
+        [0.0, 11.4, -17.5, 2.4, 2.0, false],
+        [3.1, 14.6, -16.6, 2.4, 2.2, true],
+        [5.9, 9.6, -13.4, 2.1, 1.9, false],
+        [8.6, 12.4, -15.2, 2.3, 2.2, true],
+        [11.4, 9.2, -13.8, 2.2, 2.0, true]
+      ];
+      towers.forEach(([x, h, z, w, d, warm]) => {
+        const mat = new THREE.MeshStandardMaterial({
+          color: 0x0b1529,
+          emissive: warm ? 0xffd194 : 0x8be2ff,
+          emissiveMap: warm ? bokehWarm : bokehCool,
+          emissiveIntensity: 0.72,
+          roughness: 0.5,
+          metalness: 0.3
+        });
+        const tower = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        tower.position.set(x, h * 0.5 - 3.4, z);
+        hq.add(tower);
+      });
+
+      // 4. ICONIC BESPOKE ANIMATED 3D ZENVQ LOGO SCULPTURE AT (0, 1.95, -3.6)
+      // ZERO duplicate Site Tree screen behind characters!
+      logoSculptureGroup = new THREE.Group();
+      logoSculptureGroup.position.set(0, 1.95, -3.6);
+      hq.add(logoSculptureGroup);
+
+      // Thick Beveled Obsidian-and-Glass "Z" Prism + Luminous Neon Edge Outline
+      logoPrismGroup = new THREE.Group();
+      logoPrismGroup.position.y = 0.22;
+      logoSculptureGroup.add(logoPrismGroup);
+
+      const zShape = new THREE.Shape();
+      zShape.moveTo(-0.42, 0.44);
+      zShape.lineTo(0.42, 0.44);
+      zShape.lineTo(0.42, 0.26);
+      zShape.lineTo(-0.12, -0.26);
+      zShape.lineTo(0.42, -0.26);
+      zShape.lineTo(0.42, -0.44);
+      zShape.lineTo(-0.42, -0.44);
+      zShape.lineTo(-0.42, -0.26);
+      zShape.lineTo(0.12, 0.26);
+      zShape.lineTo(-0.42, 0.26);
+      zShape.closePath();
+
+      const zGeo = new THREE.ExtrudeGeometry(zShape, {
+        depth: 0.16,
+        bevelEnabled: true,
+        bevelThickness: 0.032,
+        bevelSize: 0.026,
+        bevelSegments: 4
+      });
+      zGeo.center();
+
+      logoPrismMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0b1a34,
+        emissive: 0x00f2fe,
+        emissiveIntensity: 0.42,
+        roughness: 0.08,
+        metalness: 0.82,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06
+      });
+      const zPrismMesh = new THREE.Mesh(zGeo, logoPrismMat);
+      logoPrismGroup.add(zPrismMesh);
+
+      // Luminous Breathing Neon Edge Frame around the Beveled Z
+      const edgeGeo = new THREE.EdgesGeometry(zGeo, 24);
+      logoNeonOutlineMat = new THREE.LineBasicMaterial({
+        color: 0x00f2fe,
+        transparent: true,
+        opacity: 0.95
+      });
+      const zEdgeLines = new THREE.LineSegments(edgeGeo, logoNeonOutlineMat);
+      zEdgeLines.scale.setScalar(1.012);
+      logoPrismGroup.add(zEdgeLines);
+
+      // Three Counter-Tilted Thin Orbital Energy Rings + Glowing Pulse Light Orbs
+      logoRings = [];
+      logoOrbMats = [];
+      const ringSpecs = [
+        { r: 0.80, tube: 0.012, rx: Math.PI * 0.36, ry: 0.22, speed: 0.58 },
+        { r: 0.98, tube: 0.010, rx: -Math.PI * 0.34, ry: -0.35, speed: -0.46 },
+        { r: 1.16, tube: 0.009, rx: Math.PI * 0.46, ry: 0.62, speed: 0.34 }
+      ];
+      ringSpecs.forEach((sp) => {
+        const ringHolder = new THREE.Group();
+        ringHolder.position.y = 0.22;
+        ringHolder.rotation.set(sp.rx, sp.ry, 0);
+        logoSculptureGroup.add(ringHolder);
+
+        const rMat = new THREE.MeshBasicMaterial({
+          color: 0x00f2fe,
+          transparent: true,
+          opacity: 0.52
+        });
+        const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(sp.r, sp.tube, 12, 72), rMat);
+        ringHolder.add(ringMesh);
+
+        // Two Glowing Pulse Light Orbs riding opposite sides of each ring
+        const orbMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        logoOrbMats.push(rMat);
+        [0, Math.PI].forEach((ang) => {
+          const orb = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), orbMat);
+          orb.position.set(Math.cos(ang) * sp.r, Math.sin(ang) * sp.r, 0);
+          const halo = new THREE.Mesh(
+            new THREE.SphereGeometry(0.068, 12, 12),
+            new THREE.MeshBasicMaterial({ color: 0x00f2fe, transparent: true, opacity: 0.38 })
+          );
+          orb.add(halo);
+          ringMesh.add(orb);
+        });
+
+        logoRings.push({ ringMesh, speed: sp.speed, haloMats: ringMesh.children.map((o) => o.children[0].material) });
+      });
+
+      // High-Resolution Illuminated Architectural Brand Plaque: ZENVQ / zenvq.com
+      const plaqueTex = createZenVQPlaqueTexture();
+      const plaquePlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.72, 0.47),
+        new THREE.MeshBasicMaterial({ map: plaqueTex, transparent: true, opacity: 0.96 })
+      );
+      plaquePlane.position.set(0, -0.78, 0.14);
+      logoSculptureGroup.add(plaquePlane);
+
+      // Subtle Floating Volumetric Light Motes Rising Gently Behind the Logo
+      const moteCount = 46;
+      const motePositions = new Float32Array(moteCount * 3);
+      logoMotesBaseY = new Float32Array(moteCount);
+      for (let i = 0; i < moteCount; i++) {
+        // Deterministic spatial distribution (no audio randomness; clean visual scatter)
+        const a = (i * 137.508) * (Math.PI / 180);
+        const rad = 0.55 + ((i * 29) % 100) / 100 * 1.45;
+        motePositions[i * 3] = Math.cos(a) * rad;
+        const by = -0.9 + ((i * 41) % 100) / 100 * 2.4;
+        motePositions[i * 3 + 1] = by;
+        logoMotesBaseY[i] = by;
+        motePositions[i * 3 + 2] = -0.35 - ((i * 19) % 100) / 100 * 0.9;
+      }
+      const moteGeo = new THREE.BufferGeometry();
+      moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
+      const moteMat = new THREE.PointsMaterial({
+        map: createSoftGlowSprite(),
+        color: 0x67e8f9,
+        size: 0.16,
+        transparent: true,
+        opacity: 0.65,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      logoMotes = new THREE.Points(moteGeo, moteMat);
+      logoSculptureGroup.add(logoMotes);
+    }
+
+    const SHARED_HANDSOME_HEAD_GEO = createHandsomeHeadGeometry();
+
+    // Build Clean-Shaven, Uniform Single-Color, HIGH-HAIRLINE Handsome 3D Executive
+    function buildHandsomeExecutive(cfg) {
+      const root = new THREE.Group();
+      root.userData = {
+        id: cfg.id,
+        blinkTimer: 1.5 + (cfg.name.length * 0.37) % 2.1,
+        blinkProg: 0,
+        doubleBlink: false,
+        saccadeTimer: 1.7 + (cfg.name.length * 0.29) % 1.9,
+        saccadeX: 0,
+        saccadeY: 0
+      };
+
+      // ONE Uniform Symmetrical Skin Shader (<= 7% subtle edge softness ONLY)
+      const skinMat = createUniformSkinMaterial(cfg.skinHex, 0.93);
+      // Warm darker-skin lip rim (NEVER bright red/joker!)
+      const lipMat = createUniformSkinMaterial(computeNaturalLipHex(cfg.skinHex), 0.92);
+      // Distinct Rich Natural Hair & Eyebrow Material
+      const hairMat = createUniformSkinMaterial(cfg.hairHex, 0.80);
+
+      // Unlit Crisp Friendly Eye & Mouth Interior Materials
+      const scleraMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+      const irisMat = new THREE.MeshBasicMaterial({ color: cfg.irisHex });
+      const pupilMat = new THREE.MeshBasicMaterial({ color: 0x0F131B });
+      const catchMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+      const innerMouthMat = new THREE.MeshBasicMaterial({ color: 0x3D1E22 });
+      const teethMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+      const tongueMat = new THREE.MeshBasicMaterial({ color: 0xA66266 });
+
+      // Executive Tailored Clothing Materials
+      const jacketMat = new THREE.MeshStandardMaterial({ color: cfg.jacketHex, roughness: 0.46, metalness: 0.12 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: cfg.shirtHex, roughness: 0.56, metalness: 0.04 });
+      const trouserMat = new THREE.MeshStandardMaterial({ color: 0x151E2E, roughness: 0.54, metalness: 0.10 });
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: cfg.accentHex, emissive: cfg.accentHex, emissiveIntensity: 0.9, roughness: 0.2, metalness: 0.4
+      });
+
+      // Lower Seated Base (hidden cleanly below glass table surface y=0.72)
+      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.33, 0.48, 22), trouserMat);
+      pelvis.position.y = 0.24;
+      root.add(pelvis);
+
+      // Torso Pivot at y = 0.46
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 0.46, 0);
+      root.add(torsoGroup);
+
+      // Tailored Blazer (shoulders around world y = 1.18)
+      const torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.28, 0.72, 24), jacketMat);
+      torsoMesh.position.y = 0.36;
+      torsoGroup.add(torsoMesh);
+
+      const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.36, 22, 14), jacketMat);
+      shoulders.scale.set(1.22, 0.45, 0.78);
+      shoulders.position.y = 0.69;
+      torsoGroup.add(shoulders);
+
+      const shirt = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.10, 0.46, 18), shirtMat);
+      shirt.scale.set(1, 1, 0.42);
+      shirt.position.set(0, 0.50, 0.232);
+      torsoGroup.add(shirt);
+
+      if (cfg.tieHex) {
+        const tieMat = new THREE.MeshStandardMaterial({ color: cfg.tieHex, roughness: 0.42, metalness: 0.12 });
+        const knot = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.052, 0.03), tieMat);
+        knot.position.set(0, 0.68, 0.288);
+        knot.rotation.z = Math.PI / 4;
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.31, 0.018), tieMat);
+        blade.position.set(0, 0.50, 0.290);
+        torsoGroup.add(knot, blade);
+      }
+
+      [-1, 1].forEach((side) => {
+        const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.45, 0.072), jacketMat);
+        lapel.position.set(side * 0.145, 0.50, 0.268);
+        lapel.rotation.z = side * -0.18;
+        torsoGroup.add(lapel);
+      });
+      if (cfg.lapelPin) {
+        const pin = new THREE.Mesh(new THREE.OctahedronGeometry(0.022, 0), accentMat);
+        pin.position.set(0.165, 0.58, 0.312);
+        torsoGroup.add(pin);
+      }
+
+      // Uniform-Skin Neck -> Head Pivot centered at world y = 1.56 (torso y = 1.10)
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.120, 0.24, 20), skinMat);
+      neck.position.set(0, 0.82, 0);
+      torsoGroup.add(neck);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.10, 0);
+      torsoGroup.add(headGroup);
+
+      // 1. CONTINUOUS UNIFORM-SKIN HEAD CENTERED AT (0, 0, 0)
+      const headMesh = new THREE.Mesh(SHARED_HANDSOME_HEAD_GEO, skinMat);
+      headGroup.add(headMesh);
+
+      // Uniform-Skin Ears & Subtle Sculpted Nose
+      [-1, 1].forEach((side) => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.058, 14, 12), skinMat);
+        ear.scale.set(0.42, 1.08, 0.66);
+        ear.position.set(side * 0.322, -0.01, -0.015);
+        headGroup.add(ear);
+      });
+      const noseBridge = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, 0.052, 8, 12), skinMat);
+      noseBridge.position.set(0, -0.025, 0.335);
+      noseBridge.rotation.x = -0.14;
+      const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.030, 14, 12), skinMat);
+      noseTip.scale.set(0.95, 0.80, 0.88);
+      noseTip.position.set(0, -0.062, 0.354);
+      headGroup.add(noseBridge, noseTip);
+
+      // 2. FRIENDLY PIXAR/MEMOJI EYES at y = +0.02, x = ±0.125, z = +0.305 (front surface +0.34)
+      const eyePivots = [];
+      const eyelids = [];
+      [-1, 1].forEach((side) => {
+        const socket = new THREE.Group();
+        socket.position.set(side * 0.125, 0.02, 0.295);
+        headGroup.add(socket);
+
+        const eyeball = new THREE.Mesh(new THREE.SphereGeometry(0.054, 22, 16), scleraMat);
+        eyeball.scale.set(1.04, 0.94, 0.92);
+        socket.add(eyeball);
+
+        const pPivot = new THREE.Group();
+        socket.add(pPivot);
+        eyePivots.push(pPivot);
+
+        const iris = new THREE.Mesh(new THREE.SphereGeometry(0.031, 18, 14), irisMat);
+        iris.scale.set(1, 1, 0.48);
+        iris.position.set(0, 0, 0.039);
+        pPivot.add(iris);
+
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.016, 16, 12), pupilMat);
+        pupil.scale.set(1, 1, 0.44);
+        pupil.position.set(0, 0, 0.049);
+        pPivot.add(pupil);
+
+        // Bright Specular Catchlights
+        const catchBig = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 10, 10), catchMat);
+        catchBig.position.set(0.011, 0.012, 0.057);
+        const catchSmall = new THREE.Mesh(new THREE.SphereGeometry(0.0040, 8, 8), catchMat);
+        catchSmall.position.set(-0.009, -0.009, 0.057);
+        pPivot.add(catchBig, catchSmall);
+
+        // Smooth Uniform-Skin Eyelids for Natural Double-Blinking
+        const lid = new THREE.Mesh(
+          new THREE.SphereGeometry(0.058, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.52),
+          skinMat
+        );
+        lid.scale.set(1.04, 0.96, 0.95);
+        lid.rotation.x = -0.92;
+        lid.position.y = 0.006;
+        socket.add(lid);
+        eyelids.push(lid);
+      });
+
+      // 3. CLEAN NATURAL EYEBROW ARCHES at y = +0.12 ON CLEAN UNCOVERED FOREHEAD SKIN
+      const brows = [];
+      [-1, 1].forEach((side) => {
+        const browGroup = new THREE.Group();
+        browGroup.position.set(side * 0.125, 0.120, 0.318);
+        headGroup.add(browGroup);
+
+        const arch = new THREE.Mesh(
+          new THREE.TorusGeometry(0.072, 0.0095, 8, 18, Math.PI * 0.46),
+          hairMat
+        );
+        arch.rotation.z = Math.PI * 0.27;
+        arch.position.y = -0.060;
+        browGroup.add(arch);
+        brows.push(browGroup);
+      });
+
+      // Thin Sleek Glasses (Never Covering Eyebrows at y=+0.12!)
+      if (cfg.glasses === 'roundGold') {
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfcd34d, roughness: 0.18, metalness: 0.90 });
+        const lensMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.08 });
+        [-1, 1].forEach((side) => {
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(0.074, 0.006, 10, 28), goldMat);
+          rim.position.set(side * 0.126, 0.018, 0.358);
+          const lens = new THREE.Mesh(new THREE.CircleGeometry(0.070, 22), lensMat);
+          lens.position.set(side * 0.126, 0.018, 0.356);
+          headGroup.add(rim, lens);
+        });
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.098, 0.0065, 0.0065), goldMat);
+        bridge.position.set(0, 0.022, 0.359);
+        headGroup.add(bridge);
+      } else if (cfg.glasses === 'rectSilver') {
+        const silverMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.20, metalness: 0.92 });
+        const lensMat = new THREE.MeshBasicMaterial({ color: 0xd1fae5, transparent: true, opacity: 0.08 });
+        [-1, 1].forEach((side) => {
+          const cx = side * 0.128;
+          const topB = new THREE.Mesh(new THREE.BoxGeometry(0.146, 0.007, 0.007), silverMat);
+          topB.position.set(cx, 0.064, 0.360);
+          const botB = new THREE.Mesh(new THREE.BoxGeometry(0.146, 0.006, 0.007), silverMat);
+          botB.position.set(cx, -0.028, 0.360);
+          const leftB = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.098, 0.007), silverMat);
+          leftB.position.set(cx - 0.070, 0.018, 0.360);
+          const rightB = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.098, 0.007), silverMat);
+          rightB.position.set(cx + 0.070, 0.018, 0.360);
+          const lens = new THREE.Mesh(new THREE.PlaneGeometry(0.134, 0.086), lensMat);
+          lens.position.set(cx, 0.018, 0.358);
+          headGroup.add(topB, botB, leftB, rightB, lens);
+        });
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.106, 0.007, 0.007), silverMat);
+        bridge.position.set(0, 0.032, 0.361);
+        headGroup.add(bridge);
+      }
+
+      // 4. HIGH-HAIRLINE MODERN STYLIZED HAIR (STRICTLY y >= +0.26 IN FRONT & WRAPPING BACK z < -0.04)
+      // Forehead (y: +0.08 to +0.25, z > 0) stays 100% OPEN UNIFORM SKIN — ZERO helmet/2-color forehead!
+      const hairGroup = new THREE.Group();
+      headGroup.add(hairGroup);
+
+      // Rear Skull Hair Shell (Strictly behind z = -0.06, never touching the front face!)
+      const backHair = new THREE.Mesh(
+        new THREE.SphereGeometry(0.342, 24, 18, Math.PI, Math.PI, 0.15, Math.PI * 0.72),
+        hairMat
+      );
+      backHair.scale.set(0.96, 1.06, 1.02);
+      backHair.position.set(0, 0.04, -0.055);
+      hairGroup.add(backHair);
+
+      // High Upper-Temple Side Taper (strictly behind z = -0.03 and above ear)
+      [-1, 1].forEach((side) => {
+        const temple = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.14, 8, 12), hairMat);
+        temple.scale.set(0.55, 1.0, 1.05);
+        temple.position.set(side * 0.295, 0.16, -0.095);
+        temple.rotation.z = side * 0.14;
+        hairGroup.add(temple);
+      });
+
+      // Crown Volume (strictly at y >= +0.28 so front hairline clears y = +0.26 cleanly!)
+      const crownBase = new THREE.Mesh(new THREE.SphereGeometry(0.255, 22, 16), hairMat);
+      crownBase.scale.set(1.16, 0.44, 1.12);
+      crownBase.position.set(0, 0.355, -0.03);
+      hairGroup.add(crownBase);
+
+      // Distinct Stylish Top Hair Sculpt per Executive (all positioned cleanly at y >= +0.30)
+      if (cfg.hairStyle === 'quiff' || cfg.hairStyle === 'sweptback') {
+        const quiff = new THREE.Mesh(new THREE.SphereGeometry(0.155, 18, 14), hairMat);
+        quiff.scale.set(1.48, 0.58, 1.18);
+        quiff.position.set(0.03, 0.388, 0.06);
+        quiff.rotation.z = -0.10;
+        const sideLift = new THREE.Mesh(new THREE.SphereGeometry(0.118, 16, 12), hairMat);
+        sideLift.scale.set(1.25, 0.54, 1.08);
+        sideLift.position.set(-0.14, 0.355, 0.02);
+        hairGroup.add(quiff, sideLift);
+      } else if (cfg.hairStyle === 'sidesweep') {
+        const sweep = new THREE.Mesh(new THREE.SphereGeometry(0.148, 18, 14), hairMat);
+        sweep.scale.set(1.58, 0.52, 1.12);
+        sweep.position.set(-0.04, 0.378, 0.05);
+        sweep.rotation.z = 0.14;
+        const accentLock = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 12), hairMat);
+        accentLock.scale.set(1.20, 0.52, 1.05);
+        accentLock.position.set(0.15, 0.352, 0.01);
+        hairGroup.add(sweep, accentLock);
+      } else if (cfg.hairStyle === 'layered') {
+        [
+          [-0.14, 0.358, 0.04, 0.102],
+          [0.01, 0.398, 0.07, 0.122],
+          [0.14, 0.352, 0.02, 0.096]
+        ].forEach(([x, y, z, r]) => {
+          const tuft = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), hairMat);
+          tuft.scale.set(1.25, 0.56, 1.08);
+          tuft.position.set(x, y, z);
+          hairGroup.add(tuft);
+        });
+      } else if (cfg.hairStyle === 'cropfade') {
+        const crop = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.275, 0.115, 24), hairMat);
+        crop.position.set(0, 0.378, -0.02);
+        hairGroup.add(crop);
+      } else if (cfg.hairStyle === 'exec') {
+        const neat = new THREE.Mesh(new THREE.SphereGeometry(0.145, 18, 14), hairMat);
+        neat.scale.set(1.52, 0.50, 1.14);
+        neat.position.set(0.02, 0.374, 0.04);
+        hairGroup.add(neat);
+      }
+
+      // 5. NATURAL FRIENDLY MOUTH AT y = -0.15, z = +0.322 (6-Viseme Audio Lip-Sync)
+      const mouthGroup = new THREE.Group();
+      mouthGroup.position.set(0, -0.150, 0.318);
+      mouthGroup.rotation.x = 0.14;
+      headGroup.add(mouthGroup);
+
+      // Subtle darker-skin lip rim (proportionate, NEVER red/joker!)
+      const lipRim = new THREE.Mesh(new THREE.CapsuleGeometry(0.0125, 0.052, 8, 16), lipMat);
+      lipRim.rotation.z = Math.PI / 2;
+      lipRim.scale.set(1.0, 1.0, 0.42);
+      mouthGroup.add(lipRim);
+
+      // Smooth rounded dark oral cavity
+      const mouthCavity = new THREE.Mesh(new THREE.CapsuleGeometry(0.0105, 0.046, 8, 14), innerMouthMat);
+      mouthCavity.rotation.z = Math.PI / 2;
+      mouthCavity.scale.set(0.22, 0.94, 0.46);
+      mouthCavity.position.z = 0.0028;
+      mouthGroup.add(mouthCavity);
+
+      // Crisp White Upper Teeth Row (visible on EE, S/F/T and AA visemes)
+      const upperTeeth = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.010, 0.006), teethMat);
+      upperTeeth.position.set(0, 0.0065, 0.0048);
+      upperTeeth.visible = false;
+      mouthGroup.add(upperTeeth);
+
+      // Subtle Natural Tongue (visible only on wide AA open vowel)
+      const tongueMesh = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 10), tongueMat);
+      tongueMesh.scale.set(1.1, 0.45, 0.45);
+      tongueMesh.position.set(0, -0.0085, 0.0038);
+      tongueMesh.visible = false;
+      mouthGroup.add(tongueMesh);
+
+      // Articulated 2-Segment 3D Arms + Uniform-Skin Hands
+      function buildArticulatedArm(side) {
+        const shoulder = new THREE.Group();
+        shoulder.position.set(side * 0.43, 0.65, 0);
+        torsoGroup.add(shoulder);
+
+        const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.082, 0.30, 8, 14), jacketMat);
+        upperArm.position.y = -0.18;
+        shoulder.add(upperArm);
+
+        const elbow = new THREE.Group();
+        elbow.position.set(0, -0.37, 0);
+        shoulder.add(elbow);
+
+        const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.070, 0.28, 8, 14), jacketMat);
+        forearm.position.y = -0.15;
+        elbow.add(forearm);
+
+        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.036, 14), shirtMat);
+        cuff.position.y = -0.30;
+        elbow.add(cuff);
+
+        const hand = new THREE.Group();
+        hand.position.set(0, -0.34, 0);
+        elbow.add(hand);
+
+        const palm = new THREE.Mesh(new THREE.BoxGeometry(0.090, 0.100, 0.040), skinMat);
+        palm.position.y = -0.02;
+        hand.add(palm);
+
+        const fingers = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.052, 6, 10), skinMat);
+        fingers.scale.set(1.15, 1.0, 0.54);
+        fingers.position.set(0, -0.086, 0.01);
+        fingers.rotation.x = 0.22;
+        hand.add(fingers);
+
+        const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.044, 6, 8), skinMat);
+        thumb.position.set(-side * 0.054, -0.02, 0.022);
+        thumb.rotation.z = side * 0.5;
+        hand.add(thumb);
+
+        return { shoulder, elbow, hand };
+      }
+
+      return {
+        root,
+        torsoGroup,
+        headGroup,
+        eyePivots,
+        eyelids,
+        brows,
+        mouthGroup,
+        lipRim,
+        mouthCavity,
+        upperTeeth,
+        tongueMesh,
+        leftArm: buildArticulatedArm(-1),
+        rightArm: buildArticulatedArm(1),
+        cfg
+      };
+    }
+
+    function initThreeScene() {
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas: el.webglCanvas,
+          antialias: true,
+          alpha: false,
+          preserveDrawingBuffer: true
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x060e1f);
+        scene.fog = new THREE.FogExp2(0x071022, 0.024);
+        scene.environment = createStudioEnvironment(renderer);
+
+        camera = new THREE.PerspectiveCamera(42, 9 / 16, 0.1, 70);
+        camera.position.copy(camPosCurrent);
+
+        controls = new OrbitControls(camera, el.webglCanvas);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.target.set(0, 1.66, 0);
+        controls.minDistance = 2.6;
+        controls.maxDistance = 10.5;
+        controls.maxPolarAngle = Math.PI * 0.54;
+        controls.minPolarAngle = Math.PI * 0.18;
+        controls.enabled = false;
+
+        // Clean Architectural Studio Lighting (Suits, Table & Logo — Faces are 100% immune!)
+        const hemiLight = new THREE.HemisphereLight(0xf0f7ff, 0x35445e, 1.45);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff6eb, 1.35);
+        keyLight.position.set(2.4, 3.8, 5.2);
+        scene.add(keyLight);
+
+        logoAccentLight = new THREE.PointLight(0x00f2fe, 3.2, 12);
+        logoAccentLight.position.set(0, 2.1, -2.9);
+        scene.add(logoAccentLight);
+
+        const warmRim = new THREE.DirectionalLight(0xffcf94, 0.55);
+        warmRim.position.set(-4.2, 2.8, -2.5);
+        scene.add(warmRim);
+
+        buildLuxuryBoardroomAndHeroLogo();
+
+        Object.values(CHARACTERS).forEach((cfg) => {
+          const rig = buildHandsomeExecutive(cfg);
+          rig.root.visible = false;
+          scene.add(rig.root);
+          charRigs[cfg.id] = rig;
+        });
+
+        resizeCanvases();
+        threeReady = true;
+        return true;
+      } catch (err) {
+        console.error('3D init error:', err);
+        el.webglFallback.classList.remove('hidden');
+        return false;
+      }
+    }
+
+    function resizeCanvases() {
+      const rect = el.viewportContainer.getBoundingClientRect();
+      const w = Math.max(240, Math.floor(rect.width));
+      const h = Math.max(426, Math.floor(rect.height));
+
+      if (renderer && camera) {
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      el.hudCanvas.width = Math.floor(w * dpr);
+      el.hudCanvas.height = Math.floor(h * dpr);
+    }
+
+    /* =========================================================================
+       10. REAL-TIME 6-VISEME LIP-SYNC & GROUNDED ACTING (ZERO SPINNING!)
+       ========================================================================= */
+    function updateAudioLipMetrics(dt) {
+      if (state.isSpeaking && voiceAnalyser && activeVoiceSource) {
+        voiceAnalyser.getByteTimeDomainData(timeDomainBuf);
+        voiceAnalyser.getByteFrequencyData(freqDomainBuf);
+
+        let sumSq = 0;
+        for (let i = 0; i < timeDomainBuf.length; i++) {
+          const v = (timeDomainBuf[i] - 128) / 128;
+          sumSq += v * v;
+        }
+        const rms = Math.sqrt(sumSq / timeDomainBuf.length);
+        const normRms = Math.min(1, Math.max(0, (rms - 0.010) * 6.0));
+
+        let low = 0, mid = 0, high = 0;
+        for (let i = 1; i <= 5; i++) low += freqDomainBuf[i];
+        for (let i = 6; i <= 18; i++) mid += freqDomainBuf[i];
+        for (let i = 19; i <= 58; i++) high += freqDomainBuf[i];
+
+        const gate = normRms > 0.028 ? 1 : 0;
+        state.lipRms = damp(state.lipRms, normRms, 28, dt);
+        state.lipLow = damp(state.lipLow, Math.min(1, low / (5 * 158)) * gate, 26, dt);
+        state.lipMid = damp(state.lipMid, Math.min(1, mid / (13 * 130)) * gate, 24, dt);
+        state.lipHigh = damp(state.lipHigh, Math.min(1, high / (40 * 84)) * gate, 28, dt);
+      } else if (state.isSpeaking && !activeVoiceSource) {
+        const elapsed = getCurrentAudioElapsedSec();
+        const curWord = state.wordTimeline.find((w) => elapsed >= w.startSec && elapsed <= w.endSec);
+        const wText = curWord ? curWord.text : '';
+        const syll = Math.max(0, Math.sin(((elapsed * 7.2) % 1) * Math.PI));
+        const e = /[,—.]$/.test(wText) && ((elapsed * 7.2) % 1) > 0.65 ? 0 : syll * 0.62;
+        state.lipRms = damp(state.lipRms, e, 22, dt);
+        state.lipLow = damp(state.lipLow, e * 0.78, 22, dt);
+        state.lipMid = damp(state.lipMid, e * 0.56, 22, dt);
+        state.lipHigh = damp(state.lipHigh, /[sftz]/i.test(wText) ? e * 0.72 : 0.08, 22, dt);
+      } else {
+        state.lipRms = damp(state.lipRms, 0, 26, dt);
+        state.lipLow = damp(state.lipLow, 0, 26, dt);
+        state.lipMid = damp(state.lipMid, 0, 26, dt);
+        state.lipHigh = damp(state.lipHigh, 0, 26, dt);
+      }
+
+      el.lipMeterBar.style.width = `${Math.round(state.lipRms * 100)}%`;
+      el.lipRmsDot.style.backgroundColor = state.lipRms > 0.05 ? '#34d399' : 'rgba(56, 189, 248, 0.30)';
+      el.lipRmsDot.style.transform = `scale(${1 + state.lipRms * 0.55})`;
+    }
+
+    // Eyebrow poses comfortably positioned around y = +0.12 on clean uncovered forehead skin
+    const BROW_POSES = {
+      stressed:   { y: 0.128, tilt: -0.09 },
+      skeptical:  { y: 0.125, tilt: 0.05, asym: true },
+      worried:    { y: 0.128, tilt: -0.08 },
+      thoughtful: { y: 0.122, tilt: -0.04, asym: true },
+      excited:    { y: 0.136, tilt: 0.06 },
+      confident:  { y: 0.122, tilt: 0.02 },
+      impressed:  { y: 0.134, tilt: 0.05 },
+      calm:       { y: 0.121, tilt: 0.02 },
+      happy:      { y: 0.130, tilt: 0.04 }
+    };
+
+    function animateExecutiveRig(rig, roleMode, beat, t, dt) {
+      const isSpeaker = roleMode === 'speaker';
+      const isListener = roleMode === 'listener';
+      const energy = isSpeaker ? state.lipRms : 0;
+      const phase = isListener ? 1.8 : 0;
+
+      // 1. Subtle Chest Breathing & Grounded Posture (ZERO body rotation/spinning!)
+      const breath = Math.sin(t * 1.55 + phase);
+      rig.torsoGroup.scale.y = 1 + breath * 0.012;
+      rig.torsoGroup.position.y = 0.46 + breath * 0.006;
+
+      const leanX = isSpeaker ? (0.03 + energy * 0.024) : (isListener && state.inBreathPause ? 0.04 : 0.015);
+      const leanZ = Math.sin(t * 0.65 + phase) * 0.009;
+      rig.torsoGroup.rotation.x = damp(rig.torsoGroup.rotation.x, leanX, 5.5, dt);
+      rig.torsoGroup.rotation.z = damp(rig.torsoGroup.rotation.z, leanZ, 5.5, dt);
+
+      // 2. Conversational Head Nods & Glances up toward Top Site Tree Card
+      rig.root.userData.saccadeTimer -= dt;
+      if (rig.root.userData.saccadeTimer <= 0) {
+        rig.root.userData.saccadeTimer = 1.9 + ((t * 1.3) % 2.1);
+        rig.root.userData.saccadeX = Math.sin(t * 3.7) * 0.006;
+        rig.root.userData.saccadeY = Math.cos(t * 2.9) * 0.004;
+      }
+
+      let headY = 0, headX = 0, headZ = 0;
+      let glanceX = rig.root.userData.saccadeX;
+      let glanceY = rig.root.userData.saccadeY;
+
+      if (isSpeaker) {
+        headY = 0.03 + Math.sin(t * 0.90) * 0.042;
+        headX = Math.sin(t * 2.0) * 0.022 * (0.25 + energy);
+        headZ = Math.sin(t * 1.05) * 0.020;
+        if (beat.gesture === 'point_up') {
+          headX = -0.075;
+          glanceY = 0.012;
+        } else if (beat.gesture === 'think') {
+          headZ = 0.06;
+          glanceX = 0.009;
+        } else if (beat.gesture === 'nod_approve' || beat.gesture === 'celebrate') {
+          headX = 0.025 + Math.sin(t * 3.6) * 0.052;
+        }
+      } else if (isListener) {
+        headY = -0.12 + Math.sin(t * 0.65) * 0.026;
+        headX = state.inBreathPause ? (0.03 + Math.sin(t * 5.4) * 0.055) : (Math.sin(t * 1.0) * 0.015);
+        headZ = state.inBreathPause ? 0.025 : -0.016;
+        glanceX = -0.008;
+        if (beat.gesture === 'point_up') {
+          headX = -0.065;
+          glanceY = 0.011;
+        }
+      } else {
+        headY = Math.sin(t * 0.72 + rig.root.position.x) * 0.032;
+        headX = Math.sin(t * 1.15 + rig.root.position.x) * 0.016;
+      }
+
+      rig.headGroup.rotation.y = damp(rig.headGroup.rotation.y, headY, 6.5, dt);
+      rig.headGroup.rotation.x = damp(rig.headGroup.rotation.x, headX, 6.5, dt);
+      rig.headGroup.rotation.z = damp(rig.headGroup.rotation.z, headZ, 6.5, dt);
+
+      rig.eyePivots.forEach((p) => {
+        p.position.x = damp(p.position.x, glanceX, 12, dt);
+        p.position.y = damp(p.position.y, glanceY, 12, dt);
+      });
+
+      // 3. Natural Asymmetric Double-Blinking
+      rig.root.userData.blinkTimer -= dt;
+      if (rig.root.userData.blinkTimer <= 0) {
+        rig.root.userData.blinkProg = 1.0;
+        const doDouble = !rig.root.userData.doubleBlink && (((Math.floor(t * 10) + rig.cfg.name.length) % 4) === 0);
+        rig.root.userData.doubleBlink = doDouble;
+        rig.root.userData.blinkTimer = doDouble ? 0.22 : (2.4 + ((t * 1.7) % 2.4));
+      }
+      if (rig.root.userData.blinkProg > 0) {
+        rig.root.userData.blinkProg = Math.max(0, rig.root.userData.blinkProg - dt * 9.0);
+      }
+      const blinkAmt = Math.sin(rig.root.userData.blinkProg * Math.PI);
+      rig.eyelids.forEach((lid, idx) => {
+        lid.rotation.x = THREE.MathUtils.lerp(-0.92, 0.44 + (idx === 0 ? 0 : 0.02), blinkAmt);
+      });
+
+      // 4. Clean Expressive Eyebrows
+      const bPose = isSpeaker
+        ? (BROW_POSES[beat.emotion] || BROW_POSES.confident)
+        : (state.inBreathPause ? BROW_POSES.impressed : BROW_POSES.calm);
+
+      rig.brows.forEach((brow, idx) => {
+        const side = idx === 0 ? -1 : 1;
+        const asym = (bPose.asym && side > 0) ? 0.012 : 0;
+        const speakBoost = isSpeaker ? energy * 0.007 : 0;
+        brow.position.y = damp(brow.position.y, bPose.y + asym + speakBoost, 8, dt);
+        const tz = bPose.asym ? (side > 0 ? 0.10 : -0.02) : side * bPose.tilt;
+        brow.rotation.z = damp(brow.rotation.z, tz, 8, dt);
+      });
+
+      // 5. REAL-TIME 6-VISEME AUDIO-DRIVEN LIP-SYNC
+      // (idle gentle smile, AA open, EE wide, OO round, S/F/T teeth, mid conversational)
+      if (isSpeaker && state.lipRms > 0.028) {
+        let openScale = 1.0 + state.lipRms * 1.4;
+        let widthScale = 1.0;
+        let showTeeth = false;
+        let showTongue = false;
+
+        if (state.lipHigh > 0.44 && state.lipLow < 0.36) {
+          // S / F / T sibilant
+          openScale = 1.32 + state.lipHigh * 0.45;
+          widthScale = 1.12;
+          showTeeth = true;
+        } else if (state.lipLow > 0.48 && state.lipMid < 0.34) {
+          // OO round vowel
+          openScale = 2.02 + state.lipLow * 1.12;
+          widthScale = 0.72;
+        } else if (state.lipMid > 0.46 && state.lipLow < 0.44) {
+          // EE wide vowel
+          openScale = 1.62 + state.lipMid * 0.65;
+          widthScale = 1.22;
+          showTeeth = true;
+        } else if (state.lipLow > 0.56 && state.lipMid > 0.38) {
+          // AA wide open vowel
+          openScale = 2.40 + state.lipLow * 1.12;
+          widthScale = 1.05;
+          showTeeth = true;
+          showTongue = true;
+        } else {
+          // Mid conversational
+          openScale = 1.38 + state.lipLow * 1.42 + state.lipRms * 0.72;
+          widthScale = 0.96 + state.lipMid * 0.18;
+          showTeeth = openScale > 1.88;
+        }
+
+        rig.lipRim.scale.x = damp(rig.lipRim.scale.x, openScale, 26, dt);
+        rig.lipRim.scale.y = damp(rig.lipRim.scale.y, widthScale, 24, dt);
+        rig.mouthCavity.scale.x = damp(rig.mouthCavity.scale.x, Math.max(0.32, openScale * 0.90), 26, dt);
+        rig.mouthCavity.scale.y = damp(rig.mouthCavity.scale.y, widthScale * 0.92, 24, dt);
+        rig.upperTeeth.visible = showTeeth;
+        rig.tongueMesh.visible = showTongue;
+      } else {
+        // Idle gentle natural smile
+        const warmSmile = (isSpeaker && (state.inBreathPause || beat.emotion === 'happy' || beat.emotion === 'confident' || beat.emotion === 'excited'))
+          || roleMode === 'ensemble'
+          || (isListener && state.inBreathPause);
+        rig.lipRim.scale.x = damp(rig.lipRim.scale.x, 1.0, 22, dt);
+        rig.lipRim.scale.y = damp(rig.lipRim.scale.y, warmSmile ? 1.08 : 0.98, 14, dt);
+        rig.mouthCavity.scale.x = damp(rig.mouthCavity.scale.x, 0.22, 22, dt);
+        rig.mouthCavity.scale.y = damp(rig.mouthCavity.scale.y, warmSmile ? 1.02 : 0.92, 14, dt);
+        rig.upperTeeth.visible = false;
+        rig.tongueMesh.visible = false;
+      }
+
+      // 6. Smooth Damped Forearm & Hand Acting Gestures (7 gestures)
+      let lShX = -0.22, lShZ = 0.14, lElX = -0.76, lHandZ = 0;
+      let rShX = -0.22, rShZ = -0.14, rElX = -0.76, rHandZ = 0;
+      const sway = Math.sin(t * 2.8) * (0.055 + energy * 0.11);
+
+      if (isSpeaker) {
+        switch (beat.gesture) {
+          case 'panic':
+            lShX = -0.82 + sway * 0.45; lShZ = 0.30; lElX = -1.25; lHandZ = 0.16;
+            rShX = -0.86 - sway * 0.45; rShZ = -0.30; rElX = -1.28; rHandZ = -0.16;
+            break;
+          case 'shrug':
+            lShX = -0.58 + sway * 0.25; lShZ = 0.38; lElX = -1.05; lHandZ = 0.28;
+            rShX = -0.58 - sway * 0.25; rShZ = -0.38; rElX = -1.05; rHandZ = -0.28;
+            break;
+          case 'point_up':
+            lShX = -0.26; lShZ = 0.15; lElX = -0.82;
+            rShX = -1.48 + sway * 0.20; rShZ = -0.28; rElX = -0.55;
+            break;
+          case 'open_explain':
+            lShX = -0.56 + sway * 0.35; lShZ = 0.30 + energy * 0.08; lElX = -0.94; lHandZ = 0.18;
+            rShX = -0.56 - sway * 0.35; rShZ = -0.30 - energy * 0.08; rElX = -0.94; rHandZ = -0.18;
+            break;
+          case 'think':
+            lShX = -0.24; lShZ = 0.15; lElX = -0.86;
+            rShX = -1.04; rShZ = 0.20; rElX = -1.78;
+            break;
+          case 'nod_approve':
+            lShX = -0.30; lShZ = 0.16; lElX = -0.86;
+            rShX = -0.72 + Math.sin(t * 3.3) * 0.10; rShZ = -0.22; rElX = -1.02;
+            break;
+          case 'celebrate':
+            lShX = -0.52 + sway * 0.24; lShZ = 0.28; lElX = -0.88;
+            rShX = -0.74 - sway * 0.24; rShZ = -0.28; rElX = -0.82;
+            break;
+        }
+      } else if (roleMode === 'ensemble') {
+        lShX = -0.34; lShZ = 0.18; lElX = -0.80;
+        rShX = -0.46 + Math.sin(t * 1.9 + rig.root.position.x) * 0.07; rShZ = -0.20; rElX = -0.86;
+      } else {
+        lShX = -0.30; lShZ = 0.14; lElX = -0.92;
+        rShX = -0.34; rShZ = -0.14; rElX = -0.96;
+      }
+
+      rig.leftArm.shoulder.rotation.x = damp(rig.leftArm.shoulder.rotation.x, lShX, 6.2, dt);
+      rig.leftArm.shoulder.rotation.z = damp(rig.leftArm.shoulder.rotation.z, lShZ, 6.2, dt);
+      rig.leftArm.elbow.rotation.x = damp(rig.leftArm.elbow.rotation.x, lElX, 6.2, dt);
+      rig.leftArm.hand.rotation.z = damp(rig.leftArm.hand.rotation.z, lHandZ, 6.2, dt);
+
+      rig.rightArm.shoulder.rotation.x = damp(rig.rightArm.shoulder.rotation.x, rShX, 6.2, dt);
+      rig.rightArm.shoulder.rotation.z = damp(rig.rightArm.shoulder.rotation.z, rShZ, 6.2, dt);
+      rig.rightArm.elbow.rotation.x = damp(rig.rightArm.elbow.rotation.x, rElX, 6.2, dt);
+      rig.rightArm.hand.rotation.z = damp(rig.rightArm.hand.rotation.z, rHandZ, 6.2, dt);
+    }
+
+    /* =========================================================================
+       11. ANIMATED 3D ZENVQ LOGO + PRO DIRECTOR CAMERA CHOREOGRAPHY
+       ========================================================================= */
+    function updateStageAndDirector(t, dt) {
+      if (!threeReady) return;
+      const beat = BEATS[state.currentBeatIndex];
+      const tree = SITE_TREES[beat.treeKey] || SITE_TREES.masterTree;
+      const targetAccent = new THREE.Color(tree.logoHex || 0x00f2fe);
+
+      // 1. Animate Iconic 3D ZenVQ Logo Sculpture at (0, 1.95, -3.6)
+      if (logoSculptureGroup) {
+        logoSculptureGroup.position.y = 1.95 + Math.sin(t * 1.25) * 0.05;
+      }
+      if (logoPrismGroup) {
+        logoPrismGroup.rotation.y = Math.sin(t * 0.55) * 0.22;
+      }
+      if (logoPrismMat) {
+        logoPrismMat.emissive.lerp(targetAccent, 1 - Math.exp(-3.2 * dt));
+        logoPrismMat.emissiveIntensity = 0.36 + 0.14 * Math.sin(t * 2.1);
+      }
+      if (logoNeonOutlineMat) {
+        logoNeonOutlineMat.color.lerp(targetAccent, 1 - Math.exp(-3.2 * dt));
+        logoNeonOutlineMat.opacity = 0.78 + 0.20 * Math.sin(t * 2.4);
+      }
+      logoRings.forEach((entry) => {
+        entry.ringMesh.rotation.z = t * entry.speed;
+        entry.haloMats.forEach((m) => m.color.lerp(targetAccent, 1 - Math.exp(-3.2 * dt)));
+      });
+      logoOrbMats.forEach((m) => m.color.lerp(targetAccent, 1 - Math.exp(-3.2 * dt)));
+
+      if (logoMotes && logoMotesBaseY) {
+        const posAttr = logoMotes.geometry.attributes.position;
+        for (let i = 0; i < logoMotesBaseY.length; i++) {
+          const yVal = -0.95 + ((logoMotesBaseY[i] + 0.95 + t * 0.22) % 2.45);
+          posAttr.setY(i, yVal);
+        }
+        posAttr.needsUpdate = true;
+        logoMotes.material.color.lerp(targetAccent, 1 - Math.exp(-3.2 * dt));
+      }
+
+      logoAccentLight.color.lerp(targetAccent, 1 - Math.exp(-3.2 * dt));
+      if (tableGlowStripMat) tableGlowStripMat.emissive.lerp(targetAccent, 1 - Math.exp(-3.2 * dt));
+      if (floorStripMat) floorStripMat.emissive.lerp(targetAccent, 1 - Math.exp(-3.2 * dt));
+
+      // 2. Grounded Non-Spinning Executives Seated at Table (STRICTLY <= ±6 deg = ±0.105 rad!)
+      const allIds = Object.keys(CHARACTERS);
+      if (beat.castAll) {
+        const order = ['alex', 'oliver', 'zain', 'tariq', 'sam', 'leo'];
+        order.forEach((id, idx) => {
+          const rig = charRigs[id];
+          rig.root.visible = true;
+          const xPos = (idx - 2.5) * 0.62;
+          const zPos = -0.18 - Math.abs(idx - 2.5) * 0.14 + (id === 'zain' ? 0.16 : 0);
+          rig.root.position.set(xPos, 0, zPos);
+          // Locked within ±6° (±0.105 rad) — ZERO spinning!
+          rig.root.rotation.y = THREE.MathUtils.clamp(-xPos * 0.06, -0.105, 0.105);
+          rig.root.scale.setScalar(id === 'zain' ? 0.94 : 0.88);
+          animateExecutiveRig(rig, id === beat.speaker ? 'speaker' : 'ensemble', beat, t, dt);
+        });
+      } else {
+        allIds.forEach((id) => {
+          const rig = charRigs[id];
+          if (id === beat.speaker) {
+            rig.root.visible = true;
+            rig.root.position.set(-0.52, 0, 0.0);
+            // Locked inward +6° (+0.105 rad) — ZERO spinning!
+            rig.root.rotation.y = 0.105;
+            rig.root.scale.setScalar(1.0);
+            animateExecutiveRig(rig, 'speaker', beat, t, dt);
+          } else if (id === beat.listener) {
+            rig.root.visible = true;
+            rig.root.position.set(0.56, 0, -0.04);
+            // Locked inward -6° (-0.105 rad) — ZERO spinning!
+            rig.root.rotation.y = -0.105;
+            rig.root.scale.setScalar(0.96);
+            animateExecutiveRig(rig, 'listener', beat, t, dt);
+          } else {
+            rig.root.visible = false;
+          }
+        });
+      }
+
+      // 3. Pro Director Quintic Lens Choreography (Calibrated for Middle 3D Zone 34%..79%)
+      if (state.orbitEnabled) {
+        controls.enabled = true;
+        controls.update();
+      } else {
+        controls.enabled = false;
+        const rawProgress = state.isPlaying
+          ? Math.min(1, getCurrentAudioElapsedSec() / Math.max(1.2, state.beatDurationSec))
+          : (0.5 + 0.5 * Math.sin(t * 0.38));
+        const u = easeInOutQuint(rawProgress);
+
+        const desiredPosX = THREE.MathUtils.lerp(beat.camFrom[0], beat.camTo[0], u) + Math.sin(t * 0.60) * 0.015;
+        const desiredPosY = THREE.MathUtils.lerp(beat.camFrom[1], beat.camTo[1], u) + Math.cos(t * 0.48) * 0.010;
+        const desiredPosZ = THREE.MathUtils.lerp(beat.camFrom[2], beat.camTo[2], u);
+
+        const desiredLookX = THREE.MathUtils.lerp(beat.lookFrom[0], beat.lookTo[0], u);
+        const desiredLookY = THREE.MathUtils.lerp(beat.lookFrom[1], beat.lookTo[1], u);
+        const desiredLookZ = THREE.MathUtils.lerp(beat.lookFrom[2], beat.lookTo[2], u);
+
+        const desiredFov = THREE.MathUtils.lerp(beat.fovFrom, beat.fovTo, u);
+
+        camPosCurrent.x = damp(camPosCurrent.x, desiredPosX, 3.8, dt);
+        camPosCurrent.y = damp(camPosCurrent.y, desiredPosY, 3.8, dt);
+        camPosCurrent.z = damp(camPosCurrent.z, desiredPosZ, 3.8, dt);
+
+        camLookCurrent.x = damp(camLookCurrent.x, desiredLookX, 4.2, dt);
+        camLookCurrent.y = damp(camLookCurrent.y, desiredLookY, 4.2, dt);
+        camLookCurrent.z = damp(camLookCurrent.z, desiredLookZ, 4.2, dt);
+
+        camFovCurrent = damp(camFovCurrent, desiredFov, 3.8, dt);
+
+        camera.position.copy(camPosCurrent);
+        if (Math.abs(camera.fov - camFovCurrent) > 0.02) {
+          camera.fov = camFovCurrent;
+          camera.updateProjectionMatrix();
+        }
+        camera.lookAt(camLookCurrent);
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    /* =========================================================================
+       12. 2D BROADCAST HUD: COMPACT BOTTOM ZONE (bottom: 4%..17%) + PROGRESS + SAFE ZONES
+       - NEVER overlaps characters' faces, necks, or chests!
+       ========================================================================= */
+    function renderHudToContext(ctx, W, H, nowSec, includeExportTopTree = false) {
+      const beat = BEATS[state.currentBeatIndex];
+      const char = CHARACTERS[beat.speaker];
+      const tree = SITE_TREES[beat.treeKey] || SITE_TREES.masterTree;
+      const audioElapsed = getCurrentAudioElapsedSec();
+      const beatAge = Math.max(0, nowSec - state.beatEnterSec);
+      const u = W / 1080;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle Bottom Edge Gradient strictly in Bottom 18%
+      const botGrad = ctx.createLinearGradient(0, H * 0.80, 0, H);
+      botGrad.addColorStop(0, 'rgba(4, 8, 18, 0)');
+      botGrad.addColorStop(0.55, 'rgba(4, 8, 18, 0.78)');
+      botGrad.addColorStop(1, 'rgba(4, 8, 18, 0.94)');
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(0, H * 0.80, W, H * 0.20);
+
+      // Slim Global Progress Bar above Top Zone (y = 2.4%)
+      const speechRatio = state.isSpeaking
+        ? Math.min(1, audioElapsed / Math.max(0.5, state.beatDurationSec))
+        : (state.inBreathPause ? 1 : 0);
+      const globalProgress = (state.currentBeatIndex + speechRatio) / BEATS.length;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      drawRoundedRect(ctx, W * 0.045, H * 0.022, W * 0.91, 6 * u, 3 * u);
+      ctx.fill();
+      ctx.fillStyle = tree.accent || char.accent;
+      drawRoundedRect(ctx, W * 0.045, H * 0.022, Math.max(8 * u, W * 0.91 * globalProgress), 6 * u, 3 * u);
+      ctx.fill();
+
+      // Composite Top Site Tree Card when rendering 1080x1920 WebM video
+      if (includeExportTopTree) {
+        drawTopSiteTreeToExportCanvas(ctx, W, H, beat.treeKey, nowSec, beatAge);
+      }
+
+      // STRICT BOTTOM ZONE: bottom 4% to 17% (y: 83% to 96% = 1594px..1843px in 1080x1920)
+      const bottomZoneTop = H * 0.83;
+      const bottomZoneBot = H * 0.96;
+      const subBoxW = W * 0.90;
+      const subBoxX = (W - subBoxW) * 0.5;
+
+      // Compact Speaker Pill at top of Bottom Zone
+      const pillH = 40 * u;
+      const pillY = bottomZoneTop + 2 * u;
+      ctx.font = `800 ${21 * u}px Inter, sans-serif`;
+      const nameStr = `${char.name.toUpperCase()}  •  ${char.role}`;
+      const pillW = Math.min(subBoxW, ctx.measureText(nameStr).width + 50 * u);
+      const pillX = (W - pillW) * 0.5;
+
+      drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 20 * u);
+      ctx.fillStyle = 'rgba(6, 13, 26, 0.92)';
+      ctx.fill();
+      ctx.lineWidth = 2.2 * u;
+      ctx.strokeStyle = char.accent;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(pillX + 21 * u, pillY + pillH * 0.5, (5.5 + state.lipRms * 3.8) * u, 0, Math.PI * 2);
+      ctx.fillStyle = char.accent;
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(nameStr, pillX + 38 * u, pillY + pillH * 0.52);
+
+      // Hardware-Clock Word-by-Word Kinetic Subtitle Bar (Compact 2-line fit inside Bottom Zone!)
+      const timeline = state.wordTimeline.length
+        ? state.wordTimeline
+        : buildWordTimeline(beat.dialogue, state.beatDurationSec);
+
+      let activeWordIdx = -1;
+      if (state.isSpeaking) {
+        for (let i = 0; i < timeline.length; i++) {
+          if (audioElapsed >= timeline[i].startSec && audioElapsed <= timeline[i].endSec) {
+            activeWordIdx = i;
+            break;
+          }
+        }
+        if (activeWordIdx === -1 && audioElapsed > 0) {
+          activeWordIdx = timeline.length - 1;
+        }
+      } else if (state.inBreathPause) {
+        activeWordIdx = timeline.length;
+      }
+
+      // Auto-fit font size so subtitles stay strictly compact (2 lines max inside Bottom Zone)
+      let fontSize = 35 * u;
+      const maxLineW = subBoxW - 34 * u;
+      let lines = [];
+      let spaceW = 0;
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+        spaceW = ctx.measureText(' ').width;
+        lines = [];
+        let curLine = [];
+        let curW = 0;
+        timeline.forEach((entry) => {
+          const ww = ctx.measureText(entry.text).width;
+          if (curLine.length > 0 && curW + spaceW + ww > maxLineW) {
+            lines.push({ words: curLine, width: curW });
+            curLine = [{ text: entry.text, idx: entry.idx, w: ww }];
+            curW = ww;
+          } else {
+            if (curLine.length > 0) curW += spaceW;
+            curLine.push({ text: entry.text, idx: entry.idx, w: ww });
+            curW += ww;
+          }
+        });
+        if (curLine.length > 0) lines.push({ words: curLine, width: curW });
+        if (lines.length <= 2) break;
+        fontSize *= 0.86;
+      }
+
+      const cardTop = pillY + pillH + 10 * u;
+      const cardH = Math.max(96 * u, bottomZoneBot - cardTop);
+      drawRoundedRect(ctx, subBoxX, cardTop, subBoxW, cardH, 22 * u);
+      ctx.fillStyle = 'rgba(5, 10, 20, 0.88)';
+      ctx.fill();
+      ctx.lineWidth = 1.8 * u;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.stroke();
+
+      const lineH = fontSize * 1.32;
+      const blockH = lines.length * lineH;
+      const firstLineY = cardTop + (cardH - blockH) * 0.5 + lineH * 0.5;
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      lines.forEach((line, lIdx) => {
+        let x = (W - line.width) * 0.5;
+        const y = firstLineY + lIdx * lineH;
+        line.words.forEach((wObj) => {
+          const isCur = state.isSpeaking && wObj.idx === activeWordIdx;
+          const isSpoken = wObj.idx < activeWordIdx;
+          if (isCur) {
+            ctx.save();
+            ctx.shadowColor = char.accent;
+            ctx.shadowBlur = 14 * u;
+            drawRoundedRect(ctx, x - 8 * u, y - fontSize * 0.58, wObj.w + 16 * u, fontSize * 1.18, 11 * u);
+            ctx.fillStyle = char.accent;
+            ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = '#040914';
+          } else if (isSpoken) {
+            ctx.fillStyle = '#FFFFFF';
+          } else {
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.74)';
+          }
+          ctx.fillText(wObj.text, x, y);
+          x += wObj.w + spaceW;
+        });
+      });
+
+      // Optional Reels / Shorts Safe Zone Overlay (Top 15% & Bottom 20%)
+      if (state.showSafeZones) {
+        const safeTop = H * 0.15;
+        const safeBot = H * 0.80;
+        ctx.save();
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.20)';
+        ctx.fillRect(0, 0, W, safeTop);
+        ctx.fillRect(0, safeBot, W, H - safeBot);
+
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.90)';
+        ctx.lineWidth = 3 * u;
+        ctx.setLineDash([14 * u, 10 * u]);
+        ctx.beginPath();
+        ctx.moveTo(0, safeTop); ctx.lineTo(W, safeTop);
+        ctx.moveTo(0, safeBot); ctx.lineTo(W, safeBot);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = `800 ${22 * u}px Inter, sans-serif`;
+        ctx.fillStyle = '#fecaca';
+        ctx.textAlign = 'center';
+        ctx.fillText('TOP 15% REELS / SHORTS OVERLAY ZONE', W * 0.5, safeTop * 0.5);
+        ctx.fillText('BOTTOM 20% REELS / SHORTS UI ZONE', W * 0.5, safeBot + (H - safeBot) * 0.5);
+        ctx.restore();
+      }
+    }
+
+    /* =========================================================================
+       13. INSTANT-START EVENT-DRIVEN PLAYBACK CONTROLLER (460ms-580ms PAUSES)
+       ========================================================================= */
+    function buildScrubber() {
+      el.scrubberStrip.innerHTML = '';
+      BEATS.forEach((b, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'h-3 rounded-full bg-slate-700 hover:bg-cyan-400/80 transition-all cursor-pointer';
+        btn.title = `${idx + 1}. ${CHARACTERS[b.speaker].name} (${b.lensLabel})`;
+        btn.addEventListener('click', () => jumpToBeat(idx, true));
+        el.scrubberStrip.appendChild(btn);
+      });
+    }
+
+    function syncInspectorUI() {
+      const idx = state.currentBeatIndex;
+      const beat = BEATS[idx];
+      const char = CHARACTERS[beat.speaker];
+      const tree = SITE_TREES[beat.treeKey] || SITE_TREES.masterTree;
+
+      el.beatCounterPill.textContent = `${String(idx + 1).padStart(2, '0')} / ${BEATS.length}`;
+      el.actLabel.textContent = beat.act;
+      el.activeLensBadge.textContent = beat.lensLabel;
+      el.inspectorAccent.style.backgroundColor = char.accent;
+      el.inspectorSpeaker.textContent = char.name;
+      el.inspectorRole.textContent = char.role;
+      el.inspectorMeta.textContent = `${beat.pauseMs}ms pause`;
+      el.inspectorDialogue.textContent = `"${beat.dialogue}"`;
+      el.inspectorTreeName.textContent = `Tree: ${tree.label}`;
+      el.inspectorSfx.textContent = `Tap: ${beat.sfx}`;
+
+      updateTopSvgSiteTree(beat.treeKey);
+
+      const ticks = el.scrubberStrip.children;
+      for (let i = 0; i < ticks.length; i++) {
+        if (i === idx) {
+          ticks[i].style.backgroundColor = char.accent;
+          ticks[i].style.transform = 'scaleY(1.38)';
+        } else if (i < idx) {
+          ticks[i].style.backgroundColor = 'rgba(56, 189, 248, 0.55)';
+          ticks[i].style.transform = 'scaleY(1)';
+        } else {
+          ticks[i].style.backgroundColor = 'rgba(51, 65, 85, 0.85)';
+          ticks[i].style.transform = 'scaleY(1)';
+        }
+      }
+    }
+
+    function updatePlayButtonUI() {
+      el.playIcon.classList.toggle('hidden', state.isPlaying);
+      el.pauseIcon.classList.toggle('hidden', !state.isPlaying);
+      el.playPauseLabel.textContent = state.isPlaying ? 'PAUSE' : 'PLAY';
+    }
+
+    function estimateFallbackDuration(dialogue) {
+      const words = dialogue.trim().split(/\s+/).length;
+      const pauses = (dialogue.match(/(\.\.\.|—|,|\?)/g) || []).length;
+      return Math.max(2.4, (words / 2.35) + pauses * 0.20);
+    }
+
+    async function playBeat(index) {
+      const token = ++state.playToken;
+      stopActiveAudio();
+
+      state.currentBeatIndex = index;
+      const beat = BEATS[index];
+      const char = CHARACTERS[beat.speaker];
+      state.beatDurationSec = estimateFallbackDuration(beat.dialogue);
+      state.wordTimeline = buildWordTimeline(beat.dialogue, state.beatDurationSec);
+      syncInspectorUI();
+
+      const ctx = ensureAudioContext(true);
+      // Concurrently warm next 3 beats in RAM so every beat after Beat 1 is 0ms!
+      preloadUpcomingBeats(index);
+
+      const finishWithHumanBreath = () => {
+        if (token !== state.playToken || !state.isPlaying) return;
+        state.isSpeaking = false;
+        state.inBreathPause = true;
+        el.pauseStateLabel.textContent = `Breathing pause (${beat.pauseMs}ms)...`;
+
+        state.pauseTimerId = setTimeout(() => {
+          if (token !== state.playToken || !state.isPlaying) return;
+          state.inBreathPause = false;
+          if (index + 1 < BEATS.length) {
+            playBeat(index + 1);
+          } else {
+            state.isPlaying = false;
+            updatePlayButtonUI();
+            el.pauseStateLabel.textContent = 'Complete • Replay anytime';
+            setAudioStatus('Commercial Complete', 'ready');
+            if (state.isRecording) stopRecording();
+          }
+        }, beat.pauseMs);
+      };
+
+      // Hold Frame 0 cleanly until the audio buffer is 100% decoded in RAM
+      const needsWait = !ttsCache.has(beat.id);
+      if (needsWait) {
+        state.isWaitingForFrame0 = true;
+        if (index === 0) el.syncHoldOverlay.classList.remove('hidden');
+        setAudioStatus(`Decoding ${char.name} (${char.voice})...`, 'loading');
+        el.pauseStateLabel.textContent = 'Holding Frame 0 for sync...';
+      }
+
+      const cleanVoiceBuf = await fetchCleanedGeminiVoice(beat);
+      state.isWaitingForFrame0 = false;
+      el.syncHoldOverlay.classList.add('hidden');
+      if (token !== state.playToken || !state.isPlaying) return;
+
+      // Start voice + halal tap + animation timer SIMULTANEOUSLY at 0.000s!
+      state.beatEnterSec = performance.now() / 1000;
+      playHalalTap(beat.sfx);
+
+      if (cleanVoiceBuf) {
+        state.beatDurationSec = cleanVoiceBuf.duration;
+        state.wordTimeline = buildWordTimeline(beat.dialogue, cleanVoiceBuf.duration);
+
+        const src = ctx.createBufferSource();
+        src.buffer = cleanVoiceBuf;
+        src.connect(voiceInputGain);
+        activeVoiceSource = src;
+
+        state.voiceStartTime = ctx.currentTime;
+        state.isSpeaking = true;
+        state.inBreathPause = false;
+
+        setAudioStatus(`0ms Sync • ${char.name} (${char.voice})`, 'live');
+        el.pauseStateLabel.textContent = `Speaking (${cleanVoiceBuf.duration.toFixed(2)}s)`;
+
+        src.onended = () => {
+          if (activeVoiceSource === src) activeVoiceSource = null;
+          finishWithHumanBreath();
+        };
+        src.start(0);
+        if (window.__recordBeatStart) window.__recordBeatStart(beat.id);
+        return;
+      }
+
+      setAudioStatus('Voice busy — Timed Preview', 'warn');
+      const dur = estimateFallbackDuration(beat.dialogue);
+      state.beatDurationSec = dur;
+      state.wordTimeline = buildWordTimeline(beat.dialogue, dur);
+      state.fallbackStartSec = performance.now() / 1000;
+      state.isSpeaking = true;
+      state.inBreathPause = false;
+      el.pauseStateLabel.textContent = `Timed Preview (${dur.toFixed(1)}s)`;
+      state.fallbackTimerId = setTimeout(finishWithHumanBreath, Math.round(dur * 1000));
+    }
+
+    function startPlayback() {
+      ensureAudioContext(true);
+      el.launchOverlay.classList.add('opacity-0', 'pointer-events-none');
+      state.isPlaying = true;
+      updatePlayButtonUI();
+      playBeat(state.currentBeatIndex);
+    }
+
+    function pausePlayback() {
+      state.playToken++;
+      state.isPlaying = false;
+      state.isWaitingForFrame0 = false;
+      el.syncHoldOverlay.classList.add('hidden');
+      stopActiveAudio();
+      updatePlayButtonUI();
+      el.pauseStateLabel.textContent = 'Paused';
+      setAudioStatus('Paused', 'idle');
+    }
+
+    function jumpToBeat(idx, autoPlay) {
+      const clamped = Math.max(0, Math.min(BEATS.length - 1, idx));
+      state.currentBeatIndex = clamped;
+      state.beatEnterSec = performance.now() / 1000;
+      state.beatDurationSec = estimateFallbackDuration(BEATS[clamped].dialogue);
+      state.wordTimeline = buildWordTimeline(BEATS[clamped].dialogue, state.beatDurationSec);
+      syncInspectorUI();
+      if (autoPlay || state.isPlaying) {
+        el.launchOverlay.classList.add('opacity-0', 'pointer-events-none');
+        state.isPlaying = true;
+        updatePlayButtonUI();
+        playBeat(clamped);
+      }
+    }
+
+    /* =========================================================================
+       14. 1-CLICK 9:16 VIDEO EXPORT (1080x1920 30FPS .WEBM + CLEAN AUDIO)
+       ========================================================================= */
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    const exportCtx = el.exportCanvas.getContext('2d');
+
+    function startRecording() {
+      if (typeof MediaRecorder === 'undefined') {
+        showToast('MediaRecorder is unavailable in this browser.', 'bg-rose-400');
+        return;
+      }
+      try {
+        ensureAudioContext(true);
+        const videoStream = el.exportCanvas.captureStream(30);
+        const combined = new MediaStream();
+        videoStream.getVideoTracks().forEach((t) => combined.addTrack(t));
+        if (mediaStreamDest && mediaStreamDest.stream) {
+          mediaStreamDest.stream.getAudioTracks().forEach((t) => combined.addTrack(t));
+        }
+
+        const mimes = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+        const mime = mimes.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        recordedChunks = [];
+        mediaRecorder = mime
+          ? new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 6500000 })
+          : new MediaRecorder(combined);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'ZenVQ_9x16_3D_Corporate_Commercial.webm';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast('Downloaded ZenVQ_9x16_3D_Corporate_Commercial.webm!', 'bg-emerald-400');
+        };
+
+        mediaRecorder.start(250);
+        state.isRecording = true;
+        el.recBadge.classList.remove('hidden');
+        el.recordDot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse';
+        el.recordLabel.textContent = 'STOP & DOWNLOAD 9:16 VIDEO (.WEBM)';
+        el.recordBtn.classList.add('border-red-500/60', 'text-red-300');
+        showToast('Recording 1080×1920 9:16 Commercial...', 'bg-red-400');
+
+        if (!state.isPlaying) {
+          jumpToBeat(0, true);
+        }
+      } catch (_) {
+        showToast('Could not start recording in this browser.', 'bg-rose-400');
+      }
+    }
+
+    function stopRecording() {
+      if (!state.isRecording) return;
+      state.isRecording = false;
+      el.recBadge.classList.add('hidden');
+      el.recordDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+      el.recordLabel.textContent = 'RECORD 9:16 VIDEO (.WEBM)';
+      el.recordBtn.classList.remove('border-red-500/60', 'text-red-300');
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }
+
+    /* =========================================================================
+       15. UI EVENT BINDINGS
+       ========================================================================= */
+    el.bigPlayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      startPlayback();
+    });
+
+    el.playPauseBtn.addEventListener('click', () => {
+      if (state.isPlaying) pausePlayback();
+      else startPlayback();
+    });
+
+    el.prevBtn.addEventListener('click', () => jumpToBeat(state.currentBeatIndex - 1, state.isPlaying));
+    el.nextBtn.addEventListener('click', () => jumpToBeat(state.currentBeatIndex + 1, state.isPlaying));
+
+    el.testSoundBtn.addEventListener('click', () => {
+      ensureAudioContext(true);
+      const prev = state.foleyEnabled;
+      state.foleyEnabled = true;
+      if (foleyBusGain) foleyBusGain.gain.value = 1.0;
+      playHalalTap('soft_thud');
+      setTimeout(() => playHalalTap('wood_tap'), 70);
+      setTimeout(() => {
+        state.foleyEnabled = prev;
+        if (foleyBusGain) foleyBusGain.gain.value = prev ? 1.0 : 0.0;
+      }, 220);
+      setAudioStatus('Zero-Hiss Crystal Audio Verified!', 'foley');
+      showToast('Clean zero-hiss membrane tap tested.', 'bg-cyan-400');
+    });
+
+    el.foleyToggleBtn.addEventListener('click', () => {
+      state.foleyEnabled = !state.foleyEnabled;
+      el.foleyBadge.textContent = state.foleyEnabled ? 'ON' : 'OFF';
+      el.foleySub.textContent = state.foleyEnabled ? 'Zero hiss • Zero music' : 'Taps muted';
+      el.foleyToggleBtn.className = state.foleyEnabled
+        ? 'p-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-left transition active:scale-95 cursor-pointer'
+        : 'p-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-left transition active:scale-95 cursor-pointer';
+      if (foleyBusGain) foleyBusGain.gain.value = state.foleyEnabled ? 1.0 : 0.0;
+      showToast(state.foleyEnabled ? 'Halal Taps ON' : 'Halal Taps Muted');
+    });
+
+    el.orbitToggleBtn.addEventListener('click', () => {
+      state.orbitEnabled = !state.orbitEnabled;
+      el.orbitTitle.textContent = state.orbitEnabled ? 'Free 3D Orbit' : 'Pro Director';
+      el.orbitBadge.textContent = state.orbitEnabled ? 'FREE' : 'LENSES';
+      el.orbitSub.textContent = state.orbitEnabled ? 'Drag to inspect HQ' : 'Quintic cinema glides';
+      el.orbitHint.classList.toggle('hidden', !state.orbitEnabled);
+      el.orbitToggleBtn.className = state.orbitEnabled
+        ? 'p-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-left transition active:scale-95 cursor-pointer'
+        : 'p-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-left transition active:scale-95 cursor-pointer';
+      if (controls && state.orbitEnabled) {
+        controls.target.copy(camLookCurrent);
+        controls.update();
+      }
+      showToast(state.orbitEnabled ? 'Free 3D Orbit ON — Drag to inspect HQ!' : 'Pro Director Lenses ON');
+    });
+
+    el.safeZoneBtn.addEventListener('click', () => {
+      state.showSafeZones = !state.showSafeZones;
+      el.safeZoneBadge.textContent = state.showSafeZones ? 'ON' : 'OFF';
+      el.safeZoneBtn.className = state.showSafeZones
+        ? 'p-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-left transition active:scale-95 cursor-pointer'
+        : 'p-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-left transition active:scale-95 cursor-pointer';
+    });
+
+    el.recordBtn.addEventListener('click', () => {
+      if (state.isRecording) stopRecording();
+      else startRecording();
+    });
+
+    el.fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        el.stageOuter.classList.add('stage-fullscreen');
+        if (el.stageOuter.requestFullscreen) el.stageOuter.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        el.stageOuter.classList.remove('stage-fullscreen');
+      }
+      setTimeout(resizeCanvases, 60);
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+
+    /* =========================================================================
+       16. MAIN 60FPS ANIMATION LOOP & 1080x1920 VIDEO COMPOSITOR
+       ========================================================================= */
+    const hudCtx = el.hudCanvas.getContext('2d');
+    let lastFrameTime = performance.now();
+
+    function animateLoop(nowMs) {
+      requestAnimationFrame(animateLoop);
+      const dt = Math.min(0.05, (nowMs - lastFrameTime) / 1000);
+      lastFrameTime = nowMs;
+      const nowSec = nowMs / 1000;
+
+      const elapsed = getCurrentAudioElapsedSec();
+      el.clockReadout.textContent = `${elapsed.toFixed(2)}s / ${state.beatDurationSec.toFixed(2)}s`;
+
+      updateAudioLipMetrics(dt);
+      updateStageAndDirector(nowSec, dt);
+      renderHudToContext(hudCtx, el.hudCanvas.width, el.hudCanvas.height, nowSec, false);
+
+      if (state.isRecording && threeReady) {
+        exportCtx.drawImage(el.webglCanvas, 0, 0, 1080, 1920);
+        renderHudToContext(exportCtx, 1080, 1920, nowSec, true);
+      }
+    }
+
+    function bootStudio() {
+      state.beatEnterSec = performance.now() / 1000;
+      state.beatDurationSec = estimateFallbackDuration(BEATS[0].dialogue);
+      state.wordTimeline = buildWordTimeline(BEATS[0].dialogue, state.beatDurationSec);
+      buildScrubber();
+      syncInspectorUI();
+      initThreeScene();
+      requestAnimationFrame(animateLoop);
+      // Immediately pre-load Beat 1 & Beat 2 on page load for 0ms start!
+      warmupInitialVoices();
+    }
+
+    window.onload = function () {
+      bootStudio();
+    };
+  </script>
+</body>
+</html>
