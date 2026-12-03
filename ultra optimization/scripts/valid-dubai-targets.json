@@ -1,0 +1,509 @@
+{
+  "validUnsent": [
+    {
+      "row": 1257,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "iheal",
+      "website": "https://iheal.ae",
+      "email": "info@iheal.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "sub-optimal mobile cart checkout speed, missing dynamic product bundle logic and lack of 3D product view"
+    },
+    {
+      "row": 1258,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Mamas & Papas UAE",
+      "website": "https://mamasandpapas.ae",
+      "email": "customercare@mamasandpapas.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1259,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "SAFCO",
+      "website": "https://safcointl.com",
+      "email": "info@safcointl.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Abu Dhabi",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1260,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "FreshPack",
+      "website": "https://freshpackme.com",
+      "email": "sales@freshpackme.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Abu Dhabi",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1261,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Food Packaging Materials Suppliers in Dubai UAE",
+      "website": "https://hpack.ae",
+      "email": "info@hpack.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Abu Dhabi",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1264,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Buy New and Pre",
+      "website": "https://toyota.ae",
+      "email": "corporatecommunications@alfuttaim.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1265,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "CarSwitch",
+      "website": "https://carswitch.com",
+      "email": "hello@carswitch.com",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1266,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "SII Swiss International Institute in Dubai, UAE",
+      "website": "https://sii.ae",
+      "email": "info@eduagy.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1268,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "TireEX UAE",
+      "website": "https://tireex.ae",
+      "email": "orders@tireex.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1269,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Viewit",
+      "website": "https://viewit.ae",
+      "email": "info@viewit.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "sub-optimal mobile cart checkout speed, missing dynamic product bundle logic and lack of 3D product view"
+    },
+    {
+      "row": 1272,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Ayurheritage",
+      "website": "https://ayurheritage.ae",
+      "email": "clinic@ayurheritage.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Abu Dhabi",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1273,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Erehomes",
+      "website": "https://erehomes.ae",
+      "email": "info@erehomes.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "sub-optimal mobile cart checkout speed, missing dynamic product bundle logic and lack of 3D product view"
+    },
+    {
+      "row": 1274,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "DFM",
+      "website": "https://dfm.ae",
+      "email": "support@dfm.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Dubai",
+      "gap": "high mobile page load speed, checkout friction and legacy software bloat causing visitor drop-off"
+    },
+    {
+      "row": 1275,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "مواقيت الصلاة",
+      "website": "https://shj.ae",
+      "email": "info@sia.gov.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "sub-optimal mobile cart checkout speed, missing dynamic product bundle logic and lack of 3D product view"
+    }
+  ],
+  "validFollowUps": [
+    {
+      "row": 1213,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Shop",
+      "website": "https://aha-trader.com",
+      "email": "aha@ahadubai.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Dubai",
+      "gap": "slow mobile loading speed and standard template layout causing visitor drop-off",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1214,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "GGFT",
+      "website": "https://ggft.ae",
+      "email": "info@ggft.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1216,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Luxury Wellness & Ayurveda Center in Dubai",
+      "website": "https://sohumwellness.ae",
+      "email": "info@sohumwellness.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Dubai",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1218,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Inter Ocean group",
+      "website": "https://interocean.ae",
+      "email": "reception@interocean.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end luxury watches presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1219,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Interpro Wood Industry",
+      "website": "https://interpro.ae",
+      "email": "info@interpro.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1222,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Luxury Italian Kitchens",
+      "website": "https://pedini.ae",
+      "email": "info@pedini.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end luxury watches presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1223,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Com",
+      "website": "https://com.co",
+      "email": "authordaniellelori@gmail.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "slow mobile loading speed and standard template layout causing visitor drop-off",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1225,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "خيارات بسيطة",
+      "website": "https://simple-choices.ae",
+      "email": "contact@simple-choices.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Abu Dhabi",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1226,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "SPI Dubai",
+      "website": "https://spidubai.ae",
+      "email": "info@spidubai.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1227,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Tile Mountain UAE",
+      "website": "https://tilemountain.ae",
+      "email": "customer.service@tilemountain.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-01) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1230,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Blitz",
+      "website": "https://blitzfm.ae",
+      "email": "info@blitzfm.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Abu Dhabi",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1232,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Aesthetic & Medical Clinic in Dubai",
+      "website": "https://glowupclinic.ae",
+      "email": "info@glowupclinic.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1233,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Codazon Home Page",
+      "website": "https://glowy.ae",
+      "email": "support@glowy.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "high-end home goods & artisanal decor presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1234,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Wow Fashions",
+      "website": "https://wowfashions.ae",
+      "email": "care@wowfashions.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1235,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Dubai Trip Guide",
+      "website": "https://dubaitripguide.com",
+      "email": "contact@dubaitripguide.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1237,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Sulsaly",
+      "website": "https://sulsaly.com",
+      "email": "hello@sulsaly.com",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1238,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Perfume Manufacturer in the UAE",
+      "website": "https://damasrose.ae",
+      "email": "info@damasrose.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1239,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Car Services",
+      "website": "https://autocenters.ae",
+      "email": "enquire.autocenters@alfuttaim.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high-end luxury watches presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1240,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Silicon Central Mall",
+      "website": "https://siliconcentral.ae",
+      "email": "info@siliconcentral.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1242,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "IT Support UAE",
+      "website": "https://it-support.ae",
+      "email": "it@technopeak.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1243,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Rokane Group",
+      "website": "https://rokane.ae",
+      "email": "sales@rokane.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "slow mobile loading speed and standard template layout causing visitor drop-off",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1244,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Education, Universities, Schools, Nurseries",
+      "website": "https://edarabia.com",
+      "email": "admin@edarabia.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1245,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Auto Trader UAE",
+      "website": "https://autotraders.ae",
+      "email": "sales@autotraders.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Dubai",
+      "gap": "shoppers having to scroll past long descriptions before reaching the add-to-cart button",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1246,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Dubaicruise.ae",
+      "website": "https://dubaicruise.ae",
+      "email": "nom@domaine.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Dubai",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1247,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Pinas Express",
+      "website": "https://pinascargo.com",
+      "email": "info@pinascargo.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Dubai",
+      "gap": "high-end home goods & artisanal decor presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1248,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Wheel-tire",
+      "website": "https://wheel-tire.ae",
+      "email": "sales@wheel-tire.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1249,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Misar",
+      "website": "https://misar.ae",
+      "email": "%20online@misar.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Abu Dhabi",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1250,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Al Hafareen",
+      "website": "https://alhafareen.ae",
+      "email": "info@alhafareen.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1251,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "TASHEEL",
+      "website": "https://alhajisbms.ae",
+      "email": "info@alhajisbms.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Sharjah",
+      "gap": "high-end fine jewelry presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1252,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "Kabab Karachi",
+      "website": "https://kababkarachi.ae",
+      "email": "info@kababkarachi.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1253,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "AllDigital UAE",
+      "website": "https://alldigital.ae",
+      "email": "sales@alldigital.ae",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Ajman",
+      "gap": "high-end luxury watches presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1254,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "سبوتنيك عربي",
+      "website": "https://sarabic.ae",
+      "email": "feedback.arabic@sputniknews.com",
+      "dm": "Founder & Managing Director",
+      "loc": "United Arab Emirates / Dubai",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    },
+    {
+      "row": 1255,
+      "tab": "🌐 WordPress_Custom_Web_New",
+      "company": "VO₂ Performance · Endurance coaching in Dubai",
+      "website": "https://vo2performance.ae",
+      "email": "achraf.khoudiri@gmail.com",
+      "dm": "Founder & Managing Director",
+      "loc": "UAE / Dubai",
+      "gap": "high-end oriental fragrances & oud presented only in flat 2D photos, lacking 3D interactive inspection",
+      "status": "📤 Sent (2026-12-02) - Follow Up in 3 Days"
+    }
+  ]
+}
