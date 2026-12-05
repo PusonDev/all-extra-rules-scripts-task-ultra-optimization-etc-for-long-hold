@@ -67,10 +67,13 @@ const server = http.createServer(async (req, res) => {
   <p>Single-call autonomous verification of all 11 ZenVQ Ecosystem websites (SEO, GEO/AEO, Security, Performance, Theme, Cursor & Content Integrity).</p>
 
   <div class="card">
-    <h3>🚀 Instant Execution Gateways</h3>
-    <a href="/api/report" class="btn" target="_blank">Open Executive Visual Dashboard</a>
-    <a href="/api/audit" class="btn" style="background: rgba(255,255,255,0.1); color: #fff; margin-left: 10px;" target="_blank">Run Full Audit (JSON)</a>
-    <a href="/api/sentinel/test-tg" class="btn" style="background: rgba(234,179,8,0.2); color: #eab308; margin-left: 10px;" target="_blank">Test Telegram Alert</a>
+    <h3>🚀 Zero-Subscription Master Control Access Point</h3>
+    <a href="/api/report" class="btn" target="_blank">Visual Dashboard</a>
+    <a href="/api/audit" class="btn" style="background: rgba(255,255,255,0.1); color: #fff; margin-left: 8px;" target="_blank">Run Audit (JSON)</a>
+    <a href="/api/sentinel/run" class="btn" style="background: rgba(239,68,68,0.2); color: #f87171; margin-left: 8px;" target="_blank">Security & Auto-Fix</a>
+    <a href="/api/outreach/now" class="btn" style="background: rgba(59,130,246,0.2); color: #60a5fa; margin-left: 8px;" target="_blank">Send Dubai Outreach</a>
+    <a href="/api/inbound/now" class="btn" style="background: rgba(168,85,247,0.2); color: #c084fc; margin-left: 8px;" target="_blank">Check Client Replies</a>
+    <a href="/api/sentinel/test-tg" class="btn" style="background: rgba(234,179,8,0.2); color: #eab308; margin-left: 8px;" target="_blank">Test @zenvq_command_bot</a>
   </div>
 
   <div class="card">
@@ -90,7 +93,17 @@ const server = http.createServer(async (req, res) => {
 
   <div class="card">
     <div class="endpoint"><span class="badge get">GET</span> <a href="/api/sentinel/test-tg">/api/sentinel/test-tg</a></div>
-    <div>Dispatches a live test verification ping to official Telegram (@Zenvq_Lead_bot).</div>
+    <div>Dispatches a live test verification ping to dedicated Telegram (@zenvq_command_bot).</div>
+  </div>
+
+  <div class="card">
+    <div class="endpoint"><span class="badge get">GET</span> <a href="/api/outreach/now">/api/outreach/now</a></div>
+    <div>Triggers Cloudflare Worker Dubai email outreach cycle directly (0 AI subscription required).</div>
+  </div>
+
+  <div class="card">
+    <div class="endpoint"><span class="badge get">GET</span> <a href="/api/inbound/now">/api/inbound/now</a></div>
+    <div>Triggers Gmail client reply monitor on Cloudflare Worker directly (0 AI subscription required).</div>
   </div>
 
   <div class="card">
@@ -204,7 +217,25 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/sentinel/test-tg') {
       const ok = await sendTelegramAlert('🔔 <b>ZenVQ API Verification Ping</b>\nTelegram alerting channel is verified operational.');
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: ok, telegramBot: '@Zenvq_Lead_bot', chatId: '8930678641' }, null, 2));
+      res.end(JSON.stringify({ success: ok, telegramBot: '@zenvq_command_bot', chatId: '8930678641' }, null, 2));
+      return;
+    }
+
+    // 9. Zero-Subscription Direct Cloud Outreach Trigger
+    if (pathname === '/api/outreach/now') {
+      const r = await fetch('https://zenvq-leads-crawler.onlyfordigitalwork.workers.dev/outreach-now', { signal: AbortSignal.timeout(20000) });
+      const text = await r.text();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(text);
+      return;
+    }
+
+    // 10. Zero-Subscription Direct Gmail Inbound Reply Check
+    if (pathname === '/api/inbound/now') {
+      const r = await fetch('https://zenvq-leads-crawler.onlyfordigitalwork.workers.dev/inbound-now', { signal: AbortSignal.timeout(20000) });
+      const text = await r.text();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(text);
       return;
     }
 

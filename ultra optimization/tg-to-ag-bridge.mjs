@@ -211,16 +211,20 @@ async function handleIncomingMessage(msg) {
 <b>Channel:</b> 100% Private & Dedicated (Zero Lead Clutter)
 <b>PC Host:</b> <code>puson-deep-galaxy</code>
 
-<b>Available Commands:</b>
-• <code>/status</code> — Quick health scorecard of all 11 sites
+<b>Available Commands (Zero AI Subscription Required):</b>
+• <code>/status</code> — Quick health scorecard of all sites
 • <code>/audit</code> — Run full Ultra Optimization audit
 • <code>/security</code> — Run defensive self-attack scan
-• <code>/fix</code> — <b>Auto-Fix</b> all detected issues & security headers
+• <code>/fix</code> — <b>Auto-Fix</b> all detected issues & headers
+• <code>/outreach</code> — Trigger Dubai email outreach now
+• <code>/inbound</code> — Check Gmail client replies now
+• <code>/budget</code> — Check $300 Student Credit & D1 guard
+• <code>/sync</code> — Sync Master Brain to Google Drive
 • <code>/cmd &lt;command&gt;</code> — Run a PowerShell terminal command
-• <code>/ag &lt;prompt&gt;</code> — Execute task via Antigravity Agent
 • <code>/clean</code> — Clean up recent bot messages
 
-💡 <i>Or simply type any message/instruction, and Antigravity will process it and reply!</i>
+<b>AI Commands (Optional — Hydrogen Low):</b>
+• <code>/ag &lt;prompt&gt;</code> or any text — Execute via Antigravity AI
     `.trim();
     await sendTelegramMessage(chatId, helpMsg);
     return;
@@ -338,6 +342,54 @@ async function handleIncomingMessage(msg) {
     setTimeout(() => {
       deleteTelegramMessage(chatId, confirm.message_id);
     }, 4000);
+    return;
+  }
+
+  // 6b. /outreach (Zero AI Subscription: Trigger Cloudflare Worker Outreach)
+  if (text === '/outreach') {
+    await sendTelegramMessage(chatId, '📤 <i>Triggering Dubai Outreach Worker (0 AI Credit)...</i>');
+    try {
+      const r = await fetch('https://zenvq-leads-crawler.onlyfordigitalwork.workers.dev/outreach-now', { signal: AbortSignal.timeout(20000) });
+      const data = await r.text();
+      await sendTelegramMessage(chatId, `<b>Outreach Worker Result:</b>\n<pre>${escapeHtml(data.slice(0, 3500))}</pre>`);
+    } catch (e) {
+      await sendTelegramMessage(chatId, `❌ Outreach trigger failed: ${e.message}`);
+    }
+    return;
+  }
+
+  // 6c. /inbound (Zero AI Subscription: Check Gmail Client Replies)
+  if (text === '/inbound') {
+    await sendTelegramMessage(chatId, '📥 <i>Checking Gmail Inbox for client replies (0 AI Credit)...</i>');
+    try {
+      const r = await fetch('https://zenvq-leads-crawler.onlyfordigitalwork.workers.dev/inbound-now', { signal: AbortSignal.timeout(20000) });
+      const data = await r.text();
+      await sendTelegramMessage(chatId, `<b>Inbound Monitor Result:</b>\n<pre>${escapeHtml(data.slice(0, 3500))}</pre>`);
+    } catch (e) {
+      await sendTelegramMessage(chatId, `❌ Inbound check failed: ${e.message}`);
+    }
+    return;
+  }
+
+  // 6d. /budget (Zero AI Subscription: Check Student Credit & Ledger)
+  if (text === '/budget') {
+    const ledgerPath = path.join(ALL_PROJECTS_DIR, 'zenvq-scripting-email-collection', 'usage-ledger.json');
+    let msgOut = '💳 <b>Student Credit & Safety Guard:</b>\n';
+    if (fs.existsSync(ledgerPath)) {
+      const l = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+      msgOut += `• Spent: $${Number(l.total_spent_usd || 0).toFixed(4)} / $${l.initial_credit_usd || 300}\n• Remaining: $${Number(l.remaining_credit_usd || 300).toFixed(2)}\n• Expiry: ${l.expiration_date || 'Jan 2027'}`;
+    } else {
+      msgOut += 'Ledger file not found.';
+    }
+    await sendTelegramMessage(chatId, msgOut);
+    return;
+  }
+
+  // 6e. /sync (Zero AI Subscription: Sync Master Brain to Google Drive)
+  if (text === '/sync') {
+    await sendTelegramMessage(chatId, '🔄 <i>Syncing ZENVQ_MASTER_BRAIN.md to Google Drive...</i>');
+    const result = await executeShellCommand(`node "${path.join(WORKSPACE_DIR, 'sync-master-brain.mjs')}"`);
+    await sendTelegramMessage(chatId, `<pre>${escapeHtml(result.output.slice(0, 3500))}</pre>`);
     return;
   }
 
