@@ -1,6 +1,6 @@
 # 🛡️ all site a-z full check — Master Chamber Report
 **Chamber Engine:** ZenVQ Unified Operational Chamber (v2.5.0)
-**Timestamp:** 12/11/2026, 10:56:26 PM (Asia/Dhaka) | **Status:** **ACTION REQUIRED**
+**Timestamp:** 12/12/2026, 9:50:32 PM (Asia/Dhaka) | **Status:** **ACTION REQUIRED**
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Criteria Module | Standard / Threshold | Status |
 | :--- | :--- | :--- |
-| **Live Endpoints 100% Operational** | Zero Failure Tolerance | ✅ PASSED |
+| **Live Endpoints 100% Operational** | Zero Failure Tolerance | ❌ FAILED |
 | **Mobile Ergonomics & Viewport Compliance** | Zero Failure Tolerance | ✅ PASSED |
 | **Cybersecurity: Zero Plaintext PATs & Clean Git Remotes** | Zero Failure Tolerance | ✅ PASSED |
 | **GEO & AI Search Engine Readiness (llms.txt & sitemaps)** | Zero Failure Tolerance | ✅ PASSED |
@@ -22,20 +22,20 @@
 
 | Site Name | Live Endpoint | Status | Latency | Cloudflare Edge | Mobile Viewport |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ZenVQ Ecosystem Main | [https://zenvq.com](https://zenvq.com) | ✅ ONLINE (200) | 407ms | ⛅ Edge Active | 📱 Compliant |
-| ZenVQ Agency Hub | [https://agency.zenvq.com](https://agency.zenvq.com) | ✅ ONLINE (200) | 297ms | ⛅ Edge Active | 📱 Compliant |
-| ZenVQ Founder Authority | [https://puson.zenvq.com](https://puson.zenvq.com) | ✅ ONLINE (200) | 310ms | ⛅ Edge Active | 📱 Compliant |
-| ZenVQ Developer Tools | [https://tools.zenvq.com](https://tools.zenvq.com) | ✅ ONLINE (200) | 446ms | ⛅ Edge Active | 📱 Compliant |
-| ZenVQ Templates Showcase | [https://templates.zenvq.com](https://templates.zenvq.com) | ✅ ONLINE (200) | 275ms | ⛅ Edge Active | 📱 Compliant |
-| Jennah Boutique Platform | [https://boutique-templates.zenvq.com](https://boutique-templates.zenvq.com) | ✅ ONLINE (200) | 300ms | ⛅ Edge Active | 📱 Compliant |
-| Dental Point Clinical Portal | [https://drjerin.zenvq.com](https://drjerin.zenvq.com) | ✅ ONLINE (200) | 305ms | ⛅ Edge Active | 📱 Compliant |
-| Rafij Visual Portfolio | [https://rafij.zenvq.com](https://rafij.zenvq.com) | ✅ ONLINE (200) | 321ms | ⛅ Edge Active | 📱 Compliant |
-| Saif Portfolio | [https://saif.zenvq.com](https://saif.zenvq.com) | ✅ ONLINE (200) | 282ms | ⛅ Edge Active | 📱 Compliant |
-| Kawsar Portfolio | [https://kawsar.zenvq.com](https://kawsar.zenvq.com) | ✅ ONLINE (200) | 331ms | ⛅ Edge Active | 📱 Compliant |
-| Nature's Intimacy | [https://natures-intimacy.zenvq.com](https://natures-intimacy.zenvq.com) | ✅ ONLINE (200) | 295ms | ⛅ Edge Active | 📱 Compliant |
-| Ruqyah Spiritual Vault | [https://natures-intimacy.zenvq.com/ruqyah](https://natures-intimacy.zenvq.com/ruqyah) | ✅ ONLINE (200) | 122ms | ⛅ Edge Active | 📱 Compliant |
-| ZenVQ Suggest Engine | [https://suggests.zenvq.com/en](https://suggests.zenvq.com/en) | ✅ ONLINE (200) | 312ms | ⛅ Edge Active | 📱 Compliant |
-| ZenVQ Biodata Studio | [https://zenvq-biodata-portfolio.pages.dev](https://zenvq-biodata-portfolio.pages.dev) | ✅ ONLINE (200) | 337ms | ⛅ Edge Active | 📱 Compliant |
+| ZenVQ Ecosystem Main | [https://zenvq.com](https://zenvq.com) | ✅ ONLINE (200) | 888ms | ⛅ Edge Active | 📱 Compliant |
+| ZenVQ Agency Hub | [https://agency.zenvq.com](https://agency.zenvq.com) | ✅ ONLINE (200) | 751ms | ⛅ Edge Active | 📱 Compliant |
+| ZenVQ Founder Authority | [https://puson.zenvq.com](https://puson.zenvq.com) | ✅ ONLINE (200) | 828ms | ⛅ Edge Active | 📱 Compliant |
+| ZenVQ Developer Tools | [https://tools.zenvq.com](https://tools.zenvq.com) | ✅ ONLINE (200) | 1172ms | ⛅ Edge Active | 📱 Compliant |
+| ZenVQ Templates Showcase | [https://templates.zenvq.com](https://templates.zenvq.com) | ✅ ONLINE (200) | 665ms | ⛅ Edge Active | 📱 Compliant |
+| Jennah Boutique Platform | [https://boutique-templates.zenvq.com](https://boutique-templates.zenvq.com) | ✅ ONLINE (200) | 936ms | ⛅ Edge Active | 📱 Compliant |
+| Dental Point Clinical Portal | [https://drjerin.zenvq.com](https://drjerin.zenvq.com) | ✅ ONLINE (200) | 679ms | ⛅ Edge Active | 📱 Compliant |
+| Rafij Visual Portfolio | [https://rafij.zenvq.com](https://rafij.zenvq.com) | ✅ ONLINE (200) | 995ms | ⛅ Edge Active | 📱 Compliant |
+| Saif Portfolio | [https://saif.zenvq.com](https://saif.zenvq.com) | ✅ ONLINE (200) | 678ms | ⛅ Edge Active | 📱 Compliant |
+| Kawsar Portfolio | [https://kawsar.zenvq.com](https://kawsar.zenvq.com) | ✅ ONLINE (200) | 815ms | ⛅ Edge Active | 📱 Compliant |
+| Nature's Intimacy | [https://natures-intimacy.zenvq.com](https://natures-intimacy.zenvq.com) | ✅ ONLINE (200) | 815ms | ⛅ Edge Active | 📱 Compliant |
+| Ruqyah Spiritual Vault | [https://natures-intimacy.zenvq.com/ruqyah](https://natures-intimacy.zenvq.com/ruqyah) | ❌ ERROR | 2521ms | ⛅ Edge Active | 📱 Compliant |
+| ZenVQ Suggest Engine | [https://suggests.zenvq.com/en](https://suggests.zenvq.com/en) | ✅ ONLINE (200) | 626ms | ⛅ Edge Active | 📱 Compliant |
+| ZenVQ Biodata Studio | [https://zenvq-biodata-portfolio.pages.dev](https://zenvq-biodata-portfolio.pages.dev) | ✅ ONLINE (200) | 548ms | ⛅ Edge Active | 📱 Compliant |
 
 ---
 
