@@ -105,8 +105,20 @@ for (const p of planFiles) {
   }
 }
 
-// 3. Append ALL 20 Global Rules
-md += `## 5. 📜 ALL GLOBAL RULES & OPERATING LAWS (COMPLETE ARCHIVE)
+// 3. Append ALL Modular Memory Backup Docs (Profile, Team, SaaS, NRD, Video, ID History & Tree)
+const MEMORY_BACKUP_DIR = path.join(process.cwd(), 'memory-backup');
+if (fs.existsSync(MEMORY_BACKUP_DIR)) {
+  md += `## 5. 🗂️ MODULAR MEMORY BACKUP & ARCHITECTURE TREE\n\n`;
+  const memFiles = fs.readdirSync(MEMORY_BACKUP_DIR).filter(f => f.endsWith('.md')).sort();
+  for (const mf of memFiles) {
+    const raw = fs.readFileSync(path.join(MEMORY_BACKUP_DIR, mf), 'utf8').trim();
+    const cleaned = stripOxfordCommas(raw);
+    md += `### 📄 Backup Module: ${mf}\n\n${cleaned}\n\n---\n\n`;
+  }
+}
+
+// 4. Append ALL Global Rules
+md += `## 6. 📜 ALL GLOBAL RULES & OPERATING LAWS (COMPLETE ARCHIVE)
 
 `;
 

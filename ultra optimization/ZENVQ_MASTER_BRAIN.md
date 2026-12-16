@@ -1,6 +1,6 @@
 # 🧠 ZENVQ COMPLETE MASTER BRAIN (ALL ANTIGRAVITY MEMORY, PLANS & RULES)
 
-> **Unified Single Source of Truth:** Generated on 2026-12-01T16:33:37.805Z
+> **Unified Single Source of Truth:** Generated on 2026-12-16T14:18:38.578Z
 > **Connected Systems:** Antigravity + Google Drive (`onlyfordigitalwork@gmail.com`) + Backup Account (`wahidur757@gmail.com`) + Private GitHub + NotebookLM + Gemini
 
 ---
@@ -664,7 +664,374 @@ This document establishes the permanent rules, compliance standards and operatin
 
 ---
 
-## 5. 📜 ALL GLOBAL RULES & OPERATING LAWS (COMPLETE ARCHIVE)
+## 5. 🗂️ MODULAR MEMORY BACKUP & ARCHITECTURE TREE
+
+### 📄 Backup Module: 01-profile-and-agency-core.md
+
+# 1. Core Profile, Hardware, Environment & Operating Constraints
+
+- **Location & Context:** Bashabo, Kodomtola, Dhaka, Bangladesh. Always account for Bangladesh-based operations, payment rails (Payoneer/Wise/bKash/Nagad) and local + international markets (US, UK, EU, AU, CA, UAE).
+- **Desktop Hardware & Setup:** Windows PC | AMD Ryzen 5 9600X CPU | AMD Radeon RX 580 8GB GPU | 16GB RAM | Dual 1TB storage drives.
+- **Primary Tools:** Google Antigravity IDE (data symlinked to `C:\All my stuff out from windows\Ai Agents\All data for antigravity`), Vivaldi browser, CapCut (Windows PC), Cloudflare Free Tier (Workers, D1, DNS), Google Workspace/Cloud, Telegram, WhatsApp.
+- **AI Usage Constraint:** Optimize token usage on Free/Hydrogen mode (avoid wasting tokens on unnecessary parallel `/swarm` runs; retire swarm helpers immediately after Draft 1).
+
+---
+
+# 2. Agency Identity, Offers, Ecosystem & Privacy Rules
+
+## Agency Brands & Positioning
+- **Brands:** ZenVQ (`zenvq.com`) and Searchaly (`searchaly.com`).
+- **Strategic Pivot:** Focus strictly on **Shopify engineering, high-converting funnels, custom web & cloud infrastructure, 3D Web Viewers, Live Translation APIs and 1-click WhatsApp Concierge integrations**. Avoid low-ticket basic WordPress, generic graphic design or game development.
+- **Flagship Cash Offer:** 7-Day Shopify Speed & Mobile Checkout Fix at **$450 fixed price** (Target: US, UK, AU, UAE).
+- **60-Day Cash Sprint Rule:** Minimize premature coding; focus on direct sales, outreach and generating initial cash ($300-$1,000+).
+- **Scale & Multi-Venture Ecosystem:** Managing ~9-10 ongoing websites alongside affiliate marketing, custom tools, apps and vlogs.
+- **Active Side Projects / Concepts:**
+  - **Lead Gen 2.0:** B2B cold-outreach pipeline targeting US/UK/EU/AU/CA/UAE.
+  - **OnePass:** All-in-one password manager, 2FA authenticator and recovery vault on Cloudflare Free Tier.
+  - **OneApp:** Android video downloader app.
+  - **DeshCheck / VerifyBD:** On-demand property/construction verification concept via GPS-locked live video.
+  - **ZenVQ Brand Outro:** Self-contained HTML5/Web Audio API automated motion graphics outro.
+  - **Local AI Research:** Exploring local abliterated LLMs + SearXNG on Ryzen 5 9600X + RX 580 8GB.
+
+## Strict White-Label & Domain Safety Rules
+- **Team Privacy:** On external agency websites or client decks, group Graphic Design, UI/UX, Motion Graphics and Video Editing under **one unified creative category**. NEVER publicly display individual team members' names, personal portfolio links or contact details.
+- **Domain Protection:** NEVER use primary brand domains (`zenvq.com`) for cold email outreach or affiliate tracking links. Always use separate secondary domains (e.g., `tryzenvq.com`, `go.trackdomain.com`).
+
+## Live Client Proof Websites (7)
+1. `https://tenmokus.com`
+2. `https://essentiallyoilsandmore.com`
+3. `https://davilajewelsau.com`
+4. `https://nudaehealth.com`
+5. `https://powerbands.com.au`
+6. `https://biovermiculite.com`
+7. `https://searchaly.com`
+
+---
+
+### 📄 Backup Module: 02-team-portfolios-internal.md
+
+# 3. Internal Team & Collaborator Portfolio Directory (CONFIDENTIAL - INTERNAL USE ONLY)
+
+> **Privacy Reminder:** Never expose these names, personal portfolio URLs or contact details on external agency websites or client decks.
+
+| Name / Alias | Role / Specialty | Portfolio / Link | Notes |
+| :--- | :--- | :--- | :--- |
+| **Jahid** | Game development + coding | `https://jahidjay.github.io/PenguinPortfolio/` | Coding & game dev collaborator |
+| **Antor Ahmed** | Web / Software developer (Flutter) | `https://antor.pro.bd/` | Developer |
+| **Wasim** | Web developer | `https://github.com/Omarmdwasimuddin` | GitHub portfolio |
+| **Belal Hossain vai** | Freelancer / Hardware contact | `https://www.upwork.com/freelancers/~0141e114635e77b577` | Purchased SSD from him |
+| **Furnace vai Shakib** | Digital hardware dealer | `https://sahmsec.com/` | Reliable digital hardware dealer |
+| **Minato vai (Valorant)** | Shopify development partner | `https://www.shopify.com/partners/directory/partner/customer-support5` | Shopify partner |
+| **Maidul + All** | Creative studio / agency | `https://www.pairtopixel.com/` | Studio portfolio |
+| **Maidul** | Motion graphics | `https://www.behance.net/shourov-khan-citron` | Individual Behance |
+| **Ismail (Ismail Hossain)** | DevOps / Tech & Design | `https://zeegly.tech/` (New) / `https://www.behance.net/ismailhossain17` (Old) | DevOps collaborator |
+| **Imran Alom** | Graphic design + video editing | `https://www.behance.net/ialam6526` | Design & editing |
+| **Valorant Kawsar vai** | Pro graphic & UI/UX design | `https://kawsar.design` | Senior designer |
+| **Sajjat Khan Tejan** | Graphic design | `https://www.behance.net/youngstersajjat` | Designer |
+| **Sadman Raihan Nafi** | Graphic design | `https://www.behance.net/sadmanraihannafi` | University junior |
+
+---
+
+### 📄 Backup Module: 03-marketing-saas-and-s2s-tracking.md
+
+# 4. Student / Employee Marketing Team, Niche SaaS Affiliate & Live S2S Tracking
+
+## A. Simple FB Ads Messenger Hunting (Agency & SaaS Outreach)
+- **Lead Sourcing:** Do not wait for ads in personal feeds. Use **Meta Ad Library** (`facebook.com/ads/library`) filtered by country (Bangladesh, UAE, UK, US) and keywords (`Dental`, `Clinic`, `Restaurant`, `Boutique`, etc.) to pull pages actively spending on ads.
+- **Safe Messaging Limits:** Max **20-25 messages/day** per student account, **3-5 minute gap** between messages, personalize the first line with the page name to avoid 24-hour Messenger blocks or spam reports.
+- **High-Reply Message Pattern:** Never ask "Do you need a website/app?" Most inboxes are managed by moderators. Lead with a specific business pain point (lost customers waiting for manual replies), offer a **1-minute live demo link** and ask the moderator to forward it to the owner.
+
+## B. Niche SaaS + Internal Employee Affiliate System
+- **Why:** Zero third-party network ban risk, recurring income and much easier for students to sell than high-ticket custom builds.
+- **Niche Ranking (Pick ONE first, never build for all at once):**
+  1. **Dental / Aesthetic Clinics (9.5/10):** Auto appointment booking + WhatsApp reminders + patient follow-up. High budgets (Dhaka & Dubai), lower SaaS competition.
+  2. **F-Commerce / FB Ad Sellers (9/10):** 1-page fast order funnel + Pathao/Steadfast auto-entry + fake order checker. Highest volume, direct match for FB ad hunting, higher local competition.
+  3. **Restaurants / Cafes (5/10):** Low margins, price-sensitive; skip for now.
+- **Lean Execution:** Build a clickable **3-4 day live demo** first (not a 3-month full SaaS) and start hunting immediately.
+- **Simple Tracking & Dual-Cash Commission:**
+  - Add a `ref_code` column in the user table (`yourapp.com/?ref=studentid`) or assign coupon codes.
+  - **SaaS Commission:** 40% upfront (setup + 1st month) + 10% monthly recurring while active.
+  - **Custom Agency Upsell:** If a prospect wants a custom website/app, upsell ZenVQ agency build and pay the student 20% commission.
+
+## C. Assembly-Line Student Team Model (International Shopify Outreach)
+- **Recruit & Filter:** Start with **5-8 serious university students** filtered via a mandatory Google Form test task (find 3 US/UK Shopify stores with mobile load >= 4s + founder email/LinkedIn). Remove anyone inactive for 3 consecutive days.
+- **3 Roles:**
+  1. *Lead Researcher & Auditor:* 25-30 slow Shopify stores/day (mobile load >= 4s), log 1 visible issue + founder contact in Google Sheets.
+  2. *Outreach & Setter:* 20-25 emails + 10 LinkedIn DMs/day using locked templates from secondary domains (`rafi@tryzenvq.com`). Goal: get `"Yes, send the video"` or book a 15-min call. Never negotiate price.
+  3. *Content Clipper (Optional):* Repurpose blurred 2-min Loom audits into 45s YouTube Shorts & LinkedIn posts.
+- **Commission on $450 Deal:** 20% ($90) solo, or 5% Researcher + 15% Setter. Pay 50% via bKash/Nagad within 24 hours of client upfront payment, remaining 50% on final payment.
+- **Tracking & Promotion:** Google Sheet rule: *"No Sheet Entry = No Commission."* Unique Cal.com links (`cal.com/zenvq/audit?source=name`). 3 closed deals -> promote to **Team Lead** with 5% override commission on their sub-team.
+
+## D. Private Sub-Affiliate Network (S2S Postback Live Tracking)
+- **Why S2S Postback:** Browser cookies fail due to ad blockers and iOS privacy. Use **Unique Click ID + Server-to-Server (S2S) Postback** for 100% accuracy across team members (A, B, C, D).
+- **5-Step Architecture:**
+  1. Generate unique tracking link on separate tracking domain: `go.trackdomain.com/offer_01?aff=A`
+  2. On click, generate unique `click_id` (e.g., `clk_99482a`) and store `click_id`, `user_id`, `offer_id`, `ip_hash`, `ua`, `timestamp`.
+  3. Redirect to affiliate network appending Sub-ID: `&sub1=clk_99482a`
+  4. On conversion, network fires silent webhook: `https://go.trackdomain.com/postback?secret=TOKEN&cid={sub1}&payout={payout}&status={status}&tx={tx_id}`
+  5. Match `cid` to student, deduct agency margin server-side (never show gross payout), update student's live dashboard (`Total Clicks`, `Unique Clicks`, `Pending Balance`, `Approved Balance`).
+- **Lean Tech Stack (~$0/month):** **Cloudflare Workers + Cloudflare D1 (SQLite)** (<50ms redirects). 4 tables: `users`, `offers`, `clicks`, `conversions`.
+- **Paid SaaS Alternatives ($50-$200+/mo):** Tracknow, Scaleo, OffersLook, Post Affiliate Pro.
+- **4 Mandatory Accuracy & Fraud Rules:**
+  1. `tx_id` as `UNIQUE` key (idempotency prevents double payouts).
+  2. Secret token + IP whitelist on Postback endpoint.
+  3. Auto-deduct balance on `rejected` / `refunded` postbacks.
+  4. Strictly separate **Pending Balance** vs **Approved Balance**; only pay out after network funds clear (Net-15/Net-30). Auto-flag <10s click-to-conversion or repeat IPs.
+- **Compatible Affiliate Networks:**
+  - *Impact.com:* Best for SaaS/hosting/e-commerce (`subId1-3` + webhooks); register honestly as Agency/Sub-network.
+  - *MyLead / AdCombo / ClickDealer:* Flexible global CPA/lead offers, full S2S Postback, BD-friendly.
+  - *Digistore24 / ClickBank:* 30-75% digital product/event commissions (`sid`/`tid` + IPN/INS).
+  - *MaxBounty:* High US/UK/CA CPA payouts (requires strict manager approval).
+  - *OGAds / AdBlueMedia:* Easy starter offers for training.
+  - *NEVER use Amazon Associates:* No postback, bans redirects & sub-affiliates.
+- **Zero-Tolerance Team Policies:** Instant termination + forfeiture of all Pending Balance for VPN/fake leads, self-signups, bots or forced friend signups. Strictly ban Facebook group/comment link spamming.
+
+---
+
+### 📄 Backup Module: 04-nrd-lead-gen-automation.md
+
+# 5. Newly Registered Domains (NRD) Lead Gen Automation
+
+## 3-Step Pipeline
+1. Capture daily newly registered domains (100k-200k/day globally).
+2. Extract owner contact details (WHOIS/RDAP or website scraping).
+3. Filter active businesses and run automated email/WhatsApp outreach.
+
+## Free vs Paid Stack
+- **Step 1 (Capture NRDs):**
+  - *Free:* **ICANN CZDS** (official zone files; diff today vs yesterday for new `.com/.net`), **CertStream** (real-time SSL Certificate Transparency logs), **WhoisDS** (free daily CSV).
+  - *Paid ($20-$100/mo):* **WhoisXML API**, **WhoisFreaks**, **NewlyRegisteredDomains** (filtered by country/keyword).
+- **Step 2 (Contact Enrichment):**
+  - *Free:* Python `whois`/RDAP queries + Playwright/Python scraper on `/contact` and footer.
+  - *Paid:* **Apollo.io**, **Hunter.io**, **Clay** (verified founder emails + LinkedIn).
+- **Step 3 (Automated Outreach):**
+  - *Free:* Self-hosted **n8n** or Python SMTP (20-50 emails/day/inbox).
+  - *Paid ($37+/mo):* **Instantly.ai** or **Smartlead** (multi-inbox warmup + high deliverability).
+
+## Real-World Constraints & Winning Edge
+- **80-90% WHOIS Privacy:** GoDaddy, Namecheap, Cloudflare redact personal data (`REDACTED FOR PRIVACY`); direct WHOIS only exposes 10-15%.
+- **Day-1 Spam Flood:** Exposed new domains get hit by 20-50 agencies within 24 hours and instantly block them.
+- **Smart Edge (7-14 Day Delay Filter):** Do NOT pitch on Day 1. Wait 7-14 days, then auto-check which domains configured business email (`MX` records) or put up a basic/incomplete site. Pitching active domains yields **5-10x higher reply rates**.
+
+---
+
+### 📄 Backup Module: 05-organic-social-and-video-playbook.md
+
+# 6. Organic Social Media Strategy & App Prioritization
+
+- **Keep on Phone (Cash & Comms):**
+  - **YouTube (28/30):** #1 evergreen organic engine for Agency (audits/demos) + Affiliate (tool reviews/tutorials).
+  - **LinkedIn Personal Profile (25/30):** Best B2B cash channel for US/UK/AU/UAE buyers. Verify with NID/Passport; never run automation bots.
+  - **WhatsApp** & **Telegram** (Client/team comms & Antigravity automation).
+  - **Fiverr (Conditional):** Keep app only if active buyer messages arrive; otherwise uninstall and monitor via Gmail.
+- **PC-Only (Affiliate & Long-Term Assets):**
+  - **Substack / Own Newsletter (25.5/30):** Ban-proof owned email list (CSV export) + Substack Notes reach.
+  - **Pinterest (20.5/30):** Visual search engine; batch-schedule affiliate pins weekly from PC.
+  - **Reddit (20/30):** High Google search visibility; give genuine solutions only (link in bio, never spam comments).
+  - **Instagram (Optional):** Only repost YouTube Shorts via PC Meta Business Suite.
+- **Drop Completely:** **Facebook Page (10.5/30)** (100% pay-to-reach + high ban risk), **TikTok**, **Threads**, **X (Free)**, **Snapchat**.
+
+---
+
+# 7. Google Antigravity AI Video Editing Playbook (Vaibhav Sisinty Method)
+
+- **Source Video:** `http://www.youtube.com/watch?v=kgycqNmuw30`
+- **Free 41-Page Playbook (exact word-for-word prompts, 5 GitHub skill links, install commands):** `https://stayingahead.com/antigravity-editing-playbook`
+
+## Setup, Skills & CLI Tools
+- **Workspace:** Choose **"This computer"**, create a dedicated folder, keep 1 pinned chat per style.
+- **5 Free Add-On Skills (paste GitHub link in chat to auto-install):** `Watch` (frame-by-frame analysis), `Ria Video` (Python cut/camera/lighting measurement), `Shot Director` (22 real camera moves), `Three.js (3JS)` (modern 3D lighting/surfaces), `Web App Testing` (automated browser QA).
+- **Free Local CLI & Helper Tools:** `yt-dlp`, `ffmpeg`, `ffprobe`, `python`, `node`, `Nano Banana 3` (4K flat textures, clean transparent cutouts, layered backgrounds), `Edge TTS` (free voiceover without accounts), `Hyperframes` (2D/map browser animation to video + checker), `Natural Earth` + `Wikimedia Commons` (real coastlines & archive prints), `Blender (Cycles)` (ray-traced 3D).
+
+## The 7-Step Editing Loop (Zero Timeline / Zero Keyframes)
+1. **Reference Study & Style Bible:** Feed 2-4 real reference videos; run `Watch` + `Ria Video` to generate a quantitative Style Bible (with rules on what NOT to copy). Review first.
+2. **Storyboard & Plan (`/plan` or `/grill-me`):** Lock script, shot table, visual storyboard grid and Nano Banana asset list before building.
+3. **Visual Assets (Nano Banana 3):** Generate 4K flat textures, transparent cutouts and parallax layers; regenerate individual bad items directly.
+4. **Parallel Build (`/swarm` + optional Orchestrator):** Orchestrator writes 1 shared rulebook; 4 helpers (Camera/Lighting, Scene/Assets, Audio, QA Tester) build Draft 1 in parallel without file collisions.
+5. **Review, Retire Swarm & Polish:** Back up Draft 1, **shut down/retire the 4 swarm helpers** so only Coordinator remains, apply exact timestamped fixes.
+6. **Proof Sheet & Final Render:** Approve still frames, render master MP4, verify resolution/FPS/loudness via `ffprobe`/`ffmpeg` or `Hyperframes`.
+7. **Save Permanent Skill (`/learn`):** Save full workflow, Style Bible and polish fixes as a reusable skill.
+
+## 5 Slash Commands
+- `/plan` — Generate shot table, script and storyboard before building.
+- `/grill-me` — Interview user one question at a time to develop raw ideas.
+- `/swarm` — Launch 4 parallel specialist helpers (never use during GPU Blender renders or small fixes; watch weekly token limits on Hydrogen).
+- `/by the way` — Side chat to check progress, ETA or faster render settings without interrupting the main build.
+- `/learn` — Save entire workflow and fixes as a reusable skill.
+
+## 5 Video Style Technical Secrets
+1. **Zack D. 3D Explainer (30s 9:16):** Almost zero hard cuts; continuous fast camera snaps every ~2s, cold blue edge light, ~15 words/scene (~76 words total), 0.25s near-silence drop before key reveal.
+2. **Vox Editorial Map Documentary (60s):** Zero cheap fades, real Natural Earth coastline data + Wikimedia prints + Nano Banana paper cutouts, rendered on **Hyperframes**.
+3. **SaaS Launch Film (60s, 60fps):** Continuous single camera move, Apple liquid-glass textures, **Orchestrator + Swarm**.
+4. **Zelva 3D Crime/History Story:** Camera at 24fps + characters animated at 12fps (2-frame hold) for stop-motion feel; flat backgrounds peeled into 3D parallax layers.
+5. **Blender Cycles Trailer:** Local GPU ray-traced Python scripts; verify with 16-frame draft first, optimize render settings via `/by the way` (cut 15h render to <26m). On RX 580 8GB, verify GPU detection first; Three.js/Hyperframes render much faster.
+
+## Ready Prompt Templates for Antigravity
+- **Setup Check:** `Check which of these CLI tools are already installed on my machine: yt-dlp, ffmpeg, ffprobe, python, node, edge-tts, blender. Install any missing ones cleanly. Then install these GitHub skills into my skills folder: [PASTE_5_GITHUB_SKILL_LINKS]`
+- **Style Bible:** `Create a clean project folder for [STYLE_NAME]. Download/analyze these 2-4 reference videos: [URLS_OR_FOLDER]. Use Watch and Ria Video skills to measure cut frequency, camera motion, lighting, pacing and audio dips. Write a quantitative Style Bible (with exact numbers and rules of what NOT to copy), then STOP and wait for my review.`
+- **Plan / Grill Me:** `/plan (or /grill-me) Topic: [TOPIC] | Format: [30s 9:16 or 60s 16:9]. Follow our Style Bible strictly. Keep voiceover tight (~15 words/scene), include a brief near-silence drop before the key reveal, use Shot Director for camera moves and list every texture/cutout for Nano Banana 3. Output a shot table + visual storyboard grid and wait for approval.`
+- **Assets:** `Generate every texture, transparent cutout and layered background from the approved asset list using Nano Banana 3 at 4K flat quality. Verify clean transparent edges and show a contact sheet for approval.`
+- **Swarm Build:** `/swarm Act as Orchestrator first: write one shared rulebook (colors, timing, camera curve, audio sync). Then launch 4 parallel helpers: 1) Camera & Lighting Director, 2) Scene & Asset Builder, 3) Audio Master (Edge TTS + silence dip), 4) QA Tester. Build Draft 1, pass all automated checks and share a preview link or proof sheet.`
+- **Polish & Render:** `Retire the 4 swarm helpers now; only the Coordinator continues. Back up Draft 1 first. Fix these exact issues: [TIMESTAMP + FIX]. Show an updated proof sheet, then render the master MP4 and verify with ffprobe/ffmpeg.`
+- **Save Skill:** `/learn Save this complete workflow, Style Bible, engine setup and Draft 1 polish fixes as a reusable skill named "[SKILL_NAME]".`
+
+---
+
+### 📄 Backup Module: 06-google-id-history-and-anti-ban.md
+
+# 6. Google ID History, Account Isolation & Anti-Ban Law
+
+> **Purpose:** Complete verified history of Google accounts, bans, suspensions and mandatory isolation rules so no future AI agent ever triggers a repeat ban.
+
+---
+
+## 1. Account Role & Isolation Matrix
+
+| Account | Verified Role & Allowed Use | Strictly Prohibited Use |
+| :--- | :--- | :--- |
+| **`onlyfordigitalwork@gmail.com`** | Cloudflare Master Account (`zenvq.com`, Workers, Pages), Google Sheets (`gsheets` / Service Account), Google Drive (`master-brain-drive.json`), Website Feedback target | **NEVER** buy Gemini AI Pro, Google One or Antigravity paid plans here (flagged history); **NEVER** run cold email outreach from here (`OUTREACH_PAUSED=true`); **NEVER** join Jio/promo/unknown family groups |
+| **`wahidur757@gmail.com`** | Personal & Backup Google ID, GitHub `PusonDev` email, daily executive HTML report recipient (`zenvq-all-site-guardian`) | **NEVER** use as cold outreach SMTP sender or high-churn OAuth login |
+| **`forytenonly@gmail.com`** | Secondary Antigravity CLI test ID (observed Dec 2, 2026) | **NEVER** use for cold outreach or Cloudflare Worker IMAP loops |
+| **Fresh Clean Residential ID (To Be Used for Paid AI)** | Paid Gemini Pro, Google One & Antigravity IDE/CLI on normal Bangladesh ISP IP | **ZERO** Cloudflare Workers, **ZERO** App Passwords, **ZERO** cold outreach, **ZERO** Jio/foreign promo trials, **ZERO** unknown family groups |
+| **Warmed Secondary Domain (e.g., `rafi@tryzenvq.com`)** | Cold B2B outreach (SPF, DKIM, DMARC + 14-day warmup, max 25-30/day) | **NEVER** mix with personal Google One or Cloudflare owner ID |
+
+---
+
+## 2. Verified Incident Timeline (`onlyfordigitalwork@gmail.com`)
+
+1. **Oct 20, 2026:** Google Payments denied two Google Cloud signup attempts (`"We're reviewing your information to further protect your account"`).
+2. **Oct 30, 2026:** Google Cloud Startups declined `$2,000` credit application (consultancy/agency classification).
+3. **Nov 16 – Dec 9, 2026:** `zenvq-leads-crawler` Worker hit `imap.gmail.com` every 3m (**480 datacenter logins/day**) + sent 25/day cold B2B emails from `@gmail.com` + `inbound-monitor.js` auto-trashed `@google.com` & `security alert` emails into `[Gmail]/Trash`. PC also ran Cloudflare WARP (`colo=SIN`, IP rate-limited `429` on `ipinfo.io`).
+4. **Dec 2–3, 2026 (`UID 179` & `UID 181`):** Google canceled the **Jio 18-month AI Pro trial** explicitly `"due to suspicious activity"` (auto-trashed by worker).
+5. **Dec 4 – Dec 10, 2026:** Joined `madas3709@gmail.com` Family Group (Dec 4), removed (Dec 9), joined `For Yt` Family Group (Dec 9–10).
+6. **Dec 9, 2026 (Fixes Applied):** Patched `inbound-monitor.js` to preserve `@google.com` & alert Telegram, throttled IMAP polling to 15m (96/day), excluded 18 Google domains from Cloudflare WARP (`warp-cli tunnel host add`) and disabled stale `check-my-email-2k-usd` sidecar.
+7. **Dec 15, 2026 (`UID 499`):** Google **disabled** `onlyfordigitalwork@gmail.com` (`"used in a way that violated Google's policies"`).
+8. **Dec 16, 2026:** Paused automated cold outreach (`OUTREACH_PAUSED="true"` in `wrangler.jsonc`, live Worker `4fed4552-bdbe-4b6d-b035-1553cbce9b82`).
+
+---
+
+## 3. Mandatory Rules for All Future AI Sessions
+1. **Never** enable or configure cold email sending from `onlyfordigitalwork@gmail.com`, `wahidur757@gmail.com` or `forytenonly@gmail.com`.
+2. **Never** recommend buying Gemini/Antigravity subscriptions on `onlyfordigitalwork@gmail.com` even when outreach is paused.
+3. **Never** auto-trash `@google.com`, billing, family or security alert emails.
+4. Keep all 18 Google domains excluded from Cloudflare WARP split-tunnel.
+5. Prefer Google Cloud Service Account JSON (`zenvq-lead-engine@...iam.gserviceaccount.com`) for Sheets automation.
+
+---
+
+### 📄 Backup Module: ECOSYSTEM_AND_BACKUP_TREE.md
+
+# 🌳 ZenVQ Master Memory, Backup & Workflow Tree
+
+> **Token-Saving Rule for All AI Bots:** Read [`INDEX.md`](file:///C:/All%20my%20stuff%20out%20from%20windows/Ai%20Agents/All%20data%20for%20antigravity/memory-backup/INDEX.md) and this tree FIRST before scanning repositories. Everything is consolidated in ONE canonical project folder and mirrored across 4 disaster-proof tiers.
+
+---
+
+## 1. Visual Architecture Tree
+
+```text
+ZenVQ 4-TIER MASTER MEMORY & BACKUP ARCHITECTURE
+│
+├── [TIER 1A] Canonical Project Folder (Single Source of Truth)
+│   └── D:\All coding installation tools\All My Main Project in real world\
+│       └── all extra rules, scripts, task etc for long hold\
+│           └── ultra optimization\
+│               ├── ZENVQ_MASTER_BRAIN.md          (Compiled all-in-one brain)
+│               ├── ECOSYSTEM_AND_BACKUP_TREE.md   (This master tree)
+│               ├── sync-master-brain.mjs          (1-command 4-tier sync)
+│               ├── scripts\build-complete-master-brain.mjs
+│               ├── config\master-brain-drive.json
+│               └── memory-backup\                 (Modular token-saving docs)
+│                   ├── INDEX.md
+│                   ├── ECOSYSTEM_AND_BACKUP_TREE.md
+│                   ├── 01-profile-and-agency-core.md
+│                   ├── 02-team-portfolios-internal.md      (CONFIDENTIAL)
+│                   ├── 03-marketing-saas-and-s2s-tracking.md
+│                   ├── 04-nrd-lead-gen-automation.md
+│                   ├── 05-organic-social-and-video-playbook.md
+│                   └── 06-google-id-history-and-anti-ban.md
+│
+├── [TIER 1B] Local Antigravity Global Vault (Symlinked ~/.gemini/config)
+│   └── C:\All my stuff out from windows\Ai Agents\All data for antigravity\
+│       ├── config\
+│       │   ├── ZENVQ_MASTER_BRAIN.md
+│       │   └── rules\
+│       │       └── google-account-anti-ban-case-study.md
+│       └── memory-backup\                         (Exact mirror of Tier 1A)
+│
+├── [TIER 2] Private GitHub Backup (Sensitive & Private)
+│   └── PusonDev/all-extra-rules-scripts-task-ultra-optimization-etc-for-long-hold (main)
+│
+├── [TIER 3] Private Cloudflare Edge Vault (PC-Off Immune, Zero Public Exposure)
+│   └── D1 Database: zenvq-leads-db -> Table: master_brain_vault
+│       (Stores snapshots privately; never exposed on public unauthenticated URLs)
+│
+├── [TIER 4] Google Drive & AI Ecosystem Sync (onlyfordigitalwork@gmail.com)
+│   ├── Google Drive Folder: 1GeHeoIt76O6CgiBFF36twD575y6Z8Tc9
+│   ├── Google Doc ID:       1zKw60IjsO1Z9kE2ld5ronDgvb65XOAqySAgIW6ydvV8
+│   └── Connected Consumers: NotebookLM + Gemini Custom Gem + Antigravity Memory MCP
+│
+└── [LIVE RUNTIME MEMORY] Antigravity Knowledge Graph (MCP: memory)
+    ├── Google_Account_Suspension_Case_Study_And_Anti_Ban_Architecture
+    ├── ZenVQ_All_Site_AZ_Full_Check_Master_Chamber
+    ├── ZenVQ_Grandparent_Family_Tree_Architecture
+    ├── User_Founder_Contact_Channels
+    └── User_Supreme_Operating_Laws_And_Governance
+```
+
+---
+
+## 2. Fast Token-Saving AI Workflow
+
+```text
+New AI Session / Bot Starts
+   │
+   ├──► Need fast context? ──► Read memory-backup/INDEX.md + specific 01..06 file (saves 80%+ tokens)
+   ├──► Need live memory?  ──► Query MCP memory (search_nodes / open_nodes)
+   ├──► Updated any rule/plan?
+   │       1. Edit inside ultra optimization/memory-backup/ (or rules/)
+   │       2. Run: node scripts/build-complete-master-brain.mjs
+   │       3. Run: node sync-master-brain.mjs  (Local Vault + Cloudflare D1 + Google Drive)
+   │       4. Git commit & push Private GitHub repo (all extra rules... long hold)
+   └──► NEVER create duplicate backup folders outside this tree.
+```
+
+---
+
+### 📄 Backup Module: INDEX.md
+
+# ðŸ§  Antigravity Permanent Memory Backup Index
+
+> **Location:** `C:\All my stuff out from windows\Ai Agents\All data for antigravity\memory-backup\`  
+> **Updated:** December 13, 2026
+
+## Structured Backup Files
+
+1. **[01-profile-and-agency-core.md](file:///C:/All%20my%20stuff%20out%20from%20windows/Ai%20Agents/All%20data%20for%20antigravity/memory-backup/01-profile-and-agency-core.md)**  
+   Core profile, Bashabo/Dhaka context, Windows PC hardware specs, primary tools, AI token constraints, ZenVQ & Searchaly positioning, $450 7-day Shopify offer, 60-day cash sprint, active side projects, white-label & domain safety rules and 7 live client proof websites.
+
+2. **[02-team-portfolios-internal.md](file:///C:/All%20my%20stuff%20out%20from%20windows/Ai%20Agents/All%20data%20for%20antigravity/memory-backup/02-team-portfolios-internal.md)**  
+   Confidential internal collaborator & team portfolio directory (13 entries â€” strictly internal use only).
+
+3. **[03-marketing-saas-and-s2s-tracking.md](file:///C:/All%20my%20stuff%20out%20from%20windows/Ai%20Agents/All%20data%20for%20antigravity/memory-backup/03-marketing-saas-and-s2s-tracking.md)**  
+   FB Ads Messenger hunting playbook, niche SaaS ranking & internal employee affiliate system, assembly-line student team model and private S2S postback sub-affiliate network architecture on Cloudflare Workers + D1.
+
+4. **[04-nrd-lead-gen-automation.md](file:///C:/All%20my%20stuff%20out%20from%20windows/Ai%20Agents/All%20data%20for%20antigravity/memory-backup/04-nrd-lead-gen-automation.md)**  
+   Newly Registered Domains (NRD) 3-step lead gen pipeline, free vs paid stack and the 7-14 day delay MX/site-check winning edge.
+
+5. **[05-organic-social-and-video-playbook.md](file:///C:/All%20my%20stuff%20out%20from%20windows/Ai%20Agents/All%20data%20for%20antigravity/memory-backup/05-organic-social-and-video-playbook.md)**  
+   Organic social media prioritization (Phone vs PC-Only vs Drop) and the complete Google Antigravity AI Video Editing Playbook (Vaibhav Sisinty method, 5 skills, 7-step loop, 5 slash commands, 5 style secrets and ready prompt templates).
+
+
+6. **[06-google-id-history-and-anti-ban.md](file:///C:/All%20my%20stuff%20out%20from%20windows/Ai%20Agents/All%20data%20for%20antigravity/memory-backup/06-google-id-history-and-anti-ban.md)**  
+   Complete Google ID isolation matrix, chronological suspension/disable history (`onlyfordigitalwork@gmail.com`) and mandatory anti-ban rules for all bots.
+
+7. **[ECOSYSTEM_AND_BACKUP_TREE.md](file:///C:/All%20my%20stuff%20out%20from%20windows/Ai%20Agents/All%20data%20for%20antigravity/memory-backup/ECOSYSTEM_AND_BACKUP_TREE.md)**  
+   Visual 4-tier backup tree (Local Vault, Private GitHub, Private Cloudflare D1 and Google Drive/NotebookLM/Gemini) plus token-saving AI workflow.
+
+---
+
+## 6. 📜 ALL GLOBAL RULES & OPERATING LAWS (COMPLETE ARCHIVE)
 
 ### ⚖️ Rule: agency-white-label-and-contact-isolation.md
 
@@ -844,6 +1211,57 @@ This rule is a **PERMANENT, UNBREAKABLE STANDARD** across all ZenVQ ecosystem pr
 
 ---
 **Enforcement:** This rule is automatically applied across all workspace audits, new site initializations and DNS deployment pipelines.
+
+---
+
+### ⚖️ Rule: google-account-anti-ban-case-study.md
+
+# 🛡️ PERMANENT CASE STUDY & ANTI-BAN LAW: GOOGLE ACCOUNT, AI SUBSCRIPTION & OUTREACH ISOLATION
+
+**Applies To:** All AI Agents, Subagents, Sidecars, Cloudflare Workers and Local Automation Scripts  
+**Last Verified Forensic Audit:** December 9, 2026  
+
+---
+
+## 1. FORENSIC CASE STUDY: WHY `onlyfordigitalwork@gmail.com` LOST SUBSCRIPTIONS TWICE
+
+### Incident Timeline (Verified via Primary Google Emails & Logs)
+1. **Oct 20, 2026 (`Google Payments`):** Google denied two Google Cloud signups (`"We're reviewing your information to further protect your account"`).
+2. **Oct 30, 2026 (`Google Cloud Startups`):** Application for `$2,000` startup credits declined (`consultancy/agency` classification).
+3. **Nov 16 – Dec 9, 2026 (`Cloudflare Worker + WARP + OAuth Churn`):**
+   - `zenvq-leads-crawler` Cloudflare Worker logged into `imap.gmail.com:993` every 3 minutes (**480 datacenter logins/day** from Singapore/global Cloudflare IPs) using `onlyfordigitalwork@gmail.com` + App Password (`ZenVQ Outreach 2`).
+   - The Worker also sent up to **25 cold B2B outreach emails/day** from the consumer `@gmail.com` address, generating bounce (`mailer-daemon`) and Office 365 rejection notices.
+   - Windows PC ran **Cloudflare WARP (`colo=SIN`) 24/7** whose shared exit IP (`ipinfo.io` returned `429 Rate limit hit`) masked Bangladesh residential logins as Singapore proxy traffic.
+   - Rapid multi-app sign-ins (`TikTok`, `Instagram`, `X`, `Substack`, `Reddit`, new `Windows` & `Vivo iQOO Z9x 5G` alerts) hit the same account within days.
+4. **Dec 2–3, 2026 (`UID 179` & `UID 181` Found Hidden in `[Gmail]/Trash`):**
+   - Google sent **"Your Google AI Pro (5 TB) plan provided by Jio has ended"** (Dec 2) and **"Important update regarding your Google AI Pro trial: canceled due to suspicious activity"** (Dec 3).
+   - **Critical Bug Discovered:** [`inbound-monitor.js`](file:///d:/All%20coding%20installation%20tools/All%20My%20Main%20Project%20in%20real%20world/zenvq-scripting-email-collection/cloudflare-worker/src/inbound-monitor.js) matched `/google\.com|googlemail\.com/i` and `security alert|verify your email`, silently moving Google's own cancellation & security warnings into **`[Gmail]/Trash`** within 3 minutes so the owner never saw them!
+5. **Dec 4, 2026 (`Family Group`): `onlyfordigitalwork@gmail.com` joined `madas3709@gmail.com` Google One Family Group.**
+   - Joining a shared/promo Family plan with a flagged account across mismatched IP locations (`Bangladesh ISP + Singapore WARP + Cloudflare Worker datacenter`) causes Google Family/One entitlement suspension across the slot or manager account.
+
+---
+
+## 2. PERMANENT ANTI-BAN ARCHITECTURE (MANDATORY FOR ALL BOTS & SCRIPTS)
+
+### Rule 1: Strict 4-Tier Account Separation (Zero Overlap)
+1. **Tier A — Paid AI & Antigravity Identity:** Dedicated clean Google account used ONLY on normal residential IP for Antigravity, Gemini AI Pro and Google One. **NEVER** link Cloudflare Worker SMTP/IMAP, App Passwords, cold outreach or promo/foreign-carrier loopholes (`Jio`) to this ID.
+2. **Tier B — Cold Email Outreach Identity (`SMTP/IMAP`):** Strictly use secondary domain Google Workspace/Zoho/Resend inboxes (e.g., `outreach@zenvqagency.com` or `getzenvq.com`) with SPF, DKIM, DMARC and 14-day warmup — NEVER personal `@gmail.com` and NEVER primary brand/Cloudflare owner accounts (`onlyfordigitalwork@gmail.com` or `wahidur757@gmail.com`).
+3. **Tier C — Infrastructure Owner Identity:** Cloudflare (`wrangler`), GitHub (`PusonDev`) and Service Accounts stay strictly isolated from cold email dispatch.
+4. **Tier D — Local App/Social OAuth Logins:** Never link high-churn third-party OAuth apps (`TikTok`, `Instagram`, `Reddit`, `X`) onto the paid AI/Infrastructure owner account.
+
+### Rule 2: Cloudflare WARP & Proxy Hygiene
+- All Google endpoints (`google.com`, `*.google.com`, `googleapis.com`, `*.googleapis.com`, `gstatic.com`, `*.gstatic.com`, `googleusercontent.com`, `*.googleusercontent.com`, `antigravity.google`, `*.antigravity.google`, `accounts.google.com`, `one.google.com`, `myaccount.google.com`, `gemini.google.com`, `mail.google.com`, `drive.google.com`, `payments.google.com`, `families.google.com`) **MUST** stay excluded from Cloudflare WARP split-tunnel (`warp-cli tunnel host list`) so Google always sees the real Bangladesh residential ISP IP.
+
+### Rule 3: Email Monitor Protection & IMAP Rate Control
+- Inbound email listeners **MUST NEVER** delete or move `@google.com`, `@googlemail.com` (except `mailer-daemon`/`postmaster` bounces), security alerts, payment notices or subscription warnings into `[Gmail]/Trash`.
+- Any critical Google/account alert (`suspicious`, `canceled`, `suspended`, `action required`, `security alert`, `family group`, `app password`) MUST remain in `INBOX` and push an immediate Telegram notification.
+- Datacenter IMAP polling from Cloudflare Workers MUST be throttled (`>= 15 minutes` interval, <= 96 logins/day) rather than hammering `imap.gmail.com` every 3 minutes (480 logins/day).
+
+### Rule 4: Pre-Flight Checklist for Every Bot Before Configuring Automation
+Before any AI agent writes an email sender, cron job or OAuth automation:
+1. Verify the target email is NOT the user's paid Gemini/Antigravity ID (`onlyfordigitalwork@gmail.com`, `wahidur757@gmail.com` or `forytenonly@gmail.com`) unless explicitly approved for read-only Sheets API (`service-account.json` preferred over personal OAuth).
+2. Prefer **Google Cloud Service Account (`zenvq-lead-engine@...iam.gserviceaccount.com`)** over personal Gmail OAuth whenever accessing Google Sheets or Drive programmatically.
+3. Keep `check-my-email-2k-usd` and other completed/rejected cron sidecars disabled in [`config.json`](file:///C:/Users/BaBaPuson/.gemini/config/config.json) so idle background sessions do not waste quota or trigger automated checks.
 
 ---
 
