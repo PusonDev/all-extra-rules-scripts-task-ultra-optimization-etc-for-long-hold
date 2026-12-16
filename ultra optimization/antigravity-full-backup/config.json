@@ -1,0 +1,87 @@
+{
+  "plugins": {
+    "gdrive": {
+      "installProvenance": {
+        "installedAt": "2026-11-30T10:36:50.117497900Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdrive",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.11"
+      }
+    },
+    "gemini-api": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gemini-api",
+        "marketplace": "antigravity-plugins-official",
+        "version": "2.3.1"
+      }
+    },
+    "gsheets": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gsheets",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.8"
+      }
+    }
+  },
+  "sidecars": {
+    "check-my-email-2k-usd": {
+      "enabled": false,
+      "projectId": "9fc0794e-6635-457c-b814-a62f357d6a41",
+      "schemaVersion": 1
+    },
+    "daily-check": {
+      "enabled": true,
+      "projectId": "24e182b5-f955-455d-94b7-a29aa89e4bff",
+      "resolvedPermissions": {
+        "accessGrants": [
+          "command(powershell.exe -ExecutionPolicy Bypass -File \"C:\\All my stuff out from windows\\Ai Agents\\All data for antigravity\\config\\scripts\\daily-check-runner.ps1\" -AutoFix:$true)",
+          "command(git status)",
+          "command(git log)",
+          "command(git branch)",
+          "command(git add)",
+          "command(git commit)",
+          "command(git diff)",
+          "read_url(zenvq.com)",
+          "read_url(agency.zenvq.com)",
+          "read_url(templates.zenvq.com)",
+          "read_url(puson.zenvq.com)",
+          "read_url(natures-intimacy.zenvq.com)",
+          "read_url(api.resend.com)"
+        ],
+        "workspaceUris": [
+          "file:///D:/All coding installation tools/All My Main Project in real world"
+        ]
+      },
+      "schemaVersion": 1
+    },
+    "swarm/swarm_board": {
+      "projectId": "6219f81b-7494-4bab-a36e-8b3b9fbd0d9b",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
+    }
+  },
+  "userSettings": {
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+    "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_TURBO",
+    "cliRemoteControlHostname": "puson-deep-galaxy",
+    "enableTerminalSandbox": false,
+    "globalPermissionGrants": {
+      "allow": [
+        "read_url(antigravity.google)"
+      ]
+    },
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
+    "permissionGrantsV2Migrated": true,
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
+    "queuedMessageDeliveryStrategy": "MESSAGE_DELIVERY_STRATEGY_NEXT_INVOCATION",
+    "remoteControlEnabled": true,
+    "remoteControlHostname": "puson-dev",
+    "sandboxEnabledAtV2Migration": false,
+    "themeMode": "THEME_MODE_DARK",
+    "voiceName": "Tari",
+    "voiceVolume": 100
+  }
+}
