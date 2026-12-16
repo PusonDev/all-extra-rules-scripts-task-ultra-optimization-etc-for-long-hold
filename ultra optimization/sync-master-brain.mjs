@@ -44,23 +44,34 @@ function sync() {
     console.warn('⚠️ Failed to copy to Global Vault:', err.message);
   }
 
-  // 2. Sync Snapshot to Private Cloudflare D1 Vault (zenvq-leads-db -> master_brain_vault)
+  // 2. Sync Snapshot to Private Cloudflare D1 Vault (zenvq-leads-db -> master_brain_vault, chunked <45KB per SQL statement)
   try {
     const content = fs.readFileSync(MASTER_BRAIN_LOCAL, 'utf8');
     const tmpSql = path.join(__dirname, 'config', '.tmp_vault_sync.sql');
-    const escaped = content.replace(/'/g, "''");
-    const sql = [
+    const stmts = [
       `CREATE TABLE IF NOT EXISTS master_brain_vault (id TEXT PRIMARY KEY, updated_at TEXT, size_bytes INTEGER, content_md TEXT);`,
-      `INSERT OR REPLACE INTO master_brain_vault (id, updated_at, size_bytes, content_md) VALUES ('canonical_master_brain', datetime('now'), ${Buffer.byteLength(content, 'utf8')}, '${escaped}');`
-    ].join('\n');
-    fs.writeFileSync(tmpSql, sql, 'utf8');
+      `DELETE FROM master_brain_vault;`
+    ];
+    if (fs.existsSync(MEMORY_BACKUP_LOCAL)) {
+      for (const f of fs.readdirSync(MEMORY_BACKUP_LOCAL)) {
+        if (!f.endsWith('.md')) continue;
+        const fText = fs.readFileSync(path.join(MEMORY_BACKUP_LOCAL, f), 'utf8').slice(0, 45000);
+        stmts.push(`INSERT OR REPLACE INTO master_brain_vault (id, updated_at, size_bytes, content_md) VALUES ('module:${f.replace(/'/g, "''")}', datetime('now'), ${Buffer.byteLength(fText, 'utf8')}, '${fText.replace(/'/g, "''")}');`);
+      }
+    }
+    const CHUNK = 40000;
+    for (let i = 0, part = 1; i < content.length; i += CHUNK, part++) {
+      const slice = content.slice(i, i + CHUNK);
+      stmts.push(`INSERT OR REPLACE INTO master_brain_vault (id, updated_at, size_bytes, content_md) VALUES ('master_brain_part_${part}', datetime('now'), ${Buffer.byteLength(slice, 'utf8')}, '${slice.replace(/'/g, "''")}');`);
+    }
+    fs.writeFileSync(tmpSql, stmts.join('\n'), 'utf8');
     execSync(`npx --no-install wrangler d1 execute zenvq-leads-db --remote --file "${tmpSql}"`, {
       cwd: D1_WORKER_DIR,
       encoding: 'utf8',
       stdio: 'pipe'
     });
     fs.unlinkSync(tmpSql);
-    console.log('✅ Private Cloudflare D1 Vault synced (zenvq-leads-db -> master_brain_vault).');
+    console.log(`✅ Private Cloudflare D1 Vault synced (${stmts.length - 2} records in zenvq-leads-db -> master_brain_vault).`);
   } catch (err) {
     console.warn('⚠️ Cloudflare D1 vault sync skipped/warning:', err.message);
   }
