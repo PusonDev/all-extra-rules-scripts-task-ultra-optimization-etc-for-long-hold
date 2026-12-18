@@ -1,0 +1,19 @@
+ZenVQ 7-Day Shopify Speed & Mobile Checkout Fix
+Fixed Price: $450 (50% upfront, 50% on delivery)
+
+What We Fix:
+- Slow mobile page loads (heavy images, unoptimized scripts and render-blocking assets)
+- Mobile checkout friction and cart responsiveness
+- Zero design changes to your existing storefront
+
+Verified Live Proof Stores:
+- tenmokus.com
+- essentiallyoilsandmore.com
+- davilajewelsau.com
+- nudaehealth.com
+- powerbands.com.au
+- biovermiculite.com
+
+Next Steps:
+Payment Link: [PAYMENT_LINK]
+Book Quick Call: [CAL_BOOKING_LINK]

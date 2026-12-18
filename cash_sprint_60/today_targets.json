@@ -1,0 +1,56 @@
+[
+  {
+    "store_name": "EF Collection",
+    "url": "https://efcollection.com/",
+    "email": "contact@efcollection.com",
+    "first_name": "team",
+    "mobile_score": 41,
+    "load_sec": 5.9,
+    "main_issue": "heavy page code and images slowing down phones"
+  },
+  {
+    "store_name": "What Goes Around Comes Around",
+    "url": "https://www.whatgoesaroundnyc.com/",
+    "email": "shop@whatgoesaroundnyc.com",
+    "first_name": "team",
+    "mobile_score": 43,
+    "load_sec": 5.7,
+    "main_issue": "heavy page code and images slowing down phones"
+  },
+  {
+    "store_name": "Le Style Boutique",
+    "url": "http://www.lestyle.com.au/",
+    "email": "customercare@lestyle.com.au",
+    "first_name": "team",
+    "mobile_score": 61,
+    "load_sec": 3.9,
+    "main_issue": "heavy page code and images slowing down phones"
+  },
+  {
+    "store_name": "Astrid & Miyu",
+    "url": "https://www.astridandmiyu.com/",
+    "email": "customercare@astridandmiyu.com",
+    "first_name": "team",
+    "mobile_score": 50,
+    "load_sec": 5,
+    "main_issue": "heavy page code and images slowing down phones"
+  },
+  {
+    "store_name": "Kith",
+    "url": "https://kith.com/",
+    "email": "customerservice@kith.com",
+    "first_name": "team",
+    "mobile_score": 54,
+    "load_sec": 4.6,
+    "main_issue": "heavy page code and images slowing down phones"
+  },
+  {
+    "store_name": "LN-CC (Late Night Chameleon Cafe)",
+    "url": "https://ln-cc.com/",
+    "email": "enquiries@ln-cc.com",
+    "first_name": "team",
+    "mobile_score": 61,
+    "load_sec": 3.9,
+    "main_issue": "mobile homepage takes 3.9 seconds to load"
+  }
+]
