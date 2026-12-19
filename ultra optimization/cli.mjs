@@ -21,9 +21,18 @@ const CYAN = '\x1b[36m';
 const GRAY = '\x1b[90m';
 
 async function main() {
+  const sitesConfigPath = path.join(__dirname, 'config', 'sites.json');
+  let siteCount = 0;
+  try {
+    const sitesConfig = JSON.parse(fs.readFileSync(sitesConfigPath, 'utf8'));
+    siteCount = Array.isArray(sitesConfig.sites) ? sitesConfig.sites.length : 0;
+  } catch {
+    siteCount = 0;
+  }
+
   console.log(`\n${BOLD}${CYAN}${'='.repeat(75)}${RESET}`);
   console.log(`${BOLD}${CYAN} 🛡️  ZENVQ ULTRA OPTIMIZATION & UNIFIED AUTO-AUDIT ENGINE${RESET}`);
-  console.log(`${GRAY} Operating Autonomously across the 11 ZenVQ Ecosystem Sites${RESET}`);
+  console.log(`${GRAY} Operating Autonomously across the ${siteCount} ZenVQ Ecosystem Sites${RESET}`);
   console.log(`${BOLD}${CYAN}${'='.repeat(75)}${RESET}\n`);
 
   console.log(`${GRAY}[1/2] Executing Multi-Vector Audits (Network, Security, SEO, GEO, Speed, Theme & Content)...${RESET}`);

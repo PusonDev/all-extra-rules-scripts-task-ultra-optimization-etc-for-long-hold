@@ -31,7 +31,15 @@ const REPO_PATH_MAP = {
   'suggests.zenvq.com': path.join(PROJECTS_ROOT, 'ZenVQ-Suggests'),
   'zenvq-suggests': path.join(PROJECTS_ROOT, 'ZenVQ-Suggests'),
   'rafij.zenvq.com': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Rafij-portfolio'),
-  'rafij-portfolio': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Rafij-portfolio')
+  'rafij-portfolio': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Rafij-portfolio'),
+  'boutique-templates.zenvq.com': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Boutique-Templates'),
+  'boutique-templates': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Boutique-Templates'),
+  'drjerin.zenvq.com': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Dr Jerin-Dental Point'),
+  'drjerin-dental': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Dr Jerin-Dental Point'),
+  'saif.zenvq.com': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Saif-portfolio'),
+  'saif-portfolio': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Saif-portfolio'),
+  'kawsar.zenvq.com': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Kawsar.design'),
+  'kawsar-design': path.join(PROJECTS_ROOT, 'ZenVQ-Tools', '03-Templates-Hub', 'Kawsar.design')
 };
 
 // 1. Auto-Fixer: Missing HSTS & Security Headers

@@ -185,3 +185,34 @@ All websites, designs, code and copy must achieve **0% AI Slop**:
 - **`@Zenvq_Lead_bot`:** Exclusively dedicated to incoming client leads and high-ticket customer inquiries. Antigravity must NEVER pollute this channel with internal debug logs or agent prompts.
 - **Dedicated TG ⇄ AG Bridge:** Configured separately in `config/tg-ag-config.json` with a dedicated bot token for remote command execution and two-way Antigravity chat.
 
+---
+
+## ⚡ 18. `"ultra optimization start"` Trigger & Complete Command Cheat Sheet
+
+### Quick-Start Trigger: `"ultra optimization start"`
+When the user says **`"ultra optimization start"`**, run this sequence from the `ultra optimization` root directory:
+1. **Ecosystem Audit:** Run `node cli.mjs` (or `npm run audit`) to scan all 11 sites across network, security, SEO, GEO, speed, theme and content vectors and refresh `ULTRA_AUDIT_REPORT.md` / `dashboard.html`.
+2. **Speed & Edge Check:** Run `node audit-speed.mjs` to measure live TTFB, total latency, payload size, compression and Cloudflare cache headers.
+3. **Security Safety Filter:** Run `node scripts/zenvq-safety-filter.mjs` (or pass a target repo path) to block leaked secrets, XSS sinks, raw SQL, `eval()`, wildcard CORS and high/critical npm CVEs. It also auto-generates a hardened `public/_headers` file when missing.
+4. **Auto-Remediation (If Issues Found):** Invoke `auto-fixer.mjs` handlers for missing HSTS/headers, missing return gateways, duplicate `<h1>` tags, Oxford commas or `.gitignore` hygiene.
+5. **Status & Live Guardians:** Check `GET http://localhost:4040/api/status` or launch `start-all-zenvq-guardians.bat` to keep the API Server, 24/7 Sentinel and TG ⇄ AG Bridge running together.
+
+### Unified Command Reference
+
+| Action | CLI / Script Command | Windows Launcher / Shortcut | Notes |
+| :--- | :--- | :--- | :--- |
+| **Full Audit** | `npm run audit` or `node cli.mjs` | `run-audit.bat` or `.\run-audit.ps1` | Runs multi-vector audit across the 11 sites and outputs terminal matrix + markdown report |
+| **HTML Audit Report** | `npm run report` or `node cli.mjs --html` | — | Generates interactive HTML report output |
+| **Quick Status** | `curl http://localhost:4040/api/status` | Telegram `/status` | Returns API health check or instant scorecard of all 11 sites |
+| **Auto-Fix (Module)** | `node -e "import('./auto-fixer.mjs').then(m => console.log(m.autoFixIssue({ site: 'zenvq.com', type: 'MISSING_HSTS' })))"` | — | Exports `autoFixIssue`, `autoFixSecurityHeaders`, `autoFixReturnGateway`, `autoFixMultipleH1`, `autoFixOxfordCommas` and `autoFixGitHygiene` |
+| **Speed Audit** | `node audit-speed.mjs` | — | Measures live TTFB, total time, bytes, encoding and Cloudflare cache headers |
+| **Security Safety Filter** | `node scripts/zenvq-safety-filter.mjs [target-dir]` | — | Checks secrets, private keys, `eval`, XSS sinks, wildcard CORS, weak hashes, raw SQL and `npm audit --audit-level=high`; auto-generates `public/_headers` if missing |
+| **Edge-Filter Deploy** | `cd edge-filter; npx wrangler deploy` | — | Deploys `zenvq-edge-filter.js` to `zenvq.com/*` and `*.zenvq.com/*` via `edge-filter/wrangler.jsonc` |
+| **Sentinel 24/7** | `npm run sentinel` or `node sentinel-24-7.mjs --daemon` | `run-sentinel-24-7.bat` or `.\run-sentinel-24-7.ps1` | Continuous defensive probing with zero-spam consolidated Telegram alerts |
+| **TG ⇄ AG Bridge** | `npm run bridge` or `node tg-to-ag-bridge.mjs` | `start-tg-bridge.bat` or `.\start-tg-bridge.ps1` | Remote control via Telegram (`/start`, `/help`, `/status`, `/audit`, `/security`, `/attack`, `/cmd`, `/ag` and `/clean`) |
+| **API Server & Dashboard** | `npm start` or `node server.mjs` | `start-api-server.bat` | Serves `http://localhost:4040` (`/`, `/api/status`, `/api/audit`, `/api/report`, `/api/sentinel/run` and `/api/sentinel/test-tg`) |
+| **All-in-One Guardians** | — | `start-all-zenvq-guardians.bat` | Starts API Server (port 4040), 24/7 Sentinel and TG ⇄ AG Bridge together |
+| **Master Brain Sync** | `node sync-master-brain.mjs` | — | Syncs `ZENVQ_MASTER_BRAIN.md` and `memory-backup/` to the Global Vault and configured targets |
+| **Git Sync** | `git status; git add .; git commit -m "chore: sync updates"; git push` | — | Enforce `wincred`, zero secrets and zero tracked `.env` or `usage-ledger.json` |
+
+

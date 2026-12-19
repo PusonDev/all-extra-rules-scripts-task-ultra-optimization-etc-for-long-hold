@@ -37,6 +37,15 @@
 
 ---
 
+## 2B. 🛡️ 3-LAYER SECURITY FILTER ARCHITECTURE & `"ultra optimization start"` TRIGGER
+
+Whenever the user invokes **`"ultra optimization start"`**, execute the unified audit and 3-layer security defense:
+- **Layer 1 — Edge Filter:** `edge-filter/zenvq-edge-filter.js` (Cloudflare Edge WAF, payload/probe blocking, bot control, rate limiting and hardened security headers).
+- **Layer 2 — Local Safety Filter:** `scripts/zenvq-safety-filter.mjs` (pre-deploy repo scan for secrets, `.env` leaks, unsafe CORS, XSS/`eval` sinks and lockfile vulnerabilities).
+- **Layer 3 — Security Constitution:** `zenvq-security-rule.md` (byte-for-byte identical in `ultra optimization\ZENVQ_SECURITY_RULE.md` and `C:\Users\BaBaPuson\.gemini\config\rules\zenvq-security-rule.md`).
+
+---
+
 ## 3. 🧠 ANTIGRAVITY PERSISTENT KNOWLEDGE GRAPH (ALL ENTITIES & MEMORIES)
 
 ### 🔹 Google_Cloud_Free_Trial_Credit_300USD (Billing_Credit)
@@ -2480,9 +2489,9 @@ An autonomous security sentinel must run 24/7, continuously conducting defensive
    - Any sensitive endpoint returning HTTP 200 with data constitutes a CRITICAL VULNERABILITY.
    - Monitors OWASP security headers, SSL certificate expiry, HTTP to HTTPS redirection, dangerous `TRACE` methods, CORS misconfigurations and dead domain leaks (`zenvqagency.com`).
 2. **Instant High-Priority Telegram Alert Push:**
-   - Whenever ANY vulnerability, downtime, latency spike (> 1500ms), or security anomaly is detected, the sentinel must immediately dispatch an instant HTML alert message to the official Telegram channel:
-     - **Telegram Bot:** `@Zenvq_Lead_bot` (Token: `9298921905:AAHWdGOgBxj1nxcnv80sVUwwa-Zh83j_sRU`)
-     - **Telegram Chat ID:** `8930678641`
+   - Whenever ANY vulnerability, downtime, latency spike (> 1500ms) or security anomaly is detected, the sentinel must immediately dispatch an instant HTML alert message to the private command Telegram channel:
+     - **Telegram Bot:** `@zenvq_command_bot` (credentials loaded strictly from `config/tg-ag-config.json` — never hardcoded in docs or rules)
+     - **Telegram Chat ID:** Configured in `config/tg-ag-config.json` (`8930678641`)
 3. **Auto-Remediation Suggestions:**
    - The alert payload must detail the affected site, vulnerability type, HTTP status and exact actionable remediation step.
 
@@ -2578,7 +2587,7 @@ Every site must satisfy strict performance benchmarks:
 - **API Endpoint:** `GET http://localhost:4040/api/audit`
 - **Visual Dashboard:** `http://localhost:4040/api/report`
 - **24/7 Sentinel Watcher:** `node sentinel-24-7.mjs --daemon`
-- **Telegram Push Alert Engine:** Wired to `@Zenvq_Lead_bot` (`8930678641`) for zero-latency incident reporting.
+- **Telegram Push Alert Engine:** Wired to `@zenvq_command_bot` via `config/tg-ag-config.json` for zero-latency incident reporting (keep `@Zenvq_Lead_bot` isolated for client leads only).
 
 ---
 

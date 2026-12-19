@@ -50,6 +50,11 @@
       "key": "permissions-policy",
       "required": true,
       "description": "Browser Hardware & Sensor Permissions Lock"
+    },
+    {
+      "key": "content-security-policy",
+      "required": true,
+      "description": "Content Security Policy (XSS and Injection Defense)"
     }
   ],
   "banned_ai_jargon": [

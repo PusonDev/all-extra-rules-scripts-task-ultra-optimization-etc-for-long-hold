@@ -1,0 +1,9 @@
+{
+  "name": "zenvq-edge-filter",
+  "main": "zenvq-edge-filter.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "zenvq.com/*", "zone_name": "zenvq.com" },
+    { "pattern": "*.zenvq.com/*", "zone_name": "zenvq.com" }
+  ]
+}

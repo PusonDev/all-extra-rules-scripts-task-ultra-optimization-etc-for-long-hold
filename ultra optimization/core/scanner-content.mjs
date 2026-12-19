@@ -17,6 +17,7 @@ export async function scanContent(siteConfig, networkResult, securityConfig) {
       clean: true
     },
     oxfordComma: {
+      count: 0,
       violations: [],
       clean: true
     },
@@ -64,27 +65,36 @@ export async function scanContent(siteConfig, networkResult, securityConfig) {
   }
 
   // 2. Strict Zero Oxford Comma Scan
-  // Extract visible text snippets by stripping script, style, and HTML tags
+  // Extract visible text snippets by stripping script, style and HTML tags
   const cleanText = html.replace(/<script[\s\S]*?<\/script>/gi, '')
                         .replace(/<style[\s\S]*?<\/style>/gi, '')
                         .replace(/<svg[\s\S]*?<\/svg>/gi, '')
                         .replace(/<[^>]+>/g, ' ');
 
   for (const pattern of securityConfig.prohibited_oxford_comma_patterns) {
-    const idx = cleanText.indexOf(pattern);
-    if (idx !== -1) {
+    let searchFrom = 0;
+    while (searchFrom < cleanText.length) {
+      const idx = cleanText.indexOf(pattern, searchFrom);
+      if (idx === -1) break;
       const snippet = cleanText.substring(Math.max(0, idx - 20), Math.min(cleanText.length, idx + 35)).trim();
       result.oxfordComma.violations.push(snippet);
-      result.oxfordComma.clean = false;
-      result.score -= 10;
-      result.issues.push(`Prohibited Oxford comma detected: "...${snippet}..."`);
-      result.remediations.push({
-        type: 'OXFORD_COMMA_VIOLATION',
-        snippet,
-        fix: `Remove the comma before "and"/"&": rewrite strictly as "A, B and C".`
-      });
-      break; // Report first instance to keep report concise
+      result.oxfordComma.count += 1;
+      searchFrom = idx + pattern.length;
     }
+  }
+
+  if (result.oxfordComma.count > 0) {
+    result.oxfordComma.clean = false;
+    const penalty = Math.min(30, 10 + (result.oxfordComma.count - 1) * 2);
+    result.score -= penalty;
+    const sample = result.oxfordComma.violations[0];
+    result.issues.push(`Prohibited Oxford comma detected (${result.oxfordComma.count} hit(s)); first: "...${sample}..."`);
+    result.remediations.push({
+      type: 'OXFORD_COMMA_VIOLATION',
+      count: result.oxfordComma.count,
+      snippet: sample,
+      fix: 'Remove every comma before "and"/"&" and rewrite strictly as "A, B and C".'
+    });
   }
 
   // 3. Multilingual Character Encoding Corruptions (Mojibake)

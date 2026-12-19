@@ -88,7 +88,7 @@ export async function scanGeo(siteConfig) {
     result.llmsFullTxt.accessible = false;
   }
 
-  // 3. Check robots.txt for AI Bot Disallowance
+  // 3. Check robots.txt for AI Bot Disallowance (per User-agent block)
   try {
     const robotsUrl = `${url}/robots.txt`;
     const robotsRes = await fetch(robotsUrl, {
@@ -97,22 +97,23 @@ export async function scanGeo(siteConfig) {
     });
     if (robotsRes.status === 200) {
       const robotsContent = await robotsRes.text();
-      const lowerRobots = robotsContent.toLowerCase();
+      const blocks = parseRobotsBlocks(robotsContent);
 
-      if (lowerRobots.includes('user-agent: gptbot') && lowerRobots.includes('disallow: /')) {
-        result.aiBotPermissions.gptBotAllowed = false;
-        result.score -= 10;
-        result.issues.push('robots.txt disallows GPTBot (OpenAI / SearchGPT)');
-      }
-      if (lowerRobots.includes('user-agent: claudebot') && lowerRobots.includes('disallow: /')) {
-        result.aiBotPermissions.claudeBotAllowed = false;
-        result.score -= 10;
-        result.issues.push('robots.txt disallows ClaudeBot (Anthropic)');
-      }
-      if (lowerRobots.includes('user-agent: perplexitybot') && lowerRobots.includes('disallow: /')) {
-        result.aiBotPermissions.perplexityBotAllowed = false;
-        result.score -= 10;
-        result.issues.push('robots.txt disallows PerplexityBot');
+      const botChecks = [
+        { agent: 'gptbot', key: 'gptBotAllowed', label: 'GPTBot (OpenAI / SearchGPT)', penalize: true },
+        { agent: 'claudebot', key: 'claudeBotAllowed', label: 'ClaudeBot (Anthropic)', penalize: true },
+        { agent: 'perplexitybot', key: 'perplexityBotAllowed', label: 'PerplexityBot', penalize: true },
+        { agent: 'applebot', key: 'appleBotAllowed', label: 'AppleBot', penalize: false }
+      ];
+
+      for (const bot of botChecks) {
+        if (isAgentDisallowed(blocks, bot.agent)) {
+          result.aiBotPermissions[bot.key] = false;
+          if (bot.penalize) {
+            result.score -= 10;
+            result.issues.push(`robots.txt disallows ${bot.label}`);
+          }
+        }
       }
     }
   } catch {
@@ -122,4 +123,58 @@ export async function scanGeo(siteConfig) {
   if (result.score < 0) result.score = 0;
   result.pass = result.score >= 70;
   return result;
+}
+
+function parseRobotsBlocks(content) {
+  const blocks = [];
+  let current = null;
+  let lastDirectiveWasAgent = false;
+
+  for (const rawLine of content.split(/\r?\n/)) {
+    const line = rawLine.split('#')[0].trim();
+    if (!line) {
+      lastDirectiveWasAgent = false;
+      continue;
+    }
+
+    const colonIdx = line.indexOf(':');
+    if (colonIdx === -1) continue;
+
+    const field = line.slice(0, colonIdx).trim().toLowerCase();
+    const value = line.slice(colonIdx + 1).trim();
+
+    if (field === 'user-agent') {
+      if (!current || !lastDirectiveWasAgent) {
+        current = { agents: [], allow: [], disallow: [] };
+        blocks.push(current);
+      }
+      current.agents.push(value.toLowerCase());
+      lastDirectiveWasAgent = true;
+    } else if (current && field === 'allow') {
+      current.allow.push(value);
+      lastDirectiveWasAgent = false;
+    } else if (current && field === 'disallow') {
+      current.disallow.push(value);
+      lastDirectiveWasAgent = false;
+    }
+  }
+
+  return blocks;
+}
+
+function isAgentDisallowed(blocks, agentName) {
+  const target = agentName.toLowerCase();
+  const specificBlocks = blocks.filter(b => b.agents.includes(target));
+  const applicable = specificBlocks.length > 0
+    ? specificBlocks
+    : blocks.filter(b => b.agents.includes('*'));
+
+  for (const block of applicable) {
+    const disallowsRoot = block.disallow.some(p => p === '/');
+    const allowsRoot = block.allow.some(p => p === '/');
+    if (disallowsRoot && !allowsRoot) {
+      return true;
+    }
+  }
+  return false;
 }

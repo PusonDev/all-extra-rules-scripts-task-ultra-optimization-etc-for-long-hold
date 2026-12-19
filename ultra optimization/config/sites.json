@@ -99,6 +99,54 @@
       "critical": false,
       "requires_llms_txt": false,
       "seo_isolated": false
+    },
+    {
+      "id": "boutique-templates",
+      "name": "Boutique Templates",
+      "domain": "boutique-templates.zenvq.com",
+      "url": "https://boutique-templates.zenvq.com",
+      "cloudflare_pages_target": "boutique-templates.pages.dev",
+      "repo_name": "ZenVQ-Tools\\03-Templates-Hub\\Boutique-Templates",
+      "theme": "dark_luxury",
+      "critical": false,
+      "requires_llms_txt": false,
+      "seo_isolated": false
+    },
+    {
+      "id": "drjerin-dental",
+      "name": "Dr Jerin Dental Point",
+      "domain": "drjerin.zenvq.com",
+      "url": "https://drjerin.zenvq.com",
+      "cloudflare_pages_target": "drjerin.pages.dev",
+      "repo_name": "ZenVQ-Tools\\03-Templates-Hub\\Dr Jerin-Dental Point",
+      "theme": "clean_architectural",
+      "critical": false,
+      "requires_llms_txt": false,
+      "seo_isolated": false
+    },
+    {
+      "id": "saif-portfolio",
+      "name": "Saif Portfolio",
+      "domain": "saif.zenvq.com",
+      "url": "https://saif.zenvq.com",
+      "cloudflare_pages_target": "saif-portfolio.pages.dev",
+      "repo_name": "ZenVQ-Tools\\03-Templates-Hub\\Saif-portfolio",
+      "theme": "dark_luxury",
+      "critical": false,
+      "requires_llms_txt": false,
+      "seo_isolated": false
+    },
+    {
+      "id": "kawsar-design",
+      "name": "Kawsar Design",
+      "domain": "kawsar.zenvq.com",
+      "url": "https://kawsar.zenvq.com",
+      "cloudflare_pages_target": "kawsar-design.pages.dev",
+      "repo_name": "ZenVQ-Tools\\03-Templates-Hub\\Kawsar.design",
+      "theme": "dark_luxury",
+      "critical": false,
+      "requires_llms_txt": false,
+      "seo_isolated": false
     }
   ]
 }
