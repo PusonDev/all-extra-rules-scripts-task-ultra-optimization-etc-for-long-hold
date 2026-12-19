@@ -75,11 +75,11 @@ An autonomous security sentinel must run 24/7, continuously conducting defensive
    - Any sensitive endpoint returning HTTP 200 with data constitutes a CRITICAL VULNERABILITY.
    - Monitors OWASP security headers, SSL certificate expiry, HTTP to HTTPS redirection, dangerous `TRACE` methods, CORS misconfigurations and dead domain leaks (`zenvqagency.com`).
 2. **Instant High-Priority Telegram Alert Push:**
-   - Whenever ANY vulnerability, downtime, latency spike (> 1500ms), or security anomaly is detected, the sentinel must immediately dispatch an instant HTML alert message to the official Telegram channel:
-     - **Telegram Bot:** `@Zenvq_Lead_bot` (Token: `9298921905:AAHWdGOgBxj1nxcnv80sVUwwa-Zh83j_sRU`)
-     - **Telegram Chat ID:** `8930678641`
+   - Whenever ANY vulnerability, downtime, latency spike (> 1500ms) or security anomaly is detected, the sentinel must immediately dispatch an instant HTML alert message to the private command Telegram channel:
+     - **Telegram Bot:** `@zenvq_command_bot` (credentials loaded strictly from `config/tg-ag-config.json` — never hardcoded in rule files)
+     - **Telegram Chat ID:** Configured in `config/tg-ag-config.json` (`8930678641`)
 3. **Auto-Remediation Suggestions:**
-   - The alert payload must detail the affected site, vulnerability type, HTTP status, and exact actionable remediation step.
+   - The alert payload must detail the affected site, vulnerability type, HTTP status and exact actionable remediation step.
 
 ---
 
@@ -173,4 +173,13 @@ Every site must satisfy strict performance benchmarks:
 - **API Endpoint:** `GET http://localhost:4040/api/audit`
 - **Visual Dashboard:** `http://localhost:4040/api/report`
 - **24/7 Sentinel Watcher:** `node sentinel-24-7.mjs --daemon`
-- **Telegram Push Alert Engine:** Wired to `@Zenvq_Lead_bot` (`8930678641`) for zero-latency incident reporting.
+- **Telegram Push Alert Engine:** Wired to `@zenvq_command_bot` via `config/tg-ag-config.json` for zero-latency incident reporting (keep `@Zenvq_Lead_bot` isolated for client leads only).
+
+---
+
+## 🛡️ 15. 3-LAYER SECURITY FILTER ARCHITECTURE & TRIGGER
+
+When the user invokes **`"ultra optimization start"`**, run the full optimization and security pipeline across the ecosystem:
+1. **Layer 1 — Edge WAF & Rate-Limit Filter:** `edge-filter/zenvq-edge-filter.js` (blocks malicious payloads, probes, abusive bots and rate-limit violations at Cloudflare Edge; injects hardened security headers).
+2. **Layer 2 — Local Static & Dependency Safety Filter:** `scripts/zenvq-safety-filter.mjs` (scans repos for leaked secrets, `.env` exposure, unsafe CORS, `eval()`/`dangerouslySetInnerHTML` sinks and lockfile vulnerabilities).
+3. **Layer 3 — Mandatory Security Constitution:** `zenvq-security-rule.md` (mirrored identically at `ultra optimization\ZENVQ_SECURITY_RULE.md` and `C:\Users\BaBaPuson\.gemini\config\rules\zenvq-security-rule.md`).

@@ -38,6 +38,15 @@ export async function scanSecurity(siteConfig, networkResult, securityConfig, pr
   };
 
   // 1. OWASP Security Headers Verification
+  const recommendedHeaderValues = {
+    'strict-transport-security': 'max-age=63072000; includeSubDomains; preload',
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'DENY',
+    'referrer-policy': 'strict-origin-when-cross-origin',
+    'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+    'content-security-policy': "default-src 'self'; frame-ancestors 'none'"
+  };
+
   for (const h of securityConfig.owasp_headers) {
     const val = headers[h.key];
     if (!val) {
@@ -45,10 +54,14 @@ export async function scanSecurity(siteConfig, networkResult, securityConfig, pr
         result.owaspHeaders.missing.push(h.key);
         result.owaspHeaders.issues.push(`Missing mandatory security header: ${h.key} (${h.description})`);
         result.score -= 10;
+        const suggestedValue = h.expected_value
+          || (Array.isArray(h.acceptable_values) && h.acceptable_values[0])
+          || recommendedHeaderValues[h.key]
+          || '<configured-policy>';
         result.remediations.push({
           type: 'HEADER_MISSING',
           header: h.key,
-          fix: `Add header to next.config.js or Cloudflare Transform Rules: { key: '${h.key}', value: '${h.expected_value || 'max-age=63072000; includeSubDomains; preload'}' }`
+          fix: `Add header to next.config.js or Cloudflare Transform Rules: { key: '${h.key}', value: '${suggestedValue}' }`
         });
       }
     } else {
