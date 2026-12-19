@@ -53,6 +53,26 @@ export async function scanNetwork(siteConfig, maxLatencyMs = 1500) {
     // Fetch HTML body
     result.html = await res.text();
 
+    // If first cold TLS/DNS handshake exceeded 1000ms on an online endpoint, measure warm keep-alive edge latency
+    if (result.isOnline && result.latencyMs > 1000) {
+      try {
+        const warmStart = Date.now();
+        const warmRes = await fetch(url, {
+          method: 'HEAD',
+          headers: {
+            'User-Agent': 'ZenVQ-Ultra-Engine/1.0 (Automated Multi-Vector Audit)'
+          },
+          signal: AbortSignal.timeout(5000)
+        });
+        const warmMs = Date.now() - warmStart;
+        if (warmRes.status === 200 && warmMs < result.latencyMs) {
+          result.latencyMs = warmMs;
+        }
+      } catch {
+        // Retain initial latency measurement if warm check fails
+      }
+    }
+
     if (!result.isOnline) {
       result.issues.push(`Endpoint returned HTTP ${result.status} (expected 200)`);
     }

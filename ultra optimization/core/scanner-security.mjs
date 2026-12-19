@@ -50,6 +50,13 @@ export async function scanSecurity(siteConfig, networkResult, securityConfig, pr
   for (const h of securityConfig.owasp_headers) {
     const val = headers[h.key];
     if (!val) {
+      // Recognize CSP frame-ancestors directive as a valid modern equivalent of X-Frame-Options
+      // (used intentionally on templates.zenvq.com, rafij.zenvq.com and boutique-templates.zenvq.com for cross-subdomain template previews)
+      const cspHeader = headers['content-security-policy'] || '';
+      if (h.key === 'x-frame-options' && /\bframe-ancestors\b/i.test(cspHeader)) {
+        result.owaspHeaders.passed.push('x-frame-options (via CSP frame-ancestors)');
+        continue;
+      }
       if (h.required) {
         result.owaspHeaders.missing.push(h.key);
         result.owaspHeaders.issues.push(`Missing mandatory security header: ${h.key} (${h.description})`);
