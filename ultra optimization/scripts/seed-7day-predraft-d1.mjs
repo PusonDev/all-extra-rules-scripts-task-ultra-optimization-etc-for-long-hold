@@ -17,7 +17,7 @@ function cleanCompanyName(raw, email) {
 }
 
 function sqlEscape(str) {
-  return "'" + String(str).replace(/'/g, "''") + "'";
+  return "'" + String(str).replace(/\0/g, '').replace(/'/g, "''") + "'";
 }
 
 function stripOxford(str) {
@@ -113,7 +113,18 @@ sql += `CREATE TABLE IF NOT EXISTS ai_budget_guard (id INTEGER PRIMARY KEY CHECK
 sql += `INSERT OR IGNORE INTO ai_budget_guard (id, initial_credit_usd, total_spent_usd, safety_ceiling_usd, expiration_cutoff, calls_today, max_daily_calls, current_day, is_locked) VALUES (1, 300.0, 0.0, 280.0, '2027-01-17T11:59:59Z', 0, 25, date('now'), 0);\n`;
 
 for (const item of queue) {
-  sql += `INSERT OR REPLACE INTO pre_drafted_emails (email, is_followup, company, subject, body_text, crafted_by, expires_at, used) VALUES (${sqlEscape(item.email)}, ${item.is_followup}, ${sqlEscape(item.company)}, ${sqlEscape(item.subject)}, ${sqlEscape(item.body_text)}, 'Hydrogen-Medium-PreDraft', datetime('now', '+10 days'), 0);\n`;
+  const isFollowupFlag = Number(item.is_followup) ? 1 : 0;
+  const values = [
+    sqlEscape(item.email),
+    isFollowupFlag,
+    sqlEscape(item.company),
+    sqlEscape(item.subject),
+    sqlEscape(item.body_text),
+    "'Hydrogen-Medium-PreDraft'",
+    "datetime('now', '+10 days')",
+    0
+  ].join(', ');
+  sql += 'INSERT OR REPLACE INTO pre_drafted_emails (email, is_followup, company, subject, body_text, crafted_by, expires_at, used) VALUES (' + values + ');\n';
 }
 
 fs.writeFileSync(SQL_FILE, sql, 'utf8');

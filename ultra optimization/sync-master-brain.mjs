@@ -21,6 +21,10 @@ const CONFIG_FILE = path.join(__dirname, 'config', 'master-brain-drive.json');
 
 const DEFAULT_FOLDER_ID = '1GeHeoIt76O6CgiBFF36twD575y6Z8Tc9';
 
+function sqlLiteral(str) {
+  return "'" + String(str).replace(/\0/g, '').replace(/'/g, "''") + "'";
+}
+
 function sync() {
   if (!fs.existsSync(MASTER_BRAIN_LOCAL)) {
     console.error('❌ ZENVQ_MASTER_BRAIN.md not found!');
@@ -56,13 +60,25 @@ function sync() {
       for (const f of fs.readdirSync(MEMORY_BACKUP_LOCAL)) {
         if (!f.endsWith('.md')) continue;
         const fText = fs.readFileSync(path.join(MEMORY_BACKUP_LOCAL, f), 'utf8').slice(0, 45000);
-        stmts.push(`INSERT OR REPLACE INTO master_brain_vault (id, updated_at, size_bytes, content_md) VALUES ('module:${f.replace(/'/g, "''")}', datetime('now'), ${Buffer.byteLength(fText, 'utf8')}, '${fText.replace(/'/g, "''")}');`);
+        const modValues = [
+          sqlLiteral('module:' + f),
+          "datetime('now')",
+          Buffer.byteLength(fText, 'utf8'),
+          sqlLiteral(fText)
+        ].join(', ');
+        stmts.push('INSERT OR REPLACE INTO master_brain_vault (id, updated_at, size_bytes, content_md) VALUES (' + modValues + ');');
       }
     }
     const CHUNK = 40000;
     for (let i = 0, part = 1; i < content.length; i += CHUNK, part++) {
       const slice = content.slice(i, i + CHUNK);
-      stmts.push(`INSERT OR REPLACE INTO master_brain_vault (id, updated_at, size_bytes, content_md) VALUES ('master_brain_part_${part}', datetime('now'), ${Buffer.byteLength(slice, 'utf8')}, '${slice.replace(/'/g, "''")}');`);
+      const partValues = [
+        sqlLiteral('master_brain_part_' + part),
+        "datetime('now')",
+        Buffer.byteLength(slice, 'utf8'),
+        sqlLiteral(slice)
+      ].join(', ');
+      stmts.push('INSERT OR REPLACE INTO master_brain_vault (id, updated_at, size_bytes, content_md) VALUES (' + partValues + ');');
     }
     fs.writeFileSync(tmpSql, stmts.join('\n'), 'utf8');
     execSync(`npx --no-install wrangler d1 execute zenvq-leads-db --remote --file "${tmpSql}"`, {
@@ -88,7 +104,9 @@ function sync() {
   try {
     if (driveConfig.doc_id) {
       console.log(`🔄 Updating existing Google Doc (${driveConfig.doc_id})...`);
-      const out = execSync(`gdrive mutate update "${driveConfig.doc_id}" "${MASTER_BRAIN_LOCAL}"`, { encoding: 'utf8', stdio: 'pipe' });
+      const safeDocId = String(driveConfig.doc_id).replace(/[^a-zA-Z0-9_-]/g, '');
+      const updateCmd = ['gdrive', 'mutate', 'update', '"' + safeDocId + '"', '"' + MASTER_BRAIN_LOCAL + '"'].join(' ');
+      const out = execSync(updateCmd, { encoding: 'utf8', stdio: 'pipe' });
       console.log('✅ Google Drive Master Brain updated in-place:\n', out.trim());
     } else {
       console.log(`⬆️ Uploading new Google Doc into folder (${driveConfig.folder_id})...`);
